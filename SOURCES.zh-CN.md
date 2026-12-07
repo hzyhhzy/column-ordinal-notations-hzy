@@ -1,5 +1,13 @@
 # 来源、版本与许可证 · [English](SOURCES.md)
 
+## BLBMS v2 与 BTBMS（2026-12-07）
+
+- **记号作者为 @142857cs。** [BLBMS v2 展开器](external/BLBMS/BLBMS-v2.ne-rewritten.js)来自提供的 `blbms_v2 (1).js`，注册 ID 为 `blbms-v2`。只改文件名，保留原文件字节与换行。SHA-256 为 `cbc903b931f08dda752dfa0e09738ca50d8c68b3eb75283315183dfcca77c7e6`。脚本随附的说明未注明独立的再分发许可。
+- **作为论证基础的 BTBMS 良序证明由 @Asheep233 给出。** [BLBMS 良序卷](research/blbms/well-ordering.zh-CN.md)借鉴 BTBMS 的序数标记和反射方法。甲篇文献 [3] 对应所提供的 `BTBMS_Z4_upper_bound.pdf`。BLBMS 的固定引用和截断还参考了 2026-11-08 的 `BLBMS-v2-independent-reconstruction-2026-11-08.pdf`。这两份外部原稿未打包。
+- [比较卷](research/blbms/btbms-cut.zh-CN.md)采用 `BTBM.ts` 的默认 `FS`，引用 [zball-bz/btbms-formalization 固定修订](https://github.com/zball-bz/btbms-formalization/tree/4f31c78af5b13e779a2a98c2e93db511be2ef83d/lean/BTBMS) 的有限组合引理。戊篇第 10 节列出文件、定理名对应位置。外部 Lean 工程的这些引理与本仓库的跨系统纸面证明分开看待。
+
+两卷整理自 2026-12-07 的三组研究稿 `blbms-zfc`、`blbms-pi21` 和 `btbms-into-blbms`。良序卷保留完整的组合论证和三阶核算。比较卷按依赖顺序编排，丁篇选录原终止列稿第 4 节所需的两条引理。早期试算、未决的相邻式等号及不参与证明的实验日志未收入。
+
 ## BTnSS 的固定行数 BMS 上界（2026-10-22）
 
 [BTnSS／BMS 专题](research/btnss-bms/README.zh-CN.md)收录已完成的纸面比较和有限组合依赖，来源为 `bt3ss-bms-comparison-20261019` 与 `btnss-wellorder-20261013` 研究快照。[清单](research/btnss-bms/MANIFEST.json)记录原稿／收录版哈希，以及旧主文第1至3节的准确摘录范围；后续模型解释和大基数证明不收入，也不是此次比较的前提。英文主证明翻译自所收录中文主证明；局部引理保留中文全文。导航、显示公式定界符及已过时的总体进度句均记录了改动。

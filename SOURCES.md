@@ -1,5 +1,13 @@
 # Sources, versions and licenses · [中文版](SOURCES.zh-CN.md)
 
+## BLBMS v2 and BTBMS (2026-12-07)
+
+- **@142857cs introduced BLBMS.** The [BLBMS v2 expander](external/BLBMS/BLBMS-v2.ne-rewritten.js) is the supplied `blbms_v2 (1).js`, registration ID `blbms-v2`. The filename changed, and the bytes and line endings are preserved. Its SHA-256 is `cbc903b931f08dda752dfa0e09738ca50d8c68b3eb75283315183dfcca77c7e6`. No separate redistribution license was identified in the supplied script.
+- **@Asheep233 wrote the underlying BTBMS well-ordering proof.** The [BLBMS volume](research/blbms/well-ordering.md) draws on its ordinal labeling and reflection methods. Reference [3] of Part A refers to the supplied `BTBMS_Z4_upper_bound.pdf`. Fixed targets and truncations also draw on the independent reconstruction `BLBMS-v2-independent-reconstruction-2026-11-08.pdf`. The two external manuscripts are cited without bundling them.
+- The [comparison volume](research/blbms/btbms-cut.md) uses default `FS` from `BTBM.ts` and cites finite combinatorial lemmas in a [pinned revision of zball-bz/btbms-formalization](https://github.com/zball-bz/btbms-formalization/tree/4f31c78af5b13e779a2a98c2e93db511be2ef83d/lean/BTBMS). Part E, Section 10 provides source locations. Those Lean results do not certify the cross-system proof in this repository.
+
+The papers consolidate the 2026-12-07 research manuscripts from `blbms-zfc`, `blbms-pi21` and `btbms-into-blbms`. The well-ordering volume includes the finite arguments and the third-order interpretation. The comparison volume arranges the proofs by dependency. Part D extracts the two lemmas used from Section 4 of the terminal-column manuscript. Exploratory runs and unresolved neighboring equalities are excluded.
+
 ## BTnSS fixed-row BMS comparison (2026-10-22)
 
 The [BTnSS/BMS collection](research/btnss-bms/README.md) imports the completed paper comparison and its finite-combinatorial dependencies from the local `bt3ss-bms-comparison-20261019` and `btnss-wellorder-20261013` research snapshots. The [manifest](research/btnss-bms/MANIFEST.json) records original/collected hashes and the exact sections 1–3 excerpt from the earlier main paper. Its later model interpretation and large-cardinal proof are not imported or used as premises. The English main proof is a translation of the collected Chinese proof; local supporting manuscripts retain Chinese. Navigation, display-math delimiters and superseded project-status wording are adapted explicitly.

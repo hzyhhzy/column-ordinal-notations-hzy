@@ -2,9 +2,18 @@
 
 9 月 11 日 20:00，@Phyrion 公布了 [Y 序列的良序证明](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean)。不久后，@test_alpha0 进一步将所需的公理体系降低到 $KP_\omega+\text{存在不可数序数}$。本仓库收录 GPT6-astra 在阅读上述证明后设计的 RPD、LRD、Ω-LRD3、ARD、IPD、ARD2，以及它们的良序证明。其中，RPD 的定义所需篇幅短得多；下面的纸面比较链证明其序型不小于固定版本 1Y。LRD 和 Ω-LRD3 则是在此基础上进一步扩展得到的记号。ARD 则把行标改为此前列的地址，使行坐标本身也随展开移动。IPD 则使用有限层迭代树轮廓，连嵌套头内的引用也随列搬运。ARD2 回到每组仅三个自然数坐标的形式，允许行与根同时引用本列，并生成覆盖全上下文的根包。六者均有同一公理体系下的纸面良序证明。它们与 omega-Y 的整体比较仍未解决；已知的具体比较和公共初段见下文。
 
-本仓库收录列式记号的定义、可执行基本列展开器与证明／状态说明，也包含明确标注的伪序记号。源码快照更新于 **2026-11-06**，仓库地址为 [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy)。名称中的 `hzy` 来自仓库所有者的名字。
+本仓库收录列式记号的定义、可执行基本列展开器与证明／状态说明，也包含明确标注的伪序记号。源码快照更新于 **2026-12-07**，仓库地址为 [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy)。名称中的 `hzy` 来自仓库所有者的名字。
 
-记号实现收录 **SRPD、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、SPD、CWY、CWY2、Ω-CWY、ACD、CSD、ICP、FMP、CTN、DQDN、CDMN**，其中候选、失败版本和伪序记号明确区分；记号良序性的 Lean 证明覆盖 **Y、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2**。另保留旧版 ARD-legacy、ARD2-legacy，其他 Ω-LRD 版本不收录。外部 e0MN 实现单独署名，不算本项目发明。
+记号实现收录 **SRPD、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、SPD、CWY、CWY2、Ω-CWY、ACD、CSD、ICP、FMP、CTN、DQDN、CDMN**，其中候选、失败版本和伪序记号明确区分；记号良序性的 Lean 证明覆盖 **Y、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2**。另保留旧版 ARD-legacy、ARD2-legacy，其他 Ω-LRD 版本不收录。外部的 e0MN 系列和 BLBMS v2 另行收录并注明作者。
+
+## BLBMS v2 良序与 BTBMS 极限（2026-12-07）
+
+**BLBMS 由 @142857cs 提出。这里的良序论证借鉴了 @Asheep233 的 BTBMS 良序证明。** [原版 NER 脚本](external/BLBMS/BLBMS-v2.ne-rewritten.js)按原文件逐字节收录。
+
+- [良序证明](research/blbms/well-ordering.zh-CN.md)（[PDF](research/blbms/well-ordering.zh-CN.pdf)）覆盖默认 `FS` 的整个归一化标准域。当前全域上界为 $\Pi^2_2\text{-CA}_0$。单独 $\Pi^2_1\text{-CA}_0$ 是否足够仍未确定。
+- [序型等号](research/blbms/btbms-cut.zh-CN.md)（[PDF](research/blbms/btbms-cut.zh-CN.pdf)）取列标版 `J = ()(1^(2))(2)`，证明 **严格小于 $J$ 的标准 BLBMS 式构成的良序，其序型恰为整个 BTBMS 的极限**。因此 $\lim(\mathrm{BTBMS})<\lim(\mathrm{BLBMS})$。
+
+这两项均为纸面证明。[专题目录](research/blbms/README.zh-CN.md)列出端点路径、逐级界和核验方法。
 
 ## BTnSS 的固定行数 BMS 上界（2026-10-22）
 
@@ -219,6 +228,7 @@ Y 指固定上游提交 `1689b21131b488ec2ba2515bd630360371a2389d` 的继承祖�
 python tests/test_python.py
 python -B tests/dqdn.py
 python -B tests/cdmn.py
+node --max-old-space-size=256 tests/blbms.cjs
 python tests/test_ard.py
 python tests/test_ard_legacy.py
 node --max-old-space-size=512 tests/ard_skyline.cjs
@@ -248,7 +258,7 @@ python -B notations/ICP/check_infinite_chain.py
 
 如果受限宿主不允许 Node 启动 Python，可用两个受限进程执行同一交叉测试：`python -B tests/test_cwy.py --fixtures | node --max-old-space-size=256 tests/cwy_family.mjs --fixtures-stdin`。这不会跳过 Python 对照。
 
-如需重建全部 44 份发布用 PDF，安装 Pandoc、Node.js、文档工具依赖及适当的本机字体：
+重建记号文档和两份 BLBMS 论文的 PDF 需要 Pandoc、Node.js、文档工具依赖及适当的本机字体。
 
 ```sh
 python -m pip install -r tools/requirements.txt
@@ -281,7 +291,7 @@ notations/
   CWY2/                          双语规则、PDF、独立 JS 和可读直接核心
   Omega-CWY/                     双语候选规则、PDF、三视图 JS 和可读源码
   ACD/, CSD/, ICP/               双语 Markdown、JS／Python；未决或失败候选
-external/                       @test_alpha0 的 e0MN／strong e0MN，仅计数加速 NER
+external/                       @test_alpha0 的 e0MN 系列与 @142857cs 的 BLBMS v2 展开器
 proofs/paper/                     原有证明、SPD 文稿、CWY2 等价与对应审计
 research/                       双语比较总览、证明归档及较早研究文稿
 ai-docs/                        给 AI 阅读的双语指南与交接文档

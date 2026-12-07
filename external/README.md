@@ -1,5 +1,13 @@
 # External notation expanders · [中文版](README.zh-CN.md)
 
+## BLBMS v2
+
+**BLBMS was created by @142857cs.** [Download the original NER script](BLBMS/BLBMS-v2.ne-rewritten.js) and import the whole file as a custom notation. The script accepts the column-index notation `()(1^(2))(2)` and displays it as `(0)(1^(2))(2)`. The layer view is for display only.
+
+The [well-ordering and BTBMS papers](../research/blbms/README.md) use the default `FS`. Their mathematical statements exclude the short expansion option and JavaScript resource limits. The BLBMS proof draws on the BTBMS well-ordering proof by @Asheep233. The [source notes](../SOURCES.md) identify the original file and checksum.
+
+## e0MN and strong e0MN
+
 **e0MN and strong e0MN were invented by @test_alpha0, not by this repository's author or its AI-assisted notation-design work.** They are collected here for convenience when reading the [comparison catalogue](../research/order-comparisons/README.md).
 
 | Notation | Standalone NER script | Pinned edition |

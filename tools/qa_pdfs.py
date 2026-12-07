@@ -20,7 +20,8 @@ def main():
     parser.add_argument('--pdftoppm', default='pdftoppm')
     args = parser.parse_args()
     sources = [ROOT / p for p in args.sources] if args.sources else (
-        sorted(ROOT.glob('notations/*/*.pdf')) + sorted(ROOT.glob('proofs/paper/*.pdf')))
+        sorted(ROOT.glob('notations/*/*.pdf')) + sorted(ROOT.glob('proofs/paper/*.pdf'))
+        + sorted(ROOT.glob('research/blbms/*.pdf')))
     for pdf in sources:
         if not pdf.resolve().is_relative_to(ROOT.resolve()) or pdf.suffix.lower() != '.pdf':
             raise ValueError(f'Expected a PDF inside the release: {pdf}')

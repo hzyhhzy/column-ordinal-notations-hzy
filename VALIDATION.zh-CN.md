@@ -1,5 +1,18 @@
 # 快照验收记录 · [English](VALIDATION.md)
 
+## 2026-12-07 · BLBMS v2
+
+[专题](research/blbms/README.zh-CN.md)收录两份纸面证明。在仓库根目录运行 `node --max-old-space-size=256 tests/blbms.cjs`，可重放从顶元到 `()(1^(2))(2)` 的 23 步路径，核对第 0 至 8 项、第一正项的两种显示，以及补星例的原生复制和补全结果。测试已通过。原版脚本的 SHA-256 已加入 `tools/check_release.py`。这些有限检查只验证程序约定。
+
+两份中文 PDF 分别为 23 页和 36 页，共渲染 1,234 个不同的公式。59 页均已转图检查，未发现页面越界。可用以下命令单独重建这两份论文。
+
+```sh
+python tools/render_pdfs.py research/blbms/well-ordering.zh-CN.md research/blbms/btbms-cut.zh-CN.md
+python tools/qa_pdfs.py research/blbms/well-ordering.zh-CN.pdf research/blbms/btbms-cut.zh-CN.pdf
+```
+
+全仓检查仍报告 `research/btnss-bms` 和 `research/srpd-tbms` 中既有的双语标题、配对及链接问题。用 `dd652ae` 的干净导出副本运行同一检查，诊断逐条相同。本次没有为旧稿新增豁免。
+
 ## 2026-10-18 Laver 下界证明整理
 
 执行本次范围内的只读检查：

@@ -77,6 +77,7 @@ MONOLINGUAL_ARCHIVES = frozenset({
     'research/README.md',
 })
 NER_HASHES = {
+    'external/BLBMS/BLBMS-v2.ne-rewritten.js': 'cbc903b931f08dda752dfa0e09738ca50d8c68b3eb75283315183dfcca77c7e6',
     'notations/CDMN/CDMN.ne-rewritten.js': '54f27196232b6a9e3f7bad1f320d165ea7e4c77aec448b4a1b627ebb8ae33205',
     'notations/DQDN/DQDN.ne-rewritten.js': 'b25e394be74f9351b899598e559aaf7367c3833d810a25a7b764dd184c3529c6',
     'notations/CTN/CTN.ne-rewritten.js': 'bf86d434760bb904886783fca76a2c7e5808e245eb4561068c78881ac30b104b',
@@ -516,6 +517,10 @@ def main():
     expected_pdfs |= {
         f'laver_table_lower_bounds/lower_endpoints/{paper}.zh-CN.pdf'
         for paper in ('README', 'endpoints', 'blp', 'bms')
+    }
+    expected_pdfs |= {
+        'research/blbms/well-ordering.zh-CN.pdf',
+        'research/blbms/btbms-cut.zh-CN.pdf',
     }
     actual_pdfs = {p.relative_to(ROOT).as_posix() for p in pdfs}
     if actual_pdfs != expected_pdfs:

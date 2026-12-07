@@ -4,6 +4,14 @@ This directory keeps exploratory order-type comparisons separate from the well-o
 
 本目录专门存放推导、比较思路与未完成结论，不与正式良序证明或 Lean 已验证定理混在一起。每份总结区分纸面论证、局部引理、程序核验及未证候选。
 
+## BLBMS v2 and the BTBMS limit / BLBMS v2 良序与 BTBMS 极限（2026-12-07）
+
+[English guide](blbms/README.md) · [中文导读](blbms/README.zh-CN.md) · [原版 JS / Original JS](../external/BLBMS/BLBMS-v2.ne-rewritten.js)
+
+The [well-ordering paper](blbms/well-ordering.md) proves the full-domain bound in $\Pi^2_2\text{-CA}_0$. The [comparison paper](blbms/btbms-cut.md) places the BTBMS limit at the strict cut below `()(1^(2))(2)` in BLBMS v2. BLBMS is by @142857cs. The underlying BTBMS well-ordering proof is by @Asheep233.
+
+[良序卷](blbms/well-ordering.zh-CN.md)给出整个归一化标准域的三阶上界。[比较卷](blbms/btbms-cut.zh-CN.md)证明列标版 `()(1^(2))(2)` 的严格初段序型恰为 BTBMS 极限。两项均为纸面证明。
+
 ## BTnSS versus fixed-row BMS / BTnSS 的固定行数上界（2026-10-22）
 
 [English overview and proof](btnss-bms/README.md) · [中文总览与证明](btnss-bms/README.zh-CN.md).

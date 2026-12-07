@@ -430,5 +430,21 @@
     "bytes": 1619552,
     "sha256": "666c0f4c745f79cb694edb6cec0014f3f5c98920d204c98fb8e33955802fc892",
     "warnings": []
+  },
+  {
+    "source": "research/blbms/well-ordering.zh-CN.md",
+    "pdf": "research/blbms/well-ordering.zh-CN.pdf",
+    "pages": 23,
+    "bytes": 3984379,
+    "sha256": "c6d87bb4cc5e7ee20a4a8a122eb4064fa5f6565f581bf5343f51b61706022f01",
+    "warnings": []
+  },
+  {
+    "source": "research/blbms/btbms-cut.zh-CN.md",
+    "pdf": "research/blbms/btbms-cut.zh-CN.pdf",
+    "pages": 36,
+    "bytes": 4892236,
+    "sha256": "9757c71062b993971ef63e14e71e04a82f492886fd82c4df931596d727d7d196",
+    "warnings": []
   }
 ]

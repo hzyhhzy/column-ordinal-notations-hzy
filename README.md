@@ -2,9 +2,18 @@
 
 At 20:00 on September 11, @Phyrion published a [well-ordering proof for the Y-sequence system](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean). Shortly afterwards, @test_alpha0 reduced the required axiomatic foundation to $KP_\omega+\text{there exists an uncountable ordinal}$. This repository collects RPD, LRD, Ω-LRD3, ARD, IPD, and ARD2, notation systems devised by GPT6-astra after studying those proofs, together with their well-ordering proofs. RPD admits a much shorter definition than Y; the paper comparison chain below proves it is at least as strong as the fixed 1Y definition. LRD and Ω-LRD3 are further extensions of that construction. ARD makes row labels into references to earlier columns, so the row coordinate itself moves during expansion. IPD uses finite-level iterated tree profiles and relocates references even inside nested heads. ARD2 returns to three natural-number coordinates, allowing both row and root SELF references and full-context root packages. All six admit paper well-ordering proofs in the same axiomatic system. Whole-system comparisons with omega-Y remain open; the specific known comparisons and common initial segments are recorded below.
 
-Definitions, executable fundamental sequences, and proof/status documents for column notations, including explicitly marked pseudo-orders. This source snapshot was updated on **2026-11-06** for [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy). The suffix `hzy` refers to the repository owner's name.
+Definitions, executable fundamental sequences, and proof/status documents for column notations, including explicitly marked pseudo-orders. This source snapshot was updated on **2026-12-07** for [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy). The suffix `hzy` refers to the repository owner's name.
 
-The notation implementations are **SRPD, RPD, LRD, Ω-LRD3, ARD, IPD, ARD2, SPD, CWY, CWY2, Ω-CWY, ACD, CSD, ICP, FMP, CTN, DQDN and CDMN**, with the candidate/failed/pseudo-order distinctions below. The notation well-ordering Lean collection covers **Y, RPD, LRD, Ω-LRD3, ARD, IPD and ARD2**. ARD-legacy and ARD2-legacy are retained as explicit previous editions; other Ω-LRD variants are excluded. External e0MN implementations are credited separately, not counted as inventions of this project.
+The notation implementations are **SRPD, RPD, LRD, Ω-LRD3, ARD, IPD, ARD2, SPD, CWY, CWY2, Ω-CWY, ACD, CSD, ICP, FMP, CTN, DQDN and CDMN**, with the candidate/failed/pseudo-order distinctions below. The notation well-ordering Lean collection covers **Y, RPD, LRD, Ω-LRD3, ARD, IPD and ARD2**. ARD-legacy and ARD2-legacy are retained as explicit previous editions; other Ω-LRD variants are excluded. The e0MN family and BLBMS v2 are credited separately as external notations.
+
+## BLBMS v2 and the BTBMS limit (2026-12-07)
+
+**BLBMS was introduced by @142857cs. The well-ordering argument draws on @Asheep233's BTBMS proof.** The [original NER script](external/BLBMS/BLBMS-v2.ne-rewritten.js) is preserved byte for byte.
+
+- [Well-ordering](research/blbms/well-ordering.md) ([Chinese proof PDF](research/blbms/well-ordering.zh-CN.pdf)). The current bound for the entire normalized standard domain under default `FS` is $\Pi^2_2\text{-CA}_0$. Whether $\Pi^2_1\text{-CA}_0$ alone suffices remains open here.
+- [Order-type equality](research/blbms/btbms-cut.md) ([Chinese proof PDF](research/blbms/btbms-cut.zh-CN.pdf)). For the column-index expression `J = ()(1^(2))(2)`, **the strict initial segment of BLBMS below $J$ has order type $\lim(\mathrm{BTBMS})$**. Consequently $\lim(\mathrm{BTBMS})<\lim(\mathrm{BLBMS})$.
+
+Both results are paper proofs. The [collection guide](research/blbms/README.md) gives the path to the endpoint, bounds for its children and reproducible checks.
 
 ## BTnSS below fixed-row BMS (2026-10-22)
 
@@ -219,6 +228,7 @@ Run the bounded expander and build-verifier tests from this directory:
 python tests/test_python.py
 python -B tests/dqdn.py
 python -B tests/cdmn.py
+node --max-old-space-size=256 tests/blbms.cjs
 python tests/test_ard.py
 python tests/test_ard_legacy.py
 node --max-old-space-size=512 tests/ard_skyline.cjs
@@ -248,7 +258,7 @@ Follow [the Lean instructions](lean/README.md) for pinned dependencies and the s
 
 If a restricted host disallows Node spawning Python, run the same cross-language CWY test as two bounded processes: `python -B tests/test_cwy.py --fixtures | node --max-old-space-size=256 tests/cwy_family.mjs --fixtures-stdin`. This does not skip the Python oracle.
 
-To regenerate all 44 publication PDFs, install Pandoc, Node.js, the document-tool dependencies, and suitable local fonts:
+Rebuilding the notation PDFs and both BLBMS papers requires Pandoc, Node.js, the document-tool dependencies and suitable local fonts.
 
 ```sh
 python -m pip install -r tools/requirements.txt
@@ -282,7 +292,7 @@ notations/
   CWY2/                          Bilingual rules, PDFs, standalone JS and direct core
   Omega-CWY/                     Bilingual candidate rules, PDFs, three-view JS and sources
   ACD/, CSD/, ICP/               Bilingual Markdown, JS/Python; open or failed candidates
-external/                       @test_alpha0's e0MN/strong e0MN, fast-counting NER only
+external/                       e0MN and strong e0MN by @test_alpha0, BLBMS v2 by @142857cs
 proofs/paper/                    Existing proofs, SPD manuscript, CWY2 equivalence and audits
 research/                       Bilingual comparison catalogue, proof archives and older notes
 ai-docs/                        Bilingual guides and handoff documents for AI readers

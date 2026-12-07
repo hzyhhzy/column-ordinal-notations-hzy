@@ -1,5 +1,18 @@
 # Snapshot validation · [中文版](VALIDATION.zh-CN.md)
 
+## 2026-12-07 · BLBMS v2
+
+The [collection](research/blbms/README.md) contains two paper proofs. Run `node --max-old-space-size=256 tests/blbms.cjs` from the repository root. The test replays all 23 steps to `()(1^(2))(2)`, checks its children at indices 0 through 8, distinguishes the two displays of the first positive child, and checks raw versus completed copies in the star example. It passed with the original script whose SHA-256 is pinned in `tools/check_release.py`. The test does not establish a transfinite result.
+
+The Chinese PDFs contain 23 and 36 pages respectively. The build rendered 1,234 distinct formulas. All 59 pages were rendered for review and passed the page-boundary checks. To regenerate just these papers, run
+
+```sh
+python tools/render_pdfs.py research/blbms/well-ordering.zh-CN.md research/blbms/btbms-cut.zh-CN.md
+python tools/qa_pdfs.py research/blbms/well-ordering.zh-CN.pdf research/blbms/btbms-cut.zh-CN.pdf
+```
+
+The full release checker also reports older bilingual-heading, counterpart and link issues under `research/btnss-bms` and `research/srpd-tbms`. Running the same check on a clean export of `dd652ae` produced the same diagnostics. No archive exemptions were added.
+
 ## 2026-10-18 Laver lower-bound collection
 
 Run the scoped read-only check with:

@@ -392,6 +392,9 @@ class Renderer:
                      'IPD' if self.source.name.startswith('ipd-') else
                      'ARD' if self.source.name.startswith('ard-') else 'Y · RPD · LRD · Ω-LRD3')
         publication_date = '2026-09-23' if label in ('FMP', 'BMS ≤ FMP(12242444)') else '2026-09-17' if label in ('ARD2', 'ARD2-legacy', 'ARD ≤ ARD2(1,3)', 'CWY', 'CWY2', 'Omega-CWY', 'CWY2 = wY') else '2026-09-16' if label in ('ARD', 'ARD-legacy', 'RPD ≤ ARD(1,2)') else '2026-09-14' if label in ('IPD', 'SPD') else '2026-09-13'
+        if label == 'blbms':
+            label = 'BLBMS v2' if self.source.stem.startswith('well-ordering') else 'BLBMS v2 / BTBMS'
+            publication_date = '2026-12-07'
         doc = SimpleDocTemplate(str(destination), pagesize=A4,
                                 leftMargin=50, rightMargin=50, topMargin=48, bottomMargin=48,
                                 title=label + (' - 中文' if self.zh else ' - English'),
@@ -432,6 +435,9 @@ def main():
         for notation in ('RPD', 'LRD', 'Omega-LRD3', 'ARD', 'ARD-legacy', 'IPD', 'ARD2', 'ARD2-legacy', 'SPD', 'CWY', 'CWY2', 'Omega-CWY', 'FMP') for lang in ('', '.zh-CN')
     ] + [ROOT / f'proofs/paper/{paper}{lang}.md'
          for paper in ('well-ordering', 'ard-well-ordering', 'ard-legacy-well-ordering', 'rpd-le-ard-a2', 'ard-le-ard2-13', 'ipd-well-ordering', 'ard2-well-ordering', 'ard2-legacy-well-ordering', 'spd-well-ordering', 'cwy2-equivalence', 'fmp-well-ordering', 'bms-le-fmp-12242444') for lang in ('', '.zh-CN')]
+    if not args.sources:
+        sources.extend(ROOT / f'research/blbms/{name}.zh-CN.md'
+                       for name in ('well-ordering', 'btbms-cut'))
     for source in sources:
         if not source.is_file():
             raise FileNotFoundError(source)
@@ -460,7 +466,8 @@ def main():
             for warning in report['warnings']:
                 print('  REVIEW:', warning)
         report_path = ROOT / 'tools/pdf-build-report.json'
-        if args.sources and report_path.exists():
+        # Keep entries for separately built collections such as the Laver papers.
+        if report_path.exists():
             changed = {record['source'] for record in reports}
             previous = json.loads(report_path.read_text(encoding='utf-8'))
             reports = [record for record in previous if record['source'] not in changed] + reports

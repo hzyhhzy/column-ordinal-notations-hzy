@@ -1,5 +1,13 @@
 # 外部记号展开器 · [English](README.md)
 
+## BLBMS v2
+
+**BLBMS 的作者是 @142857cs。** 请把[原版 JS](BLBMS/BLBMS-v2.ne-rewritten.js)整份导入 NE Rewritten 的自定义记号。列标输入 `()(1^(2))(2)` 在界面中显示为 `(0)(1^(2))(2)`。层级视图只用于显示。
+
+[良序及比较论文](../research/blbms/README.zh-CN.md)采用默认 `FS`，展开器的短展开选项和资源限制不属于数学定义。良序论证借鉴了 @Asheep233 的 BTBMS 良序证明。[来源说明](../SOURCES.zh-CN.md)记录文件版本与校验值。
+
+## e0MN 和 strong e0MN
+
 **e0MN 和 strong e0MN 均由 @test_alpha0 发明，不是仓库作者或本项目 AI 辅助设计的新记号。** 为方便阅读[大小比较文档](../research/order-comparisons/README.zh-CN.md)，在此单独收录。
 
 | 记号 | 独立 NER 文件 | 固定版本 |
