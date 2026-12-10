@@ -73,7 +73,7 @@
       "sha256_lf": "94669c12aae791bc2d181a797ac5394afd147450e47315becc4a4f921e24e899"
     }
   ],
-  "existing_dependency_manifest_sha256_lf": "37156de96d7d8b1d4f1f2fd6d3fad7fa55b7165e1fb6486d539b74e6e90cdbe4",
+  "existing_dependency_manifest_sha256_lf": "b4092bafb4dbc8908e476456bb56c352cc1fd0f1333068e565798ece54f17fac",
   "chinese_pdfs": [
     {
       "source": "README.zh-CN.md",

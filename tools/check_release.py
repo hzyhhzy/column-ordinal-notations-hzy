@@ -102,7 +102,7 @@ NER_HASHES = {
     'notations/SPD/SPD.ne-rewritten.js': 'd693c23564a766ecbbe3072cd200632c49b490d47d18428e1310ea438e85f266',
 }
 SRPD_ARCHIVE_MANIFEST_SHA256 = '41e9b307324156545e05ce64735681aa7014c1da916608f8e4163a78c2329033'
-LAVER_PUBLICATION_MANIFEST_SHA256 = 'df1cdc1b5f644de3f90279a9ea80882ddd1c0a54ab1dbb8ce3a1f6dcabe88a35'
+LAVER_PUBLICATION_MANIFEST_SHA256 = '98ec75d9226104769a2d20fd31ca43ebf3eb2848bf42653749f6411167dc63b2'
 LEAN_ROOTS = {
     # SPD and FMP have paper manuscripts, but no Lean certificates. Their addition must
     # neither relabel the existing seven proofs nor weaken their receipt checks.

@@ -568,6 +568,6 @@ $$
 
 FMP 的有限映射规则和本证明是本项目的研究文稿；2026-09-20 的全补证书稿与 2026-09-23 补齐的弱演算/最小坏 cap 论证在此合并为自足版本。没有把后续 DMP 规则改名当作 FMP，也没有打包私人路径或第三方 PDF。
 
-- [Astra–Qi，IBLP 良基证明文稿](https://github.com/QiRenrui/basic-laver-pattern/blob/main/IBLP_wellfoundedness_en.pdf)：有界嵌入证书与最小坏 cap 的组织方式。FMP 的全补、缺像留空与闭合论证在本文分别证明，并非无条件引用 IBLP 的特定图样定理。
+- [@test_alpha0 和 GPT，IBLP 良基证明文稿](https://github.com/QiRenrui/basic-laver-pattern/blob/main/IBLP_wellfoundedness_en.pdf)：有界嵌入证书与最小坏 cap 的组织方式。FMP 的全补、缺像留空与闭合论证在本文分别证明，并非无条件引用 IBLP 的特定图样定理。
 - [Dougherty，Critical points in an algebra of elementary embeddings, II](https://arxiv.org/abs/math/9503204)：§1 的 application 与普通复合恒等式，用于 §8。
 - [Goldberg，Rank-to-Rank Embeddings and Steel's Conjecture](https://math.berkeley.edu/~goldberg/Papers/RankIntoRankEmbeddingsAndSteel%27sConjecture.pdf)：内部 extender 与有限复合的背景。本文给出所需的一次延伸论证，不额外借用其可迭代性定理。

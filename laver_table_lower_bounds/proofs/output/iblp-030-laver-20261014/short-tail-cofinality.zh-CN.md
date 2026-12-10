@@ -15,7 +15,7 @@ $q(5)$。这尚未证明其固定指标计算比任意固定层数的 BMS 嵌套
 
 ## 1. 采用的原规则
 
-本文采用 Astra–Qi 的 IBLP 良序文稿第 2 节的规则：完整尾复制、文稿的
+本文采用 @test_alpha0 和 GPT 的 IBLP 良序文稿第 2 节的规则：完整尾复制、文稿的
 下一来源 mark guard、冻结 mark 扫描和阶梯原生补全。原文见
 [IBLP 良序 PDF](https://github.com/QiRenrui/basic-laver-pattern/blob/main/IBLP_wellfoundedness_en.pdf)。
 本地核对的是 2026-09-11 的十页版本。

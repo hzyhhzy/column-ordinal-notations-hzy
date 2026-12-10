@@ -10,7 +10,7 @@ These are cited inputs, not vendored papers. Bibliographic names and versions we
 
 4. **Rachel Hunter, Well-Orderedness of the Bashicu Matrix System, v3.** [Record](https://arxiv.org/abs/2307.04606v3) · [HTML](https://arxiv.org/html/2307.04606v3). Standard BMS well-ordering and parent-table replication, especially Lemma 2.5. The current arXiv author name is Rachel Hunter; older drafts may use an earlier attribution. Quantitative nonstandard covers and the forest compiler here are additional local arguments.
 
-5. **Astra–Qi IBLP well-foundedness manuscript.** [Author-hosted PDF](https://github.com/QiRenrui/basic-laver-pattern/blob/main/IBLP_wellfoundedness_en.pdf). A version-specific rule reference for the short-tail correspondence. The legacy Python edition is separately pinned; no unproved general legacy/paper guard equivalence is imported.
+5. **@test_alpha0 and GPT, IBLP well-foundedness manuscript.** [Author-hosted PDF](https://github.com/QiRenrui/basic-laver-pattern/blob/main/IBLP_wellfoundedness_en.pdf). A version-specific rule reference for the short-tail correspondence. The legacy Python edition is separately pinned; no unproved general legacy/paper guard equivalence is imported.
 
 Steel's bounded-application theorem is used through the formulation cited in Qi's paper. It is not reproved here. The finite integer potential for total short-modify counts is proved locally.
 

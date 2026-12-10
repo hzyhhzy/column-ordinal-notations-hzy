@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "collection": "laver-table-lower-bounds",
-  "source_manifest_sha256_lf": "37156de96d7d8b1d4f1f2fd6d3fad7fa55b7165e1fb6486d539b74e6e90cdbe4",
+  "source_manifest_sha256_lf": "b4092bafb4dbc8908e476456bb56c352cc1fd0f1333068e565798ece54f17fac",
   "monolingual_markdown": [
     {
       "path": "01-blp-tower.zh-CN.md",
@@ -20,7 +20,7 @@
     },
     {
       "path": "BIBLIOGRAPHY.md",
-      "sha256_lf": "8ab6a8c0d20d8b78676be1da30ba8b6d64f3c2c7ffa133d75c0213038d423612",
+      "sha256_lf": "f2cd4a76ef8db2cd9812acce0a6111a3f39cec37efe42ebf45a060209363f3ff",
       "kind": "research-publication-or-guide"
     },
     {
@@ -205,7 +205,7 @@
     },
     {
       "path": "proofs/output/iblp-030-laver-20261014/short-tail-cofinality.zh-CN.md",
-      "sha256_lf": "f7a7970e89ebdd46077278a5a0d81980b4581db574ab66cdb6a88cc61d22610e",
+      "sha256_lf": "81c317e52149d1632a7e5d76f6e10e985cc4ccca6268700085101be21bcb542a",
       "kind": "original-language-proof-reading-edition"
     },
     {

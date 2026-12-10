@@ -353,12 +353,13 @@
       "source": "output/iblp-030-laver-20261014/short-tail-cofinality.zh-CN.md",
       "package": "proofs/output/iblp-030-laver-20261014/short-tail-cofinality.zh-CN.md",
       "source_sha256": "fcd599c7d2bae25313bded0e83ce01edf81e4e3a401fbfd443e63b68d26b833a",
-      "package_sha256": "f7a7970e89ebdd46077278a5a0d81980b4581db574ab66cdb6a88cc61d22610e",
+      "package_sha256": "81c317e52149d1632a7e5d76f6e10e985cc4ccca6268700085101be21bcb542a",
       "omitted_fixed_input_paragraphs": [],
       "adaptations": [
         "reading-edition-header-with-leading-h1",
         "portable-selected-proof-links",
-        "private-path-redaction"
+        "private-path-redaction",
+        "attribution-name-rewrite"
       ]
     },
     {
