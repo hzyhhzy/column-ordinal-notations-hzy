@@ -1,0 +1,168 @@
+{
+  "axioms": {
+    "Columns.pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Columns.passive_accessible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.Control.sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.Move.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.Plan.allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.Plan.first_digit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.Policy.ordered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.Policy.trichotomy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.Run.write": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.compare_digits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.cut_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.digit_wellFounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.directory_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.display_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.domain_wf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.exact_top": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.generated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.index_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.no_infinite_descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.omega_opening": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.open_high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.open_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.opening": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.strict_well_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.top_acc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WBM.triangle_accessible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "modules": 29,
+  "sha256_lf": {
+    "Blocks.lean": "b6811b88cf7f123ea867bc438fc8eec644701a9df9cf7785a59779fc84726284",
+    "Columns.lean": "6338e75227e679545e7f2a4f4a33ada1414c357392c761b750c79556718b9181",
+    "Control.lean": "7082027a914a4e158322f16c239db3721d251b56b533ca207278f71b2c288e3b",
+    "Counts.lean": "104dc518753a74eb1cee7b47be009038c1489fa4ee03e01854efabc12e15cfb0",
+    "Direct.lean": "5d22cd5d5406fef8edf87c339470403405130bbad7b0a9cead97ea18904b19d8",
+    "Directory.lean": "797c0d3f6bb5c3acf86ab9f2b1ccba8c0976b5335ef141a6a4bc63d9dbdfdf07",
+    "Exact.lean": "f7f6171c4490834e6f64c6ce9726ab5584f2d465d6e12fa606834fb45ce0c2b8",
+    "ExactSeeds.lean": "c730990c7cc9c4e81943a079ab5da1d37c01f8de2658b47f25b3e2d9d1cf6c3b",
+    "Extend.lean": "3ddc9e2b6a08dbaf9164ae92b832987bd35a915eb27f4af7fbaf045ac1b9a849",
+    "Grid.lean": "2c3ddad647fb31b167a23ef0ecd7eb0757bfe0bdfeb24c58c3ede5d65bde6458",
+    "Invariant.lean": "eb1f4b3eafd673cb0cbaf61cafdb2c5761fb2e9502ef2e14ceb1e4ff153045fe",
+    "Labels.lean": "bc6e4dd62b6c23d7ba362c7496c54d29c1132d32d537ae1545e0c70ed7561c70",
+    "Layers.lean": "43795b76cafd31f1676971dda87772fad8a371c9dda009764a6b77d4175d62b2",
+    "Lexical.lean": "a90278cdda8a6022c23b18bb5729f39f7aec911f5ab7e826250754b90971d6dd",
+    "Main.lean": "28405706cb331ea73d9eebbaf0a9fa4d3b49311e6e6bbc913c1ac6ff5b9a6160",
+    "Matrix.lean": "fed44bb8d8985d44e020bc4e6759d6df2e301e9bd4d04625e37192d7afaaef17",
+    "Offers.lean": "426f6739a4a7312e7fa6057d2d10a4891701f7376a1a7a6f3f68b9cc3bb6dc91",
+    "Opening.lean": "6d5d79d043e2b5c0b0bacef77ef8b8e113fd0ed41cdb6cdaf68f7d7be8fb48e2",
+    "Order.lean": "2e902ab3f0826bc34314d9a8e04d33a708054f5a0b6b3693fa8c224dff5501f1",
+    "Passive.lean": "73a2cf3cccfee6208101e6eb56976f471e8a9e28d56da2486ee06d03867fff5a",
+    "Plan.lean": "e48d3bc889d472e5c2ab8d0c12dd2d05d6280e0c811f8f83a9ce5e49c430ddd1",
+    "Prefix.lean": "561d308a7ef8cf2b09beec4ae2b0007e6581e0de3897e7554ecd75c546b336d6",
+    "Projection.lean": "a554d12e10230cdea60be2b1814900066f92e29096599726e09937882ca3d61f",
+    "Reflection.lean": "c537cdfd04045f60d7ac124d2e95ed1b556bc53f8c48e5496b18105aa963125b",
+    "Seeds.lean": "14f085b504f8495fd9cbc2fc4095771198969a47c6f6626ab1605d31e1f86bf9",
+    "Semantics.lean": "ec931c77d63fe58d7af5c69444e75ead5ac4ec1cf0845a45d488bb0100865d1d",
+    "Stability.lean": "f59842ce4b438bbb9bc165d606fee853f5536ac7d6bb593fb4274a57b6ec32a1",
+    "Stack.lean": "ca4d6cf20f46a4a11bd50bf30642950de4eda56b3efafcc910b8f2d362ae4570",
+    "Writer.lean": "aa5740c0b227f882ba71c6ff4a7cc36bdd770ec49341d6af6220b7b05b76c9ba",
+    "check.py": "46b278c0628345b2b8871bcb5eef5640aa81978639420098077631362a02232c",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "version": "4.33.1"
+}

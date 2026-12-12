@@ -1,4 +1,6 @@
-# Lean proofs for seven notations · [中文版](README.zh-CN.md)
+# Lean proofs for column notations · [中文版](README.zh-CN.md)
+
+2026-12-13 · [WBM](WBM/README.md) has a standalone proof of strict well-ordering and exact lexicographic comparison of the standard count words. Run `python -B lean/WBM/check.py` from the repository root. The 29 modules and 26 dependency reports have a [separate receipt](WBM/audit.json). The seven-system build, counts and historical receipts below keep their original scope.
 
 2026-10-22: [BTnSSBMS](BTnSSBMS/README.md) is a new, isolated **partial research
 formalization**, outside the completed seven-notation projects and their receipt

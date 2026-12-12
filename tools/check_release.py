@@ -78,6 +78,7 @@ MONOLINGUAL_ARCHIVES = frozenset({
 })
 NER_HASHES = {
     'notations/StepMS/StepMS.ne-rewritten.js': '8fee0cf9c15a6244fab3a1c755a6c158323120d3904619bd4e73291ad40eda06',
+    'notations/WBM/WBM.ne-rewritten.js': '2cf1ecbd4dd7a97840e3b9363acba4a94132aac707f334cb72521984731fc5b1',
     'external/BLBMS/BLBMS-v2.ne-rewritten.js': 'cbc903b931f08dda752dfa0e09738ca50d8c68b3eb75283315183dfcca77c7e6',
     'notations/CDMN/CDMN.ne-rewritten.js': '54f27196232b6a9e3f7bad1f320d165ea7e4c77aec448b4a1b627ebb8ae33205',
     'notations/DQDN/DQDN.ne-rewritten.js': 'b25e394be74f9351b899598e559aaf7367c3833d810a25a7b764dd184c3529c6',
@@ -529,7 +530,7 @@ def main():
     for path in pdfs:
         if not path.with_suffix('.md').is_file() or path.stat().st_size < 1000:
             problems.append(f'Invalid PDF/source pair: {path.relative_to(ROOT)}')
-    if {p.name for p in (ROOT/'notations').iterdir() if p.is_dir()} != {'SRPD','RPD','LRD','Omega-LRD3','ARD','ARD-legacy','IPD','ARD2','ARD2-legacy','SPD','CWY','CWY2','Omega-CWY','ACD','CSD','ICP','FMP','CTN','DQDN','CDMN','StepMS'}:
+    if {p.name for p in (ROOT/'notations').iterdir() if p.is_dir()} != {'SRPD','RPD','LRD','Omega-LRD3','ARD','ARD-legacy','IPD','ARD2','ARD2-legacy','SPD','CWY','CWY2','Omega-CWY','ACD','CSD','ICP','FMP','CTN','DQDN','CDMN','StepMS','WBM'}:
         problems.append('Unexpected notation directory')
     for relative, expected in NER_HASHES.items():
         actual = hashlib.sha256((ROOT/relative).read_bytes()).hexdigest()
@@ -671,6 +672,12 @@ def main():
     else:
         problems.append('Missing PDF build report')
     check_lean_receipt(problems)
+    wbm = subprocess.run([sys.executable, '-B', str(ROOT/'lean/WBM/check.py'), '--verify-only'],
+                         text=True, encoding='utf-8', capture_output=True, timeout=30)
+    if wbm.returncode:
+        problems.append('WBM source receipt check failed: '+wbm.stdout+wbm.stderr)
+    else:
+        print(wbm.stdout.strip())
     result = subprocess.run([sys.executable, '-B', str(ROOT/'lean/build.py'), '--check-only'],
                             text=True, encoding='utf-8', capture_output=True, timeout=40)
     if result.returncode:

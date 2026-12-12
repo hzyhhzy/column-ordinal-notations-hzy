@@ -1,5 +1,13 @@
 # 来源、版本与许可证 · [English](SOURCES.md)
 
+## WBM（2026-12-13）
+
+[WBM](research/wbm/README.zh-CN.md) 是本项目新设计的记号。随附的 Python、NER、Lean 代码及双语文稿为本次实现。NER 注册名为 `wired-bashicu-matrices-20261212`，三个基本列入口采用同一函数。[兼容测试](tests/wbm/ner.cjs)核对 [NER 固定版本](https://github.com/smilelee-lyx/ne-rewritten/tree/c539d8f68c5553da2d681c1251ea443b6b735e62)的注册、树和展开流程。
+
+- 基础矩阵采用整块 BMS 的父项写法，参考 [Rachel Hunter 引理 2.5](https://arxiv.org/html/2307.04606v3#S2)。
+- BMS 极限的识别及下界中下降列对手的想法来自 [Adam P. Goucher 的证明](https://github.com/apgoucher/z2_eq_bm4)及其 [MathOverflow 回答](https://mathoverflow.net/questions/518288/is-the-order-type-of-the-bashicu-matrix-system-the-proof-theoretic-ordinal-of-z#518402)。有限行精确对应的引用为[开放森林证明](https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/main/bms-bounds/FORESTS.md)。
+- WBM 高层的证明用同一路径上的两项搬运处理高阶概括。其有限阶算术上下界独立于上述 BMS 序型等式。Lean 使用 4.33.1 标准库，源码与公理依赖见[独立记录](lean/WBM/audit.json)。
+
 ## StepMS 与两种分支 BMS（2026-12-09）
 
 StepMS 由仓库作者 @hzyhhzy 与 fable5.2 共同创作。
@@ -129,6 +137,7 @@ LRD、Ω-LRD3 继续与选定工作版本逐字节一致。RPD、ARD 新增文�
 
 | 脚本 | SHA-256 |
 | --- | --- |
+| `notations/WBM/WBM.ne-rewritten.js` | `2cf1ecbd4dd7a97840e3b9363acba4a94132aac707f334cb72521984731fc5b1` |
 | `notations/StepMS/StepMS.ne-rewritten.js` | `8fee0cf9c15a6244fab3a1c755a6c158323120d3904619bd4e73291ad40eda06` |
 | `notations/RPD/RPD-mountain.ne-rewritten.js` | `447eaed4e88604a29ba4ccef329b05c57ef30d935b0a31166ff519805e352026` |
 | `notations/LRD/LRD.ne-rewritten.js` | `394fe4763e82708a99d66c2d88d3926c86c4be92ec35174b9205a292550740b1` |

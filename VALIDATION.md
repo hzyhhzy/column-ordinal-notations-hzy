@@ -1,5 +1,16 @@
 # Snapshot validation · [中文版](VALIDATION.zh-CN.md)
 
+## 2026-12-13 · WBM
+
+- [Fresh Lean build](lean/WBM/README.md) passed. Lean 4.33.1 compiled 29 modules sequentially from an empty temporary directory. The 26 axiom reports used only `propext`, `Classical.choice` and `Quot.sound`. Theorems include `WBM.strict_well_order`, `WBM.compare_digits` and `WBM.display_injective`.
+- [Python checks](tests/wbm/check.py) covered 2,246 reachable words, 8,984 expansions and 10,520 numerical BMS comparisons. Of 1,296 short inputs, 327 were accepted and 969 rejected. Independent forward computation and explicit paths also checked the pairs.
+- [Cross-language checks](tests/wbm/check.cjs) compared 8,984 expansions, 12,148 return entries, 2,246 list round trips and 388 KaTeX renderings on the same sample.
+- [NER integration](tests/wbm/ner.cjs) verified five source blobs and exercised 96 expansion operations, 15 input checks and all three fundamental-sequence hooks in the actual registrar and expansion loop.
+
+The repository-wide release checker reports the same 637 earlier documentation diagnostics as before this addition. Its only extra output is the successful WBM receipt check.
+
+The finite checks and the [Lean receipt](lean/WBM/audit.json) have separate scopes. The order-type and growth arguments are in the [bilingual papers](research/wbm/README.md).
+
 ## 2026-12-09 · StepMS
 
 - `python -B tests/stepms.py` checks 500 reachable terms, 2,000 one-step outputs, 1,000 raw or relative comparisons, and round trips for both input views.

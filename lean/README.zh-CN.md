@@ -1,4 +1,6 @@
-# 七个记号的 Lean 证明 · [English](README.md)
+# 列式记号的 Lean 证明 · [English](README.md)
+
+2026-12-13 · [WBM](WBM/README.zh-CN.md) 单独证明了标准域的严格良序和计数字典序的准确性。用 `python -B lean/WBM/check.py` 从仓库根目录独立重建。29 个模块和 26 项公理报告单列在 [WBM 核验记录](WBM/audit.json)，下方的七系统构建、模块数量和历史记录保持原范围。
 
 2026-10-22：新增独立的 [BTnSSBMS 部分研究形式化](BTnSSBMS/README.zh-CN.md)，
 不纳入下方已完成的七个记号项目及历史核验数量。

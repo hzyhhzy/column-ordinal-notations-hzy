@@ -2,9 +2,22 @@
 
 9 月 11 日 20:00，@Phyrion 公布了 [Y 序列的良序证明](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean)。不久后，@test_alpha0 进一步将所需的公理体系降低到 $KP_\omega+\text{存在不可数序数}$。本仓库收录 GPT6-astra 在阅读上述证明后设计的 RPD、LRD、Ω-LRD3、ARD、IPD、ARD2，以及它们的良序证明。其中，RPD 的定义所需篇幅短得多；下面的纸面比较链证明其序型不小于固定版本 1Y。LRD 和 Ω-LRD3 则是在此基础上进一步扩展得到的记号。ARD 则把行标改为此前列的地址，使行坐标本身也随展开移动。IPD 则使用有限层迭代树轮廓，连嵌套头内的引用也随列搬运。ARD2 回到每组仅三个自然数坐标的形式，允许行与根同时引用本列，并生成覆盖全上下文的根包。六者均有同一公理体系下的纸面良序证明。它们与 omega-Y 的整体比较仍未解决；已知的具体比较和公共初段见下文。
 
-本仓库收录列式记号的定义、可执行基本列展开器与证明／状态说明，也包含明确标注的伪序记号。源码快照更新于 **2026-12-09**，仓库地址为 [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy)。名称中的 `hzy` 来自仓库所有者的名字。
+本仓库收录列式记号的定义、可执行基本列展开器与证明／状态说明，也包含明确标注的伪序记号。源码快照更新于 **2026-12-13**，仓库地址为 [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy)。名称中的 `hzy` 来自仓库所有者的名字。
 
-记号实现收录 **SRPD、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、SPD、CWY、CWY2、Ω-CWY、ACD、CSD、ICP、FMP、CTN、DQDN、CDMN、StepMS**，其中候选、失败版本和伪序记号明确区分；记号良序性的 Lean 证明覆盖 **Y、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2**。另保留旧版 ARD-legacy、ARD2-legacy，其他 Ω-LRD 版本不收录。外部的 e0MN 系列和 BLBMS v2 另行收录并注明作者。
+记号实现收录 **SRPD、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、SPD、CWY、CWY2、Ω-CWY、ACD、CSD、ICP、FMP、CTN、DQDN、CDMN、StepMS、WBM**，其中候选、失败版本和伪序记号明确区分；记号良序性的 Lean 证明覆盖 **Y、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、WBM**。另保留旧版 ARD-legacy、ARD2-legacy，其他 Ω-LRD 版本不收录。外部的 e0MN 系列和 BLBMS v2 另行收录并注明作者。
+
+## WBM 与有限阶算术（2026-12-13）
+
+[WBM（带连线的 Bashicu 矩阵）](research/wbm/README.zh-CN.md)的计数序列直接按字典序比较。外顶端第 $n$ 项在 $n\ge2$ 时是 `1,n`。普通展开删末列再拼等宽块，第一份就确定了返回列的全部种类。`1,2` 是 $\omega$，`1,2,4` 是 $\varepsilon_0$，`1,3` 是 BMS 极限，`1,4` 是 $Z_3$ 的证明论序数。
+
+$$
+ |(1,n)|=|Z_{n-1}|_{\rm WO}\quad(n\ge3),\qquad
+ \boxed{\lim(\mathrm{WBM})=|Z_\omega|_{\rm WO}}.
+$$
+
+- [定义](notations/WBM/definition.zh-CN.md) · [四视图 NER](notations/WBM/WBM.ne-rewritten.js) · [Python](notations/WBM/wbm.py) · [计数、前缀与增长形状](notations/WBM/regularity.zh-CN.md)
+- [独立 Lean 项目](lean/WBM/README.zh-CN.md)证明确定的基本列及其生成域良序，且按计数比较恰好等价于展开可达序。
+- 纸面证明给出[有限行 BMS 定位](proofs/paper/wbm/matrix.zh-CN.md)、[有限阶算术上界](proofs/paper/wbm/upper.zh-CN.md)和[反向下界](proofs/paper/wbm/lower.zh-CN.md)。在 `1,4` 及更高的双列种子和外顶端，[同一端点的 SGH 经过线性换元即可超过 FGH](research/wbm/growth.zh-CN.md)。
 
 ## StepMS 阶梯矩阵（2026-12-09）
 
@@ -149,10 +162,11 @@ $$\alpha_{1Y}\le\alpha_{\mathrm{RPD}}<\alpha_{\mathrm{ARD}}
 
 ## 定义与展开器
 
-定义提供中英文。RPD 等十三个既有版本保留 **52 份 Markdown／PDF 定义文件**（含 FMP）；ACD、CSD、ICP、SRPD、CTN、DQDN、CDMN、StepMS 另有十六份 Markdown 定义，不新增 PDF。Markdown 默认英文，标题链接到中文版。
+定义提供中英文。RPD 等十三个既有版本保留 **52 份 Markdown／PDF 定义文件**（含 FMP）；ACD、CSD、ICP、SRPD、CTN、DQDN、CDMN、StepMS、WBM 另有十八份 Markdown 定义，不新增 PDF。Markdown 默认英文，标题链接到中文版。
 
 | 记号 | 英文定义 | 中文定义 | NER 展开器 | Python 展开器 |
 | --- | --- | --- | --- | --- |
+| WBM | [Markdown](notations/WBM/definition.md) | [Markdown](notations/WBM/definition.zh-CN.md) | [JavaScript](notations/WBM/WBM.ne-rewritten.js) | [wbm.py](notations/WBM/wbm.py) |
 | StepMS | [Markdown](notations/StepMS/definition.md) | [Markdown](notations/StepMS/definition.zh-CN.md) | [JavaScript](notations/StepMS/StepMS.ne-rewritten.js) | [open_stepms.py](notations/StepMS/open_stepms.py) |
 | CDMN — 良序未决 | [Markdown](notations/CDMN/definition.md) | [Markdown](notations/CDMN/definition.zh-CN.md) | [JavaScript](notations/CDMN/CDMN.ne-rewritten.js) | [cdmn.py](notations/CDMN/cdmn.py) |
 | SRPD — 公共初段 | [Markdown](notations/SRPD/definition.md) | [Markdown](notations/SRPD/definition.zh-CN.md) | [JavaScript](notations/SRPD/SRPD.ne-rewritten.js) | [srpd.py](notations/SRPD/srpd.py) |
@@ -209,7 +223,8 @@ $$
 - **FMP 纸面证明（ZFC + I3，未 Lean）：**[English Markdown](proofs/paper/fmp-well-ordering.md) · [English PDF](proofs/paper/fmp-well-ordering.pdf) · [中文 Markdown](proofs/paper/fmp-well-ordering.zh-CN.md) · [中文 PDF](proofs/paper/fmp-well-ordering.zh-CN.pdf)。这是另一个更强的充分公理上界，不是上面的弱 KP 上界。
 - **CDMN 有限性质（整体良序未决）：**[中文](proofs/paper/cdmn-properties.zh-CN.md) · [English](proofs/paper/cdmn-properties.md)。不加入下列 Lean 集合。
 - **Lean：**[英文构建说明与定理索引](lean/README.md) · [中文说明](lean/README.zh-CN.md)。
-- **独立 Lean 项目：**[Y](lean/Y/README.zh-CN.md) · [RPD](lean/RPD/README.zh-CN.md) · [LRD](lean/LRD/README.zh-CN.md) · [Ω-LRD3](lean/Omega-LRD3/README.zh-CN.md) · [ARD](lean/ARD/README.zh-CN.md) · [IPD](lean/IPD/README.zh-CN.md) · [ARD2](lean/ARD2/README.zh-CN.md)。
+- **WBM** · [独立 Lean 证明](lean/WBM/README.zh-CN.md) · [良序证明与序型的上界](proofs/paper/wbm/upper.zh-CN.md) · [序型的下界](proofs/paper/wbm/lower.zh-CN.md)。这个项目独立构建，不计入以下七个项目的联合审计。
+- **原七个独立 Lean 项目：**[Y](lean/Y/README.zh-CN.md) · [RPD](lean/RPD/README.zh-CN.md) · [LRD](lean/LRD/README.zh-CN.md) · [Ω-LRD3](lean/Omega-LRD3/README.zh-CN.md) · [ARD](lean/ARD/README.zh-CN.md) · [IPD](lean/IPD/README.zh-CN.md) · [ARD2](lean/ARD2/README.zh-CN.md)。
 - **可选联合入口：**[ARD2RevisionFinalAudit.lean](lean/src/ARD2RevisionFinalAudit.lean)。
 
 每个记号各有独立构建配置、输出和验证收据，只编译声明的依赖与[共享基础](lean/shared/README.zh-CN.md)；新版 ARD 和 ARD2 分别显式复用各自 legacy 语义后端，只有 Y 另需 BMS。新增记号不修改旧项目，也不强制重建旧证明。
@@ -238,6 +253,9 @@ Y 指固定上游提交 `1689b21131b488ec2ba2515bd630360371a2389d` 的继承祖�
 python tests/test_python.py
 python -B tests/dqdn.py
 python -B tests/cdmn.py
+python -B tests/wbm/check.py
+python -B tests/wbm/fixtures.py | node --max-old-space-size=256 tests/wbm/check.cjs
+python -B lean/WBM/check.py --verify-only
 python -B tests/stepms.py
 node --max-old-space-size=192 tests/stepms_srd.cjs
 node --max-old-space-size=256 tests/blbms.cjs
@@ -290,6 +308,7 @@ python tools/qa_pdfs.py
 ```text
 README.md / README.zh-CN.md       总入口
 notations/
+  WBM/                           双语定义、规整性、四视图 NER、Python
   StepMS/                        双语定义、三视图 NER、Python
   DQDN/                          有类型查询列、双语规则、四视图 NER、Python
   RPD/                           双语定义、PDF、JS、Python
@@ -306,9 +325,11 @@ notations/
   ACD/, CSD/, ICP/               双语 Markdown、JS／Python；未决或失败候选
 external/                       @test_alpha0 的 e0MN 系列与 @142857cs 的 BLBMS v2 展开器
 proofs/paper/                     原有证明、SPD 文稿、CWY2 等价与对应审计
+  wbm/                          WBM 矩阵证明、有限阶算术上下界
 research/                       双语比较总览、证明归档及较早研究文稿
 ai-docs/                        给 AI 阅读的双语指南与交接文档
 lean/                           源码依赖集合、固定版本与有界构建工具
+  WBM/                          独立的 WBM 良序与计数比较证明
 tests/                          有界展开器与构建验证器回归测试
 tools/                          可复现 PDF 生成及 QA
 ```

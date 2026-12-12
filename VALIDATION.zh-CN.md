@@ -1,5 +1,16 @@
 # 快照验收记录 · [English](VALIDATION.md)
 
+## 2026-12-13 · WBM
+
+- [独立 Lean 重建](lean/WBM/README.zh-CN.md)通过。Lean 4.33.1 从空的临时目录顺序编译 29 个模块，核对 26 项公理报告，所用公理限于 `propext`、`Classical.choice` 和 `Quot.sound`。证明包括 `WBM.strict_well_order`、`WBM.compare_digits` 和 `WBM.display_injective`。
+- [Python](tests/wbm/check.py)检查 2,246 个可达词、8,984 次展开和 10,520 次数值 BMS 对照。1,296 个短输入中接受 327 个，拒绝 969 个。另用独立的正向算法和显式路径核对配对。
+- [跨语言检查](tests/wbm/check.cjs)核对同一组词的 8,984 次展开、12,148 个返回项、2,246 次列表回读以及 388 次 KaTeX 渲染。
+- [NER 集成](tests/wbm/ner.cjs)先核对五个源码对象，再在实际注册器和展开循环中核对 96 次展开操作、15 项输入检查和三个基本列入口。
+
+仓库整体验收仍报告与本次收录前逐条相同的 637 条旧文档问题，输出中只增加了 WBM 核验记录通过的一行。
+
+有限测试与 [Lean 核验记录](lean/WBM/audit.json)范围不同。序型等号及增长率结论的证明见[双语文稿索引](research/wbm/README.zh-CN.md)。
+
 ## 2026-12-09 · StepMS
 
 - `python -B tests/stepms.py` 核对 500 个标准式、2,000 次一步展开、1,000 次整式或带基址比较，并核对两种可输入视图的往返。

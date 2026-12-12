@@ -4,6 +4,12 @@ This directory keeps exploratory order-type comparisons separate from the well-o
 
 本目录专门存放推导、比较思路与未完成结论，不与正式良序证明或 Lean 已验证定理混在一起。每份总结区分纸面论证、局部引理、程序核验及未证候选。
 
+## WBM and finite-order arithmetic / WBM 与有限阶算术（2026-12-13）
+
+$\lim(\mathrm{WBM})=|Z_\omega|_{\rm WO}$. [Results and proofs](wbm/README.md) · [结论与证明](wbm/README.zh-CN.md)
+
+The growth papers compare SGH and FGH after a linear change of input at each high seed and at the external top. 增长率文稿比较同一个端点处的 SGH 和 FGH，并给出线性换元的证明。[Growth](wbm/growth.md) · [增长率](wbm/growth.zh-CN.md) · [Lean](../lean/WBM/README.md)
+
 ## StepMS, BBMS and the SRD cut / StepMS 整体比较与 SRD 定位（2026-12-09）
 
 $\lim(\mathrm{StepMS})\le\lim(\mathrm{BBMS})=\lim(\mathrm{BTBMS})$. [English proof](stepms/comparison.md) · [中文证明](stepms/comparison.zh-CN.md)

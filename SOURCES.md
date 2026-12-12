@@ -1,5 +1,13 @@
 # Sources, versions and licenses · [中文版](SOURCES.zh-CN.md)
 
+## WBM (2026-12-13)
+
+[WBM](research/wbm/README.md) is a new notation developed for this project, with original Python, NER and Lean sources and bilingual papers. The NER registration ID is `wired-bashicu-matrices-20261212`. All three fundamental-sequence hooks use the same function. The [integration test](tests/wbm/ner.cjs) exercises registration, trees and expansion on [the pinned NER revision](https://github.com/smilelee-lyx/ne-rewritten/tree/c539d8f68c5553da2d681c1251ea443b6b735e62).
+
+- The underlying parent matrices use whole-block BMS. See [Rachel Hunter's Lemma 2.5](https://arxiv.org/html/2307.04606v3#S2).
+- The BMS limit identification and the idea of a descent adversary in the lower bound come from [Adam P. Goucher's proof](https://github.com/apgoucher/z2_eq_bm4) and his [MathOverflow answer](https://mathoverflow.net/questions/518288/is-the-order-type-of-the-bashicu-matrix-system-the-proof-theoretic-ordinal-of-z#518402). The exact finite-row identification uses the [open-forest proof](https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/main/bms-bounds/FORESTS.md).
+- Higher WBM levels transport a pair on one path to handle higher-order comprehension. Their finite-order bounds are independent of the cited BMS order-type equalities. Lean uses the 4.33.1 standard library with a [separate source and axiom receipt](lean/WBM/audit.json).
+
 ## StepMS and the branching matrix systems (2026-12-09)
 
 The repository owner @hzyhhzy and fable5.2 co-created StepMS.
@@ -115,6 +123,7 @@ LRD and Ω-LRD3 remain byte-identical to their selected working versions. RPD an
 
 | Script | SHA-256 |
 | --- | --- |
+| `notations/WBM/WBM.ne-rewritten.js` | `2cf1ecbd4dd7a97840e3b9363acba4a94132aac707f334cb72521984731fc5b1` |
 | `notations/StepMS/StepMS.ne-rewritten.js` | `8fee0cf9c15a6244fab3a1c755a6c158323120d3904619bd4e73291ad40eda06` |
 | `notations/RPD/RPD-mountain.ne-rewritten.js` | `447eaed4e88604a29ba4ccef329b05c57ef30d935b0a31166ff519805e352026` |
 | `notations/LRD/LRD.ne-rewritten.js` | `394fe4763e82708a99d66c2d88d3926c86c4be92ec35174b9205a292550740b1` |
