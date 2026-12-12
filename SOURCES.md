@@ -1,5 +1,13 @@
 # Sources, versions and licenses · [中文版](SOURCES.zh-CN.md)
 
+## StepMS and the branching matrix systems (2026-12-09)
+
+The repository owner @hzyhhzy and fable5.2 co-created StepMS.
+
+The [StepMS expander](notations/StepMS/StepMS.ne-rewritten.js) is a byte-for-byte copy of the supplied `StepMS.ne-rewritten.js`, registration ID `stepms-open-v01`. This release uses the pointer view and default `FS`. Both `FS_short` and `FS_alter` alias that same function. The status comment in the original JS predates the comparison proof. The [Python implementation](notations/StepMS/open_stepms.py) is a port prepared for this repository.
+
+The [whole-system comparison](research/stepms/comparison.md) uses the default NER rules in [BBM.ts](https://github.com/SmileLee-lyx/ne-rewritten/blob/54c52155ffce858a5752fa25a839e857b529e3ea/src/notations/BM-like/BBM.ts) (Branching BMS) and [BTBM.ts](https://github.com/SmileLee-lyx/ne-rewritten/blob/54c52155ffce858a5752fa25a839e857b529e3ea/src/notations/BM-like/BTBM.ts) (BTBMS). The underlying BTBMS well-ordering result is credited to @Asheep233. The paper specifies which finite structural properties it uses. The [SRD localization](research/stepms/srd-cut.md) uses the repository's [implicit-root SRPD expander](notations/SRPD/SRPD.ne-rewritten.js). Both comparisons are paper proofs.
+
 ## BLBMS v2 and BTBMS (2026-12-07)
 
 - **@142857cs introduced BLBMS.** The [BLBMS v2 expander](external/BLBMS/BLBMS-v2.ne-rewritten.js) is the supplied `blbms_v2 (1).js`, registration ID `blbms-v2`. The filename changed, and the bytes and line endings are preserved. Its SHA-256 is `cbc903b931f08dda752dfa0e09738ca50d8c68b3eb75283315183dfcca77c7e6`. No separate redistribution license was identified in the supplied script.
@@ -107,6 +115,7 @@ LRD and Ω-LRD3 remain byte-identical to their selected working versions. RPD an
 
 | Script | SHA-256 |
 | --- | --- |
+| `notations/StepMS/StepMS.ne-rewritten.js` | `8fee0cf9c15a6244fab3a1c755a6c158323120d3904619bd4e73291ad40eda06` |
 | `notations/RPD/RPD-mountain.ne-rewritten.js` | `447eaed4e88604a29ba4ccef329b05c57ef30d935b0a31166ff519805e352026` |
 | `notations/LRD/LRD.ne-rewritten.js` | `394fe4763e82708a99d66c2d88d3926c86c4be92ec35174b9205a292550740b1` |
 | `notations/Omega-LRD3/Omega-LRD3.ne-rewritten.js` | `fe33b1a35891e9efb9eb5932ab94456053769b6b58df41ea9f36eb57a262f3ab` |

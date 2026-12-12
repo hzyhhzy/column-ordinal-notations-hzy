@@ -2,9 +2,18 @@
 
 9 月 11 日 20:00，@Phyrion 公布了 [Y 序列的良序证明](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean)。不久后，@test_alpha0 进一步将所需的公理体系降低到 $KP_\omega+\text{存在不可数序数}$。本仓库收录 GPT6-astra 在阅读上述证明后设计的 RPD、LRD、Ω-LRD3、ARD、IPD、ARD2，以及它们的良序证明。其中，RPD 的定义所需篇幅短得多；下面的纸面比较链证明其序型不小于固定版本 1Y。LRD 和 Ω-LRD3 则是在此基础上进一步扩展得到的记号。ARD 则把行标改为此前列的地址，使行坐标本身也随展开移动。IPD 则使用有限层迭代树轮廓，连嵌套头内的引用也随列搬运。ARD2 回到每组仅三个自然数坐标的形式，允许行与根同时引用本列，并生成覆盖全上下文的根包。六者均有同一公理体系下的纸面良序证明。它们与 omega-Y 的整体比较仍未解决；已知的具体比较和公共初段见下文。
 
-本仓库收录列式记号的定义、可执行基本列展开器与证明／状态说明，也包含明确标注的伪序记号。源码快照更新于 **2026-12-07**，仓库地址为 [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy)。名称中的 `hzy` 来自仓库所有者的名字。
+本仓库收录列式记号的定义、可执行基本列展开器与证明／状态说明，也包含明确标注的伪序记号。源码快照更新于 **2026-12-09**，仓库地址为 [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy)。名称中的 `hzy` 来自仓库所有者的名字。
 
-记号实现收录 **SRPD、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、SPD、CWY、CWY2、Ω-CWY、ACD、CSD、ICP、FMP、CTN、DQDN、CDMN**，其中候选、失败版本和伪序记号明确区分；记号良序性的 Lean 证明覆盖 **Y、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2**。另保留旧版 ARD-legacy、ARD2-legacy，其他 Ω-LRD 版本不收录。外部的 e0MN 系列和 BLBMS v2 另行收录并注明作者。
+记号实现收录 **SRPD、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、SPD、CWY、CWY2、Ω-CWY、ACD、CSD、ICP、FMP、CTN、DQDN、CDMN、StepMS**，其中候选、失败版本和伪序记号明确区分；记号良序性的 Lean 证明覆盖 **Y、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2**。另保留旧版 ARD-legacy、ARD2-legacy，其他 Ω-LRD 版本不收录。外部的 e0MN 系列和 BLBMS v2 另行收录并注明作者。
+
+## StepMS 阶梯矩阵（2026-12-09）
+
+StepMS 由仓库作者 @hzyhhzy 与 fable5.2 共同创作。
+
+StepMS 的一列用父地址和累计段顶记录各段。段顶本身也是列串，可以指回外层。仓库收录双语定义、原版三视图展开器与 Python 参考实现。[中文定义](notations/StepMS/definition.zh-CN.md) · [NER](notations/StepMS/StepMS.ne-rewritten.js) · [Python](notations/StepMS/open_stepms.py)
+
+- **整体比较。** $\lim(\mathrm{StepMS})\le\lim(\mathrm{BBMS})=\lim(\mathrm{BTBMS})$。三个全标准域嵌入给出这个结论，也把 BTBMS 的良序性传给 StepMS。StepMS 一侧能否取等尚未确定。[比较证明](research/stepms/comparison.zh-CN.md)
+- **SRD 的位置。** 这里的 SRD 即隐含首列的 SRPD。它的整个标准域能嵌入 StepMS 指针式 `V = ()(1^(1))(2)` 的严格初段。结合既有 SRPD 有限行库引理，还可把 `X = ()(1^(1))(1)(3^(1))` 的初段严格放在 SRD 极限以下。上端 $|V|$ 与 SRD 极限的等号未决。[定位证明与端点路径](research/stepms/srd-cut.zh-CN.md)
 
 ## BLBMS v2 良序与 BTBMS 极限（2026-12-07）
 
@@ -140,10 +149,11 @@ $$\alpha_{1Y}\le\alpha_{\mathrm{RPD}}<\alpha_{\mathrm{ARD}}
 
 ## 定义与展开器
 
-定义提供中英文。RPD 等十三个既有版本保留 **52 份 Markdown／PDF 定义文件**（含 FMP）；ACD、CSD、ICP、SRPD、CTN、DQDN、CDMN 另有十四份 Markdown 定义，不新增 PDF。Markdown 默认英文，标题链接到中文版。
+定义提供中英文。RPD 等十三个既有版本保留 **52 份 Markdown／PDF 定义文件**（含 FMP）；ACD、CSD、ICP、SRPD、CTN、DQDN、CDMN、StepMS 另有十六份 Markdown 定义，不新增 PDF。Markdown 默认英文，标题链接到中文版。
 
 | 记号 | 英文定义 | 中文定义 | NER 展开器 | Python 展开器 |
 | --- | --- | --- | --- | --- |
+| StepMS | [Markdown](notations/StepMS/definition.md) | [Markdown](notations/StepMS/definition.zh-CN.md) | [JavaScript](notations/StepMS/StepMS.ne-rewritten.js) | [open_stepms.py](notations/StepMS/open_stepms.py) |
 | CDMN — 良序未决 | [Markdown](notations/CDMN/definition.md) | [Markdown](notations/CDMN/definition.zh-CN.md) | [JavaScript](notations/CDMN/CDMN.ne-rewritten.js) | [cdmn.py](notations/CDMN/cdmn.py) |
 | SRPD — 公共初段 | [Markdown](notations/SRPD/definition.md) | [Markdown](notations/SRPD/definition.zh-CN.md) | [JavaScript](notations/SRPD/SRPD.ne-rewritten.js) | [srpd.py](notations/SRPD/srpd.py) |
 | RPD | [Markdown](notations/RPD/definition.md) · [PDF](notations/RPD/definition.pdf) | [Markdown](notations/RPD/definition.zh-CN.md) · [PDF](notations/RPD/definition.zh-CN.pdf) | [JavaScript](notations/RPD/RPD-mountain.ne-rewritten.js) | [rpd.py](notations/RPD/rpd.py) |
@@ -228,6 +238,8 @@ Y 指固定上游提交 `1689b21131b488ec2ba2515bd630360371a2389d` 的继承祖�
 python tests/test_python.py
 python -B tests/dqdn.py
 python -B tests/cdmn.py
+python -B tests/stepms.py
+node --max-old-space-size=192 tests/stepms_srd.cjs
 node --max-old-space-size=256 tests/blbms.cjs
 python tests/test_ard.py
 python tests/test_ard_legacy.py
@@ -278,6 +290,7 @@ python tools/qa_pdfs.py
 ```text
 README.md / README.zh-CN.md       总入口
 notations/
+  StepMS/                        双语定义、三视图 NER、Python
   DQDN/                          有类型查询列、双语规则、四视图 NER、Python
   RPD/                           双语定义、PDF、JS、Python
   LRD/                           双语定义、PDF、JS、Python

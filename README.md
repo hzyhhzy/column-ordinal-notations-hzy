@@ -2,9 +2,18 @@
 
 At 20:00 on September 11, @Phyrion published a [well-ordering proof for the Y-sequence system](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean). Shortly afterwards, @test_alpha0 reduced the required axiomatic foundation to $KP_\omega+\text{there exists an uncountable ordinal}$. This repository collects RPD, LRD, Ω-LRD3, ARD, IPD, and ARD2, notation systems devised by GPT6-astra after studying those proofs, together with their well-ordering proofs. RPD admits a much shorter definition than Y; the paper comparison chain below proves it is at least as strong as the fixed 1Y definition. LRD and Ω-LRD3 are further extensions of that construction. ARD makes row labels into references to earlier columns, so the row coordinate itself moves during expansion. IPD uses finite-level iterated tree profiles and relocates references even inside nested heads. ARD2 returns to three natural-number coordinates, allowing both row and root SELF references and full-context root packages. All six admit paper well-ordering proofs in the same axiomatic system. Whole-system comparisons with omega-Y remain open; the specific known comparisons and common initial segments are recorded below.
 
-Definitions, executable fundamental sequences, and proof/status documents for column notations, including explicitly marked pseudo-orders. This source snapshot was updated on **2026-12-07** for [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy). The suffix `hzy` refers to the repository owner's name.
+Definitions, executable fundamental sequences, and proof/status documents for column notations, including explicitly marked pseudo-orders. This source snapshot was updated on **2026-12-09** for [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy). The suffix `hzy` refers to the repository owner's name.
 
-The notation implementations are **SRPD, RPD, LRD, Ω-LRD3, ARD, IPD, ARD2, SPD, CWY, CWY2, Ω-CWY, ACD, CSD, ICP, FMP, CTN, DQDN and CDMN**, with the candidate/failed/pseudo-order distinctions below. The notation well-ordering Lean collection covers **Y, RPD, LRD, Ω-LRD3, ARD, IPD and ARD2**. ARD-legacy and ARD2-legacy are retained as explicit previous editions; other Ω-LRD variants are excluded. The e0MN family and BLBMS v2 are credited separately as external notations.
+The notation implementations are **SRPD, RPD, LRD, Ω-LRD3, ARD, IPD, ARD2, SPD, CWY, CWY2, Ω-CWY, ACD, CSD, ICP, FMP, CTN, DQDN, CDMN and StepMS**, with the candidate/failed/pseudo-order distinctions below. The notation well-ordering Lean collection covers **Y, RPD, LRD, Ω-LRD3, ARD, IPD and ARD2**. ARD-legacy and ARD2-legacy are retained as explicit previous editions; other Ω-LRD variants are excluded. The e0MN family and BLBMS v2 are credited separately as external notations.
+
+## StepMS staircase matrices (2026-12-09)
+
+The repository owner @hzyhhzy and fable5.2 co-created StepMS.
+
+Each StepMS column records a parent and a cumulative endpoint for each interval of rows. The endpoint is itself a word of columns and can refer to an enclosing column. [Definition](notations/StepMS/definition.md) · [Original three-view NER expander](notations/StepMS/StepMS.ne-rewritten.js) · [Python kernel](notations/StepMS/open_stepms.py)
+
+- **Whole-system comparison.** $\lim(\mathrm{StepMS})\le\lim(\mathrm{BBMS})=\lim(\mathrm{BTBMS})$. Three embeddings on the full standard domains prove the chain and transfer BTBMS well-ordering to StepMS. Equality on the StepMS side remains open. [Comparison proof](research/stepms/comparison.md)
+- **The SRD cut.** SRD denotes implicit-root SRPD. Its whole domain embeds strictly below the StepMS pointer expression `V = ()(1^(1))(2)`. The earlier finite SRPD row-closure lemma also places the cut at `X = ()(1^(1))(1)(3^(1))` strictly below the SRD limit. Equality of the SRD limit with $|V|$ is open. [Localization proof and endpoint paths](research/stepms/srd-cut.md)
 
 ## BLBMS v2 and the BTBMS limit (2026-12-07)
 
@@ -140,10 +149,11 @@ This too is a **paper comparison, not yet Lean-formalized**. It claims neither a
 
 ## Definitions and expanders
 
-Definitions are available in English and Chinese. Thirteen existing editions retain **52 Markdown/PDF definition artifacts** (including FMP); ACD, CSD, ICP, SRPD, CTN, DQDN and CDMN have fourteen further Markdown definitions without new PDFs. English Markdown is the default, with a title link to Chinese.
+Definitions are available in English and Chinese. Thirteen existing editions retain **52 Markdown/PDF definition artifacts** (including FMP); ACD, CSD, ICP, SRPD, CTN, DQDN, CDMN and StepMS have sixteen further Markdown definitions without new PDFs. English Markdown is the default, with a title link to Chinese.
 
 | Notation | English definition | Chinese definition | NER expander | Python expander |
 | --- | --- | --- | --- | --- |
+| StepMS | [Markdown](notations/StepMS/definition.md) | [Markdown](notations/StepMS/definition.zh-CN.md) | [JavaScript](notations/StepMS/StepMS.ne-rewritten.js) | [open_stepms.py](notations/StepMS/open_stepms.py) |
 | CDMN — well-ordering open | [Markdown](notations/CDMN/definition.md) | [Markdown](notations/CDMN/definition.zh-CN.md) | [JavaScript](notations/CDMN/CDMN.ne-rewritten.js) | [cdmn.py](notations/CDMN/cdmn.py) |
 | SRPD — common initial segment | [Markdown](notations/SRPD/definition.md) | [Markdown](notations/SRPD/definition.zh-CN.md) | [JavaScript](notations/SRPD/SRPD.ne-rewritten.js) | [srpd.py](notations/SRPD/srpd.py) |
 | RPD | [Markdown](notations/RPD/definition.md) · [PDF](notations/RPD/definition.pdf) | [Markdown](notations/RPD/definition.zh-CN.md) · [PDF](notations/RPD/definition.zh-CN.pdf) | [JavaScript](notations/RPD/RPD-mountain.ne-rewritten.js) | [rpd.py](notations/RPD/rpd.py) |
@@ -228,6 +238,8 @@ Run the bounded expander and build-verifier tests from this directory:
 python tests/test_python.py
 python -B tests/dqdn.py
 python -B tests/cdmn.py
+python -B tests/stepms.py
+node --max-old-space-size=192 tests/stepms_srd.cjs
 node --max-old-space-size=256 tests/blbms.cjs
 python tests/test_ard.py
 python tests/test_ard_legacy.py
@@ -278,6 +290,7 @@ See [validation and provenance](VALIDATION.md) for the checks performed on this 
 ```text
 README.md / README.zh-CN.md       Main entry points
 notations/
+  StepMS/                        Bilingual rules, three-view NER, Python
   DQDN/                          Typed-query columns, bilingual rules, four-view NER, Python
   RPD/                           Bilingual definitions, PDFs, JS, Python
   LRD/                           Bilingual definitions, PDFs, JS, Python

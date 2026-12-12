@@ -4,6 +4,12 @@ This directory keeps exploratory order-type comparisons separate from the well-o
 
 本目录专门存放推导、比较思路与未完成结论，不与正式良序证明或 Lean 已验证定理混在一起。每份总结区分纸面论证、局部引理、程序核验及未证候选。
 
+## StepMS, BBMS and the SRD cut / StepMS 整体比较与 SRD 定位（2026-12-09）
+
+$\lim(\mathrm{StepMS})\le\lim(\mathrm{BBMS})=\lim(\mathrm{BTBMS})$. [English proof](stepms/comparison.md) · [中文证明](stepms/comparison.zh-CN.md)
+
+SRD (implicit-root SRPD) embeds below the standard StepMS term `()(1^(1))(2)`. 该端点能否取等尚未确定；文稿也说明反向严格界所引用的 SRPD 有限行库定理。[Location and proof](stepms/srd-cut.md) · [定位证明](stepms/srd-cut.zh-CN.md)
+
 ## BLBMS v2 and the BTBMS limit / BLBMS v2 良序与 BTBMS 极限（2026-12-07）
 
 [English guide](blbms/README.md) · [中文导读](blbms/README.zh-CN.md) · [原版 JS / Original JS](../external/BLBMS/BLBMS-v2.ne-rewritten.js)

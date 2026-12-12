@@ -1,5 +1,13 @@
 # 来源、版本与许可证 · [English](SOURCES.md)
 
+## StepMS 与两种分支 BMS（2026-12-09）
+
+StepMS 由仓库作者 @hzyhhzy 与 fable5.2 共同创作。
+
+[StepMS 展开器](notations/StepMS/StepMS.ne-rewritten.js)逐字节收录自提供的 `StepMS.ne-rewritten.js`，注册 ID 为 `stepms-open-v01`。本文采用默认指针视图和 `FS`，`FS_short` 和 `FS_alter` 在此文件中均指向同一函数。文件头的「良序性未经证明」写于本次比较证明之前。[Python 参考实现](notations/StepMS/open_stepms.py)为本仓库移植。
+
+[全域比较](research/stepms/comparison.zh-CN.md)对应 NER 固定版本的 [BBM.ts](https://github.com/SmileLee-lyx/ne-rewritten/blob/54c52155ffce858a5752fa25a839e857b529e3ea/src/notations/BM-like/BBM.ts)（Branching BMS）和 [BTBM.ts](https://github.com/SmileLee-lyx/ne-rewritten/blob/54c52155ffce858a5752fa25a839e857b529e3ea/src/notations/BM-like/BTBM.ts)（BTBMS）的默认规则。BTBMS 标准域良序结果来自 @Asheep233，文稿列出调用的有限结构性质。[SRD 定位](research/stepms/srd-cut.zh-CN.md)以本仓库已有的[隐含首列 SRPD 实现](notations/SRPD/SRPD.ne-rewritten.js)为源。两篇比较均为纸面论证。
+
 ## BLBMS v2 与 BTBMS（2026-12-07）
 
 - **记号作者为 @142857cs。** [BLBMS v2 展开器](external/BLBMS/BLBMS-v2.ne-rewritten.js)来自提供的 `blbms_v2 (1).js`，注册 ID 为 `blbms-v2`。只改文件名，保留原文件字节与换行。SHA-256 为 `cbc903b931f08dda752dfa0e09738ca50d8c68b3eb75283315183dfcca77c7e6`。脚本随附的说明未注明独立的再分发许可。
@@ -121,6 +129,7 @@ LRD、Ω-LRD3 继续与选定工作版本逐字节一致。RPD、ARD 新增文�
 
 | 脚本 | SHA-256 |
 | --- | --- |
+| `notations/StepMS/StepMS.ne-rewritten.js` | `8fee0cf9c15a6244fab3a1c755a6c158323120d3904619bd4e73291ad40eda06` |
 | `notations/RPD/RPD-mountain.ne-rewritten.js` | `447eaed4e88604a29ba4ccef329b05c57ef30d935b0a31166ff519805e352026` |
 | `notations/LRD/LRD.ne-rewritten.js` | `394fe4763e82708a99d66c2d88d3926c86c4be92ec35174b9205a292550740b1` |
 | `notations/Omega-LRD3/Omega-LRD3.ne-rewritten.js` | `fe33b1a35891e9efb9eb5932ab94456053769b6b58df41ea9f36eb57a262f3ab` |

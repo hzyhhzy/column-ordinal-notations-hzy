@@ -1,5 +1,15 @@
 # Snapshot validation · [中文版](VALIDATION.zh-CN.md)
 
+## 2026-12-09 · StepMS
+
+- `python -B tests/stepms.py` checks 500 reachable terms, 2,000 one-step outputs, 1,000 raw or relative comparisons, and round trips for both input views.
+- `node --max-old-space-size=192 tests/stepms_srd.cjs` replays seven distinct diagonal seeds (2 through 8) and 115 SRD source expansions using the packaged expanders. For 75 edges every right cut is also replayed natively. The run used 16,195 native StepMS steps and used the paper's right-cut lemma for 468 other trims.
+- `node --max-old-space-size=192 tests/stepms_limits.cjs <NER-checkout>` uses the pinned NER checkout and its TypeScript dependency. It checks four source Git blobs, 10 seed indices and 48 shifted-seed identities. It replays 27 complete target paths for each of StepMS→BBMS, BBMS→BTBMS and BTBMS→BBMS, totalling 190 target steps.
+
+The repository-wide release check reported the same 637 documentation diagnostics before and after this addition (language counterparts, title links and existing broken links). The StepMS additions passed the checks that apply to them.
+
+These are bounded checks. The [comparison paper](research/stepms/comparison.md) and the [SRD localization](research/stepms/srd-cut.md) state the universal arguments and the well-ordering input.
+
 ## 2026-12-07 · BLBMS v2
 
 The [collection](research/blbms/README.md) contains two paper proofs. Run `node --max-old-space-size=256 tests/blbms.cjs` from the repository root. The test replays all 23 steps to `()(1^(2))(2)`, checks its children at indices 0 through 8, distinguishes the two displays of the first positive child, and checks raw versus completed copies in the star example. It passed with the original script whose SHA-256 is pinned in `tools/check_release.py`. The test does not establish a transfinite result.

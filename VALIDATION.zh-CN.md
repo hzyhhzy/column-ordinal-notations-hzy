@@ -1,5 +1,15 @@
 # 快照验收记录 · [English](VALIDATION.md)
 
+## 2026-12-09 · StepMS
+
+- `python -B tests/stepms.py` 核对 500 个标准式、2,000 次一步展开、1,000 次整式或带基址比较，并核对两种可输入视图的往返。
+- `node --max-old-space-size=192 tests/stepms_srd.cjs` 用原版 StepMS 与仓库 SRPD 回放七个不同对角种子（2 至 8）和 115 次源展开。其中 75 次连同右截断全部使用原生展开。合计 16,195 个原生 StepMS 步，其余部分使用 468 次纸面引理允许的右截断。
+- `node --max-old-space-size=192 tests/stepms_limits.cjs <NER目录>` 使用固定版本 NER 源码及该检出目录的 TypeScript 依赖。程序验证四份源文件的 Git blob，核对 10 个种子指标、48 个移位种子等式，并对 StepMS→BBMS、BBMS→BTBMS、BTBMS→BBMS 各回放 27 条完整目标路径，共 190 个目标步。
+
+仓库整体验收在本次收录前后均报出相同的 637 条旧文档问题，涉及语言对应文件、标题和已有失效链接。StepMS 新增文件的适用检查已通过。
+
+上述均为有限检查。全称结论及传递良序性所需的前提见[比较证明](research/stepms/comparison.zh-CN.md)和[SRD 定位](research/stepms/srd-cut.zh-CN.md)。
+
 ## 2026-12-07 · BLBMS v2
 
 [专题](research/blbms/README.zh-CN.md)收录两份纸面证明。在仓库根目录运行 `node --max-old-space-size=256 tests/blbms.cjs`，可重放从顶元到 `()(1^(2))(2)` 的 23 步路径，核对第 0 至 8 项、第一正项的两种显示，以及补星例的原生复制和补全结果。测试已通过。原版脚本的 SHA-256 已加入 `tools/check_release.py`。这些有限检查只验证程序约定。
