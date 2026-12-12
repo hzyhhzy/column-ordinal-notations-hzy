@@ -1,5 +1,15 @@
 # 快照验收记录 · [English](VALIDATION.md)
 
+## 2026-12-13 · WBM-C
+
+- [Lean 4.33.1](lean/WBM-C/README.zh-CN.md) 从空临时目录按依赖顺序编译 38 个模块，核对 [27 项公理报告](lean/WBM-C/audit.json)。两个零元定理不依赖任何公理，其余仅使用 `propext`、`Classical.choice` 和 `Quot.sound`。
+- [Python](tests/wbm-c/check.py) 用独立的正向传递、显式路径与整段复制核对 2,452 个式子和 9,808 次展开。另核对 18 组颜色、1,000 组加法结合律。1,296 个短输入中接受 293 个、拒绝 1,003 个。
+- [跨语言测试](tests/wbm-c/check.cjs) 对照同一批展开、20,320 个返回项、2,452 次列表解析和 430 次 KaTeX 渲染。[集成测试](tests/wbm-c/ner.cjs) 加载 NER 注册器和展开循环，三个入口共完成 108 次展开与 21 项标准性检查。
+- [中文定义 PDF](notations/WBM-C/definition.zh-CN.pdf) 共六页，已逐页渲染检查，边界检测无异常。序数值及增长率的证明见[双语导读](research/wbm-c/README.zh-CN.md)。
+
+全仓检查仍有原来的 637 条旧文档问题。与上一次 WBM 发布时逐行比对，只多出一条 WBM-C 核验记录通过的输出。
+
+
 ## 2026-12-13 · WBM
 
 - [独立 Lean 重建](lean/WBM/README.zh-CN.md)通过。Lean 4.33.1 从空的临时目录顺序编译 29 个模块，核对 26 项公理报告，所用公理限于 `propext`、`Classical.choice` 和 `Quot.sound`。证明包括 `WBM.strict_well_order`、`WBM.compare_digits` 和 `WBM.display_injective`。

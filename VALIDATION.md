@@ -1,5 +1,15 @@
 # Snapshot validation · [中文版](VALIDATION.zh-CN.md)
 
+## 2026-12-13 · WBM-C
+
+- [Lean 4.33.1](lean/WBM-C/README.md) compiled 38 modules sequentially in a fresh temporary directory and checked [27 axiom reports](lean/WBM-C/audit.json). Both zero laws are axiom-free. All other reports use only `propext`, `Classical.choice` and `Quot.sound`.
+- [Python](tests/wbm-c/check.py) checked 2,452 words and 9,808 expansions with independent forward transport, explicit paths and whole copies. Additional checks covered 18 colour cases and 1,000 associativity cases. Of 1,296 short inputs, 293 were accepted and 1,003 rejected.
+- The [cross-language test](tests/wbm-c/check.cjs) checked the same expansions, 20,320 return entries, 2,452 list round trips and 430 KaTeX renderings. The [NER integration](tests/wbm-c/ner.cjs) used the actual registrar and expansion loop for 108 expansions and 21 standardness checks across the three hooks.
+- All six pages of the [Chinese definition PDF](notations/WBM-C/definition.zh-CN.pdf) passed bounds checks and were rendered for visual review. See the [bilingual guide](research/wbm-c/README.md) for the paper results on ordinal values and growth.
+
+The release check still reports the same 637 older documentation issues. Comparing its full output with the preceding WBM release leaves one added line, the successful WBM-C receipt check.
+
+
 ## 2026-12-13 · WBM
 
 - [Fresh Lean build](lean/WBM/README.md) passed. Lean 4.33.1 compiled 29 modules sequentially from an empty temporary directory. The 26 axiom reports used only `propext`, `Classical.choice` and `Quot.sound`. Theorems include `WBM.strict_well_order`, `WBM.compare_digits` and `WBM.display_injective`.

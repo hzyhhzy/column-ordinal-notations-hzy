@@ -4,6 +4,12 @@ This directory keeps exploratory order-type comparisons separate from the well-o
 
 本目录专门存放推导、比较思路与未完成结论，不与正式良序证明或 Lean 已验证定理混在一起。每份总结区分纸面论证、局部引理、程序核验及未证候选。
 
+## WBM-C and Cantor sums / WBM-C 与康托尔和（2026-12-13）
+
+[English guide](wbm-c/README.md) · [中文导读](wbm-c/README.zh-CN.md) · [中文定义 PDF](../notations/WBM-C/definition.zh-CN.pdf) · [Lean](../lean/WBM-C/README.md)
+
+Each 1 starts an independent summand. The order type remains $\mathrm{PTO}(Z_\omega)$. 每个 1 开始一个独立加数。普通标准式恰是按不增次序拼接的标准单段，序型保持不变。
+
 ## WBM and finite-order arithmetic / WBM 与有限阶算术（2026-12-13）
 
 $\lim(\mathrm{WBM})=|Z_\omega|_{\rm WO}$. [Results and proofs](wbm/README.md) · [结论与证明](wbm/README.zh-CN.md)

@@ -1,5 +1,11 @@
 # Sources, versions and licenses · [中文版](SOURCES.zh-CN.md)
 
+## WBM-C (2026-12-13)
+
+[WBM-C](research/wbm-c/README.md) adds whole-segment copying and local addresses to this project's WBM. The Python and NER implementations run independently. The NER registration ID is `wired-bashicu-matrices-cantor-20261213`, so it can be installed alongside WBM. The three fundamental-sequence hooks use one function. The [integration test](tests/wbm-c/ner.cjs) uses the same NER revision as below.
+
+The [separate Lean entry point](lean/WBM-C/README.md) imports 28 original WBM modules. See the [full inventory and axiom reports](lean/WBM-C/audit.json). The [order-type proof](proofs/paper/wbm-c/order.md) uses the WBM matrix and finite-order arguments, with the same external BMS references as WBM.
+
 ## WBM (2026-12-13)
 
 [WBM](research/wbm/README.md) is a new notation developed for this project, with original Python, NER and Lean sources and bilingual papers. The NER registration ID is `wired-bashicu-matrices-20261212`. All three fundamental-sequence hooks use the same function. The [integration test](tests/wbm/ner.cjs) exercises registration, trees and expansion on [the pinned NER revision](https://github.com/smilelee-lyx/ne-rewritten/tree/c539d8f68c5553da2d681c1251ea443b6b735e62).
@@ -123,6 +129,7 @@ LRD and Ω-LRD3 remain byte-identical to their selected working versions. RPD an
 
 | Script | SHA-256 |
 | --- | --- |
+| `notations/WBM-C/WBM-C.ne-rewritten.js` | `9118c48b0f279974afa9d3ff17b615237f0951d44ecab042d7e0a416a510e685` |
 | `notations/WBM/WBM.ne-rewritten.js` | `2cf1ecbd4dd7a97840e3b9363acba4a94132aac707f334cb72521984731fc5b1` |
 | `notations/StepMS/StepMS.ne-rewritten.js` | `8fee0cf9c15a6244fab3a1c755a6c158323120d3904619bd4e73291ad40eda06` |
 | `notations/RPD/RPD-mountain.ne-rewritten.js` | `447eaed4e88604a29ba4ccef329b05c57ef30d935b0a31166ff519805e352026` |

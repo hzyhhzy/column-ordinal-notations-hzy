@@ -1,5 +1,11 @@
 # 来源、版本与许可证 · [English](SOURCES.md)
 
+## WBM-C（2026-12-13）
+
+[WBM-C](research/wbm-c/README.zh-CN.md) 在本项目的 WBM 上引入完整段复制和段内编号。Python 和 NER 各自独立运行。NER 注册名为 `wired-bashicu-matrices-cantor-20261213`，可与原版同时安装。三个基本列入口调用同一函数。[集成测试](tests/wbm-c/ner.cjs)使用下文同一 NER 版本。
+
+[独立 Lean 入口](lean/WBM-C/README.zh-CN.md) 依赖 WBM 的 28 个原模块，完整文件清单与公理报告见[记录](lean/WBM-C/audit.json)。[纸面证明](proofs/paper/wbm-c/order.zh-CN.md)在原 WBM 的矩阵证明和有限阶算术上下界上证明序型等号，BMS 的外部引用与 WBM 相同。
+
 ## WBM（2026-12-13）
 
 [WBM](research/wbm/README.zh-CN.md) 是本项目新设计的记号。随附的 Python、NER、Lean 代码及双语文稿为本次实现。NER 注册名为 `wired-bashicu-matrices-20261212`，三个基本列入口采用同一函数。[兼容测试](tests/wbm/ner.cjs)核对 [NER 固定版本](https://github.com/smilelee-lyx/ne-rewritten/tree/c539d8f68c5553da2d681c1251ea443b6b735e62)的注册、树和展开流程。
@@ -137,6 +143,7 @@ LRD、Ω-LRD3 继续与选定工作版本逐字节一致。RPD、ARD 新增文�
 
 | 脚本 | SHA-256 |
 | --- | --- |
+| `notations/WBM-C/WBM-C.ne-rewritten.js` | `9118c48b0f279974afa9d3ff17b615237f0951d44ecab042d7e0a416a510e685` |
 | `notations/WBM/WBM.ne-rewritten.js` | `2cf1ecbd4dd7a97840e3b9363acba4a94132aac707f334cb72521984731fc5b1` |
 | `notations/StepMS/StepMS.ne-rewritten.js` | `8fee0cf9c15a6244fab3a1c755a6c158323120d3904619bd4e73291ad40eda06` |
 | `notations/RPD/RPD-mountain.ne-rewritten.js` | `447eaed4e88604a29ba4ccef329b05c57ef30d935b0a31166ff519805e352026` |

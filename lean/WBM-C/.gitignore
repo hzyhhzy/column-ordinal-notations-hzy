@@ -1,0 +1,4 @@
+.build/
+*.olean
+__pycache__/
+*.ir

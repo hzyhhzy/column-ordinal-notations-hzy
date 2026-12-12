@@ -4,7 +4,21 @@
 
 本仓库收录列式记号的定义、可执行基本列展开器与证明／状态说明，也包含明确标注的伪序记号。源码快照更新于 **2026-12-13**，仓库地址为 [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy)。名称中的 `hzy` 来自仓库所有者的名字。
 
-记号实现收录 **SRPD、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、SPD、CWY、CWY2、Ω-CWY、ACD、CSD、ICP、FMP、CTN、DQDN、CDMN、StepMS、WBM**，其中候选、失败版本和伪序记号明确区分；记号良序性的 Lean 证明覆盖 **Y、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、WBM**。另保留旧版 ARD-legacy、ARD2-legacy，其他 Ω-LRD 版本不收录。外部的 e0MN 系列和 BLBMS v2 另行收录并注明作者。
+记号实现收录 **SRPD、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、SPD、CWY、CWY2、Ω-CWY、ACD、CSD、ICP、FMP、CTN、DQDN、CDMN、StepMS、WBM、WBM-C**，其中候选、失败版本和伪序记号明确区分。记号良序性的 Lean 证明覆盖 **Y、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、WBM、WBM-C**。另保留旧版 ARD-legacy、ARD2-legacy，其他 Ω-LRD 版本不收录。外部的 e0MN 系列和 BLBMS v2 另行收录并注明作者。
+
+## WBM-C 与独立加数（2026-12-13）
+
+**每个 1 开始一个独立加数。** 在 [WBM-C](research/wbm-c/README.zh-CN.md) 中，`1,3,1,3,1,2,4` 表示 $\lim(\mathrm{BMS})\cdot2+\varepsilon_0$。展开末段 `1,2,4` 时，前两个加数原样保留。默认显示全部数字，切换到“分段和”才合并相同段的重数。
+
+$$
+ \lvert(1,n)\rvert=\mathrm{PTO}(Z_{n-1})\quad(n\ge3),\qquad
+ \boxed{\lim(\mathrm{WBM\text{-}C})=\lim(\mathrm{WBM})=\mathrm{PTO}(Z_\omega)}.
+$$
+
+- [定义](notations/WBM-C/definition.zh-CN.md) · [中文定义 PDF](notations/WBM-C/definition.zh-CN.pdf) · [五视图 NER](notations/WBM-C/WBM-C.ne-rewritten.js) · [Python](notations/WBM-C/wbm_c.py)
+- [Lean](lean/WBM-C/README.zh-CN.md) 证明良序、计数比较、标准域恰为单段不增的有限和，以及加法结合律。
+- [纸面证明](proofs/paper/wbm-c/order.zh-CN.md)给出康托尔标准形和各个种子的序型。[增长率证明](research/wbm-c/README.zh-CN.md)说明同一端点的 SGH 与 FGH 比较仍成立。
+
 
 ## WBM 与有限阶算术（2026-12-13）
 
@@ -162,10 +176,11 @@ $$\alpha_{1Y}\le\alpha_{\mathrm{RPD}}<\alpha_{\mathrm{ARD}}
 
 ## 定义与展开器
 
-定义提供中英文。RPD 等十三个既有版本保留 **52 份 Markdown／PDF 定义文件**（含 FMP）；ACD、CSD、ICP、SRPD、CTN、DQDN、CDMN、StepMS、WBM 另有十八份 Markdown 定义，不新增 PDF。Markdown 默认英文，标题链接到中文版。
+定义提供中英文。RPD 等十三个既有版本保留 **52 份 Markdown／PDF 定义文件**（含 FMP）。ACD、CSD、ICP、SRPD、CTN、DQDN、CDMN、StepMS、WBM 另有十八份 Markdown 定义，没有对应 PDF。WBM-C 另有两份 Markdown 定义和一份中文 PDF。Markdown 默认英文，标题链接到中文版。
 
 | 记号 | 英文定义 | 中文定义 | NER 展开器 | Python 展开器 |
 | --- | --- | --- | --- | --- |
+| WBM-C | [Markdown](notations/WBM-C/definition.md) | [Markdown](notations/WBM-C/definition.zh-CN.md) · [PDF](notations/WBM-C/definition.zh-CN.pdf) | [JavaScript](notations/WBM-C/WBM-C.ne-rewritten.js) | [wbm_c.py](notations/WBM-C/wbm_c.py) |
 | WBM | [Markdown](notations/WBM/definition.md) | [Markdown](notations/WBM/definition.zh-CN.md) | [JavaScript](notations/WBM/WBM.ne-rewritten.js) | [wbm.py](notations/WBM/wbm.py) |
 | StepMS | [Markdown](notations/StepMS/definition.md) | [Markdown](notations/StepMS/definition.zh-CN.md) | [JavaScript](notations/StepMS/StepMS.ne-rewritten.js) | [open_stepms.py](notations/StepMS/open_stepms.py) |
 | CDMN — 良序未决 | [Markdown](notations/CDMN/definition.md) | [Markdown](notations/CDMN/definition.zh-CN.md) | [JavaScript](notations/CDMN/CDMN.ne-rewritten.js) | [cdmn.py](notations/CDMN/cdmn.py) |
@@ -223,6 +238,7 @@ $$
 - **FMP 纸面证明（ZFC + I3，未 Lean）：**[English Markdown](proofs/paper/fmp-well-ordering.md) · [English PDF](proofs/paper/fmp-well-ordering.pdf) · [中文 Markdown](proofs/paper/fmp-well-ordering.zh-CN.md) · [中文 PDF](proofs/paper/fmp-well-ordering.zh-CN.pdf)。这是另一个更强的充分公理上界，不是上面的弱 KP 上界。
 - **CDMN 有限性质（整体良序未决）：**[中文](proofs/paper/cdmn-properties.zh-CN.md) · [English](proofs/paper/cdmn-properties.md)。不加入下列 Lean 集合。
 - **Lean：**[英文构建说明与定理索引](lean/README.md) · [中文说明](lean/README.zh-CN.md)。
+- **WBM-C** · [Lean 与公理报告](lean/WBM-C/README.zh-CN.md) · [标准形定理与序型](proofs/paper/wbm-c/order.zh-CN.md)。独立构建，复用原 WBM 基础模块。
 - **WBM** · [独立 Lean 证明](lean/WBM/README.zh-CN.md) · [良序证明与序型的上界](proofs/paper/wbm/upper.zh-CN.md) · [序型的下界](proofs/paper/wbm/lower.zh-CN.md)。这个项目独立构建，不计入以下七个项目的联合审计。
 - **原七个独立 Lean 项目：**[Y](lean/Y/README.zh-CN.md) · [RPD](lean/RPD/README.zh-CN.md) · [LRD](lean/LRD/README.zh-CN.md) · [Ω-LRD3](lean/Omega-LRD3/README.zh-CN.md) · [ARD](lean/ARD/README.zh-CN.md) · [IPD](lean/IPD/README.zh-CN.md) · [ARD2](lean/ARD2/README.zh-CN.md)。
 - **可选联合入口：**[ARD2RevisionFinalAudit.lean](lean/src/ARD2RevisionFinalAudit.lean)。
@@ -253,6 +269,9 @@ Y 指固定上游提交 `1689b21131b488ec2ba2515bd630360371a2389d` 的继承祖�
 python tests/test_python.py
 python -B tests/dqdn.py
 python -B tests/cdmn.py
+python -B tests/wbm-c/check.py
+python -B tests/wbm-c/fixtures.py | node --max-old-space-size=256 tests/wbm-c/check.cjs
+python -B lean/WBM-C/check.py --verify-only
 python -B tests/wbm/check.py
 python -B tests/wbm/fixtures.py | node --max-old-space-size=256 tests/wbm/check.cjs
 python -B lean/WBM/check.py --verify-only
@@ -288,7 +307,7 @@ python -B notations/ICP/check_infinite_chain.py
 
 如果受限宿主不允许 Node 启动 Python，可用两个受限进程执行同一交叉测试：`python -B tests/test_cwy.py --fixtures | node --max-old-space-size=256 tests/cwy_family.mjs --fixtures-stdin`。这不会跳过 Python 对照。
 
-重建记号文档和两份 BLBMS 论文的 PDF 需要 Pandoc、Node.js、文档工具依赖及适当的本机字体。
+重建双语成对的记号文档和两份 BLBMS 论文的 PDF 需要 Pandoc、Node.js、文档工具依赖及适当的本机字体。单独排版的 [WBM-C 中文定义 PDF](notations/WBM-C/definition.zh-CN.pdf) 使用 ReportLab 和 STIX 数学字体，同目录附 [Markdown 源稿](notations/WBM-C/definition.zh-CN.md)。
 
 ```sh
 python -m pip install -r tools/requirements.txt
@@ -308,6 +327,7 @@ python tools/qa_pdfs.py
 ```text
 README.md / README.zh-CN.md       总入口
 notations/
+  WBM-C/                         双语定义、中文 PDF、五视图 NER、Python
   WBM/                           双语定义、规整性、四视图 NER、Python
   StepMS/                        双语定义、三视图 NER、Python
   DQDN/                          有类型查询列、双语规则、四视图 NER、Python
@@ -325,10 +345,12 @@ notations/
   ACD/, CSD/, ICP/               双语 Markdown、JS／Python；未决或失败候选
 external/                       @test_alpha0 的 e0MN 系列与 @142857cs 的 BLBMS v2 展开器
 proofs/paper/                     原有证明、SPD 文稿、CWY2 等价与对应审计
+  wbm-c/                        康托尔标准形与种子序型
   wbm/                          WBM 矩阵证明、有限阶算术上下界
 research/                       双语比较总览、证明归档及较早研究文稿
 ai-docs/                        给 AI 阅读的双语指南与交接文档
 lean/                           源码依赖集合、固定版本与有界构建工具
+  WBM-C/                        WBM-C 良序、标准单段与加法
   WBM/                          独立的 WBM 良序与计数比较证明
 tests/                          有界展开器与构建验证器回归测试
 tools/                          可复现 PDF 生成及 QA

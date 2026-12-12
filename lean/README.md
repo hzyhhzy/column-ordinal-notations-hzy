@@ -1,5 +1,7 @@
 # Lean proofs for column notations · [中文版](README.zh-CN.md)
 
+2026-12-13 · [WBM-C](WBM-C/README.md) proves well-ordering, comparison by counts, nonincreasing segment normal forms and associativity of addition. Run `python -B lean/WBM-C/check.py` for the separate build. The 38 modules include 28 shared with WBM. See the [27 axiom reports](WBM-C/audit.json).
+
 2026-12-13 · [WBM](WBM/README.md) has a standalone proof of strict well-ordering and exact lexicographic comparison of the standard count words. Run `python -B lean/WBM/check.py` from the repository root. The 29 modules and 26 dependency reports have a [separate receipt](WBM/audit.json). The seven-system build, counts and historical receipts below keep their original scope.
 
 2026-10-22: [BTnSSBMS](BTnSSBMS/README.md) is a new, isolated **partial research

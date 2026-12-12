@@ -446,5 +446,13 @@
     "bytes": 4892236,
     "sha256": "9757c71062b993971ef63e14e71e04a82f492886fd82c4df931596d727d7d196",
     "warnings": []
+  },
+  {
+    "source": "notations/WBM-C/definition.zh-CN.md",
+    "pdf": "notations/WBM-C/definition.zh-CN.pdf",
+    "pages": 6,
+    "bytes": 384814,
+    "sha256": "ae33149014f29d2a788dcc83031c0e807b8558ed91c31554bc69d8fee49615e7",
+    "warnings": []
   }
 ]

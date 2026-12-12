@@ -1,5 +1,7 @@
 # 列式记号的 Lean 证明 · [English](README.md)
 
+2026-12-13 · [WBM-C](WBM-C/README.zh-CN.md) 证明良序、计数比较、单段不增的标准形与加法结合律。用 `python -B lean/WBM-C/check.py` 独立重建，38 个模块中有 28 个复用 WBM，另附 [27 项公理报告](WBM-C/audit.json)。
+
 2026-12-13 · [WBM](WBM/README.zh-CN.md) 单独证明了标准域的严格良序和计数字典序的准确性。用 `python -B lean/WBM/check.py` 从仓库根目录独立重建。29 个模块和 26 项公理报告单列在 [WBM 核验记录](WBM/audit.json)，下方的七系统构建、模块数量和历史记录保持原范围。
 
 2026-10-22：新增独立的 [BTnSSBMS 部分研究形式化](BTnSSBMS/README.zh-CN.md)，

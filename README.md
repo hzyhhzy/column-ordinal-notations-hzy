@@ -4,7 +4,21 @@ At 20:00 on September 11, @Phyrion published a [well-ordering proof for the Y-se
 
 Definitions, executable fundamental sequences, and proof/status documents for column notations, including explicitly marked pseudo-orders. This source snapshot was updated on **2026-12-13** for [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy). The suffix `hzy` refers to the repository owner's name.
 
-The notation implementations are **SRPD, RPD, LRD, Ω-LRD3, ARD, IPD, ARD2, SPD, CWY, CWY2, Ω-CWY, ACD, CSD, ICP, FMP, CTN, DQDN, CDMN, StepMS and WBM**, with the candidate/failed/pseudo-order distinctions below. The notation well-ordering Lean collection covers **Y, RPD, LRD, Ω-LRD3, ARD, IPD, ARD2 and WBM**. ARD-legacy and ARD2-legacy are retained as explicit previous editions; other Ω-LRD variants are excluded. The e0MN family and BLBMS v2 are credited separately as external notations.
+The notation implementations are **SRPD, RPD, LRD, Ω-LRD3, ARD, IPD, ARD2, SPD, CWY, CWY2, Ω-CWY, ACD, CSD, ICP, FMP, CTN, DQDN, CDMN, StepMS, WBM and WBM-C**, with the candidate/failed/pseudo-order distinctions below. The notation well-ordering Lean collection covers **Y, RPD, LRD, Ω-LRD3, ARD, IPD, ARD2, WBM and WBM-C**. ARD-legacy and ARD2-legacy are retained as explicit previous editions. Other Ω-LRD variants are excluded. The e0MN family and BLBMS v2 are credited separately as external notations.
+
+## WBM-C · Independent summands (2026-12-13)
+
+**Every 1 starts a new summand.** In [WBM-C](research/wbm-c/README.md), `1,3,1,3,1,2,4` denotes $\lim(\mathrm{BMS})\cdot2+\varepsilon_0$. Expanding the final `1,2,4` leaves both earlier summands intact. The default view shows all digits. A separate sum view collects equal segments.
+
+$$
+ \lvert(1,n)\rvert=\mathrm{PTO}(Z_{n-1})\quad(n\ge3),\qquad
+ \boxed{\lim(\mathrm{WBM\text{-}C})=\lim(\mathrm{WBM})=\mathrm{PTO}(Z_\omega)}.
+$$
+
+- [Definition](notations/WBM-C/definition.md) · [Chinese PDF](notations/WBM-C/definition.zh-CN.pdf) · [Five-view NER](notations/WBM-C/WBM-C.ne-rewritten.js) · [Python](notations/WBM-C/wbm_c.py)
+- [Lean](lean/WBM-C/README.md) proves well-ordering, comparison by counts, the exact domain of nonincreasing sums and associativity.
+- The [paper](proofs/paper/wbm-c/order.md) identifies Cantor normal forms and the seed values. The [growth argument](research/wbm-c/README.md) transfers the same-endpoint SGH and FGH comparison to WBM-C.
+
 
 ## WBM and finite-order arithmetic (2026-12-13)
 
@@ -162,10 +176,11 @@ This too is a **paper comparison, not yet Lean-formalized**. It claims neither a
 
 ## Definitions and expanders
 
-Definitions are available in English and Chinese. Thirteen existing editions retain **52 Markdown/PDF definition artifacts** (including FMP); ACD, CSD, ICP, SRPD, CTN, DQDN, CDMN, StepMS and WBM have eighteen further Markdown definitions without new PDFs. English Markdown is the default, with a title link to Chinese.
+Definitions are available in English and Chinese. Thirteen existing editions retain **52 Markdown/PDF definition artifacts** (including FMP). ACD, CSD, ICP, SRPD, CTN, DQDN, CDMN, StepMS and WBM have eighteen further Markdown definitions without PDFs. WBM-C adds two Markdown definitions and a Chinese PDF. English Markdown is the default, with a title link to Chinese.
 
 | Notation | English definition | Chinese definition | NER expander | Python expander |
 | --- | --- | --- | --- | --- |
+| WBM-C | [Markdown](notations/WBM-C/definition.md) | [Markdown](notations/WBM-C/definition.zh-CN.md) · [PDF](notations/WBM-C/definition.zh-CN.pdf) | [JavaScript](notations/WBM-C/WBM-C.ne-rewritten.js) | [wbm_c.py](notations/WBM-C/wbm_c.py) |
 | WBM | [Markdown](notations/WBM/definition.md) | [Markdown](notations/WBM/definition.zh-CN.md) | [JavaScript](notations/WBM/WBM.ne-rewritten.js) | [wbm.py](notations/WBM/wbm.py) |
 | StepMS | [Markdown](notations/StepMS/definition.md) | [Markdown](notations/StepMS/definition.zh-CN.md) | [JavaScript](notations/StepMS/StepMS.ne-rewritten.js) | [open_stepms.py](notations/StepMS/open_stepms.py) |
 | CDMN — well-ordering open | [Markdown](notations/CDMN/definition.md) | [Markdown](notations/CDMN/definition.zh-CN.md) | [JavaScript](notations/CDMN/CDMN.ne-rewritten.js) | [cdmn.py](notations/CDMN/cdmn.py) |
@@ -223,6 +238,7 @@ Here KP includes full set induction. The paper does not add a power-set axiom, f
 - **FMP paper (ZFC + I3; not Lean-formalized):** [English Markdown](proofs/paper/fmp-well-ordering.md) · [English PDF](proofs/paper/fmp-well-ordering.pdf) · [Chinese Markdown](proofs/paper/fmp-well-ordering.zh-CN.md) · [Chinese PDF](proofs/paper/fmp-well-ordering.zh-CN.pdf). This is a separate stronger axiom bound, not the weak-KP bound above.
 - **CDMN finite properties (well-ordering open):** [English](proofs/paper/cdmn-properties.md) · [中文](proofs/paper/cdmn-properties.zh-CN.md). Not added to the Lean collection below.
 - **Lean:** [Build instructions and theorem index](lean/README.md) · [Chinese instructions](lean/README.zh-CN.md).
+- **WBM-C** · [Lean and axiom reports](lean/WBM-C/README.md) · [Normal form theorem and order type](proofs/paper/wbm-c/order.md). A separate build imports the original WBM kernel.
 - **WBM** · [Standalone Lean proof](lean/WBM/README.md) · [Well-ordering and upper bound](proofs/paper/wbm/upper.md) · [Lower bound](proofs/paper/wbm/lower.md). This project builds independently of the seven-system audit below.
 - **Original seven independent Lean projects:** [Y](lean/Y/README.md) · [RPD](lean/RPD/README.md) · [LRD](lean/LRD/README.md) · [Ω-LRD3](lean/Omega-LRD3/README.md) · [ARD](lean/ARD/README.md) · [IPD](lean/IPD/README.md) · [ARD2](lean/ARD2/README.md).
 - **Optional aggregate entry:** [ARD2RevisionFinalAudit.lean](lean/src/ARD2RevisionFinalAudit.lean).
@@ -253,6 +269,9 @@ Run the bounded expander and build-verifier tests from this directory:
 python tests/test_python.py
 python -B tests/dqdn.py
 python -B tests/cdmn.py
+python -B tests/wbm-c/check.py
+python -B tests/wbm-c/fixtures.py | node --max-old-space-size=256 tests/wbm-c/check.cjs
+python -B lean/WBM-C/check.py --verify-only
 python -B tests/wbm/check.py
 python -B tests/wbm/fixtures.py | node --max-old-space-size=256 tests/wbm/check.cjs
 python -B lean/WBM/check.py --verify-only
@@ -288,7 +307,7 @@ Follow [the Lean instructions](lean/README.md) for pinned dependencies and the s
 
 If a restricted host disallows Node spawning Python, run the same cross-language CWY test as two bounded processes: `python -B tests/test_cwy.py --fixtures | node --max-old-space-size=256 tests/cwy_family.mjs --fixtures-stdin`. This does not skip the Python oracle.
 
-Rebuilding the notation PDFs and both BLBMS papers requires Pandoc, Node.js, the document-tool dependencies and suitable local fonts.
+Rebuilding the paired notation PDFs and both BLBMS papers requires Pandoc, Node.js, the document-tool dependencies and suitable local fonts. The separately typeset [Chinese WBM-C reference](notations/WBM-C/definition.zh-CN.pdf) uses ReportLab and STIX math fonts. Its [Markdown source](notations/WBM-C/definition.zh-CN.md) is available alongside it.
 
 ```sh
 python -m pip install -r tools/requirements.txt
@@ -308,6 +327,7 @@ See [validation and provenance](VALIDATION.md) for the checks performed on this 
 ```text
 README.md / README.zh-CN.md       Main entry points
 notations/
+  WBM-C/                         Bilingual rules, Chinese PDF, five-view NER, Python
   WBM/                           Bilingual rules, regularity, four-view NER, Python
   StepMS/                        Bilingual rules, three-view NER, Python
   DQDN/                          Typed-query columns, bilingual rules, four-view NER, Python
@@ -326,10 +346,12 @@ notations/
   ACD/, CSD/, ICP/               Bilingual Markdown, JS/Python; open or failed candidates
 external/                       e0MN and strong e0MN by @test_alpha0, BLBMS v2 by @142857cs
 proofs/paper/                    Existing proofs, SPD manuscript, CWY2 equivalence and audits
+  wbm-c/                        Cantor normal forms and exact seed values
   wbm/                          WBM matrices and finite-order bounds
 research/                       Bilingual comparison catalogue, proof archives and older notes
 ai-docs/                        Bilingual guides and handoff documents for AI readers
 lean/                           Source closure, dependency pins, bounded build
+  WBM-C/                        WBM-C well-order, summands and addition
   WBM/                          Standalone WBM well-order and count comparison
 tests/                          Bounded expander and verifier regression tests
 tools/                          Reproducible PDF generation and QA
