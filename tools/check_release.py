@@ -104,6 +104,7 @@ NER_HASHES = {
     'notations/ARD2/ARD2.ne-rewritten.js': '0b50ff720cd33874f2401ea24ef2fc951ba5df21d81935b73d5bfde1aab7a562',
     'notations/SPD/SPD.ne-rewritten.js': 'd693c23564a766ecbbe3072cd200632c49b490d47d18428e1310ea438e85f266',
 }
+ZW_MANUSCRIPTS_SHA256 = '59920f14e4894f10e192f25971bb5fa18e847124ae30285d892fda60a12a8243'
 SRPD_ARCHIVE_MANIFEST_SHA256 = '41e9b307324156545e05ce64735681aa7014c1da916608f8e4163a78c2329033'
 LAVER_PUBLICATION_MANIFEST_SHA256 = '98ec75d9226104769a2d20fd31ca43ebf3eb2848bf42653749f6411167dc63b2'
 LEAN_ROOTS = {
@@ -175,6 +176,26 @@ def check_laver_bounds_collection():
     lean_receipt = json.loads(receipt_check.stdout)
     print(f'Laver Lean: {lean_receipt["compiled_modules"]} compiled modules; '
           'exact source, log, and final-axiom receipt integrity checked')
+    return manuscripts
+
+
+def check_zw_manuscripts():
+    """Register the exact original-language Zw manuscripts, leaving new guides bilingual."""
+    directory = ROOT / 'research/zw-design'
+    inventory = directory / 'manuscripts.txt'
+    if sha256_lf(inventory) != ZW_MANUSCRIPTS_SHA256:
+        raise ValueError('Zw manuscript inventory changed')
+    manuscripts = set()
+    for line in inventory.read_text(encoding='utf-8').splitlines():
+        digest, name = line.split('  ', 1)
+        path = directory / name
+        relative = path.relative_to(ROOT).as_posix()
+        if (not path.resolve().is_relative_to(directory.resolve())
+                or path.suffix != '.md' or relative in manuscripts):
+            raise ValueError(f'Invalid Zw manuscript path: {name}')
+        if sha256_lf(path) != digest:
+            raise ValueError(f'Zw manuscript changed: {name}')
+        manuscripts.add(relative)
     return manuscripts
 
 
@@ -471,6 +492,10 @@ def main():
     files = list(release_files())
     problems, links = [], 0
     archives = set(MONOLINGUAL_ARCHIVES)
+    try:
+        archives.update(check_zw_manuscripts())
+    except (ValueError, OSError) as error:
+        problems.append('Zw manuscript inventory: ' + str(error))
     try:
         archives.update(check_srpd_archive())
     except (ValueError, KeyError, OSError) as error:

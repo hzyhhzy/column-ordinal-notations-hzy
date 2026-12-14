@@ -6,6 +6,10 @@
 
 记号实现收录 **SRPD、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、SPD、CWY、CWY2、Ω-CWY、ACD、CSD、ICP、FMP、CTN、DQDN、CDMN、StepMS、WBM、WBM-C**，其中候选、失败版本和伪序记号明确区分。记号良序性的 Lean 证明覆盖 **Y、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、WBM、WBM-C**。另保留旧版 ARD-legacy、ARD2-legacy，其他 Ω-LRD 版本不收录。外部的 e0MN 系列和 BLBMS v2 另行收录并注明作者。
 
+## $Z_\omega$ 记号的设计尝试
+
+GPT-6.3 Astra 设计了[一系列序数记号](research/zw-design/README.zh-CN.md)，按纸面推导，它们的序型为 $\mathrm{PTO}(Z_\omega)$。有些规则很短，例如[用于忙碌海狸构造的调用树](research/zw-design/07-related/bb-zw/FGH.zh-CN.md)，只用 [11 行 Python](research/zw-design/07-related/free-return/children.py) 就能枚举每个节点的直接子节点。让基本列更整齐的尝试收效有限，仍常遇到[突然跳级、每项都拖着低阶尾巴](research/zw-design/cases.zh-CN.md)等现象。
+
 ## WBM-C 与独立加数（2026-12-13）
 
 **每个 1 开始一个独立加数。** 在 [WBM-C](research/wbm-c/README.zh-CN.md) 中，`1,3,1,3,1,2,4` 表示 $\lim(\mathrm{BMS})\cdot2+\varepsilon_0$。展开末段 `1,2,4` 时，前两个加数原样保留。默认显示全部数字，切换到“分段和”才合并相同段的重数。

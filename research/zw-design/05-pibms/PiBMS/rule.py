@@ -1,0 +1,67 @@
+def seed(g): return ((),(((g,),0),))
+
+def choices(g,V,W,i):
+    T = [(g-1,V,W)] if g>1 else []
+    if T:
+        for j in range(i):
+            T.append((g-1,V+[1,2],W+[(T[j],3,range(len(T[j][1])))]))
+        return T
+    for (b,P,J),s,f in reversed(W):
+        k,A = (len(P) if s==3 else 0), ([(s,f)] if s else [])
+        for j in reversed(range(len(P))):
+            if P[j]>k and V[f[j]]>0:
+                k = P[j]
+                A.append((3,[t if t<j else f[t] if abs(v)<k else -1 for t,v in enumerate(P)]))
+        for a,M in A:
+            u = {v:t for t,v in enumerate(M) if v>=0}
+            U = [(Y,min(c,a-1),[u.get(t,len(P)+t) for t in h]) for Y,c,h in W]
+            T.append((b,P+[-abs(v) for v in V],J+U))
+    if W and W[-1][1]==3: T[0] = W[-1][0]
+    return T
+
+def branch(D,i):
+    X,R = D[-1],[]
+    if type(X)==tuple:
+        A,T = X
+        Y = fs(A,i,T)
+        if i and not Y[len(A)-1]: Y = A[:-1]
+        return D[:-1]+[(Y,T)]*(len(Y)>1)
+    if len(X)==1:
+        g,V,W = X[0]
+        T = choices(g,V,W,i)
+        if g>1: return D[:-1]+[[T[-1]]]
+        if len(T)<2: return branch(D[:-1]+[(seed(-1),[T]*len(T))],i+1)
+        if W[-1][1]==3: R.append([T[0]])
+    for j in range(i+1-len(R)):
+        B = [z for x in X for z in choices(*x,j)]
+        R.append((seed(-1),[B]*(j+1) if B else []))
+    return D[:-1]+R
+
+def key(x): return x+(float('inf'),) if x else ()
+
+def child(x,i): return (x[0]-1,) if len(x)==1 and x[0]>0 and not i else x+(i,)
+
+def leaf(x,T=()):
+    D = T if x[0]<0 else [[(x[0],[],[])]]*(x[0]>0)
+    for i in x[1:]: D = branch(D,i)
+    return not D
+
+def prev(x):
+    while len(x)>1 and not x[-1]: x = x[:-1]
+    return child(x[:-1],x[-1]-1) if len(x)>1 else ()
+
+def fs(A,n,T=()):
+    if A is None: return seed(n-1) if n else ()
+    B = A[:-1]
+    if not A or not n or not A[-1]: return B
+    C,(h,p) = A[-1][:-1],A[-1][-1]
+    if not leaf(h,T):
+        j = 0
+        while C and key(child(h,j))<=key(C[-1][0]): j += 1
+        return B+tuple(C+((child(h,j+i),p),) for i in range(n))
+    r,w = prev(h),len(B)-p
+    if r and (not C or C[-1][0]!=r): C += ((r,p),)
+    U = tuple((a,q) for a,q in B[p] if key(a)>key(r))
+    def move(Y,i): return tuple((a,q+i*w if q>=p else q) for a,q in Y)
+    for i in range(n): B += (move(C,i)+U,)+tuple(move(Y,i+1) for Y in A[p+1:-1])
+    return B
