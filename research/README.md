@@ -4,6 +4,12 @@ This directory keeps exploratory order-type comparisons separate from the well-o
 
 本目录专门存放推导、比较思路与未完成结论，不与正式良序证明或 Lean 已验证定理混在一起。每份总结区分纸面论证、局部引理、程序核验及未证候选。
 
+## Free Return with batch indices / 带批内编号的 Free Return（2026-12-18）
+
+[English guide](free-return/README.md) · [中文导读](free-return/README.zh-CN.md) · [F.py](free-return/F.py) · [Growth argument / 增长证明](free-return/proof.zh-CN.md) · [Arbitrary returns / 任意接回](free-return/arbitrary/notes.zh-CN.md)
+
+The paper argument places the program between $Z$ and ZF in provable totality. 编号规则选出一棵良基子树。对允许任意接回的整树，另存局部终止论证、有限计数与重放程序。
+
 ## WBM-C and Cantor sums / WBM-C 与康托尔和（2026-12-13）
 
 [English guide](wbm-c/README.md) · [中文导读](wbm-c/README.zh-CN.md) · [中文定义 PDF](../notations/WBM-C/definition.zh-CN.pdf) · [Lean](../lean/WBM-C/README.md)

@@ -6,6 +6,10 @@
 
 记号实现收录 **SRPD、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、SPD、CWY、CWY2、Ω-CWY、ACD、CSD、ICP、FMP、CTN、DQDN、CDMN、StepMS、WBM、WBM-C**，其中候选、失败版本和伪序记号明确区分。记号良序性的 Lean 证明覆盖 **Y、RPD、LRD、Ω-LRD3、ARD、IPD、ARD2、WBM、WBM-C**。另保留旧版 ARD-legacy、ARD2-legacy，其他 Ω-LRD 版本不收录。外部的 e0MN 系列和 BLBMS v2 另行收录并注明作者。
 
+## Free Return 与 Zermelo 集合论（2026-12-18）
+
+给每行的高度加上批内编号，就得到一个 [11 行大数程序](research/free-return/F.py)。按[纸面推导](research/free-return/README.zh-CN.md)，它最终超过每个 $Z$ 可证全的一元数值函数，ZF 则能证明它全停。[任意接回](research/free-return/arbitrary/notes.zh-CN.md)允许更多分支，整棵树是否良基仍然未知。
+
 ## $Z_\omega$ 记号的设计尝试
 
 GPT-6.3 Astra 设计了[一系列序数记号](research/zw-design/README.zh-CN.md)，按纸面推导，它们的序型为 $\mathrm{PTO}(Z_\omega)$。有些规则很短，例如[用于忙碌海狸构造的调用树](research/zw-design/07-related/bb-zw/FGH.zh-CN.md)，只用 [11 行 Python](research/zw-design/07-related/free-return/children.py) 就能枚举每个节点的直接子节点。让基本列更整齐的尝试收效有限，仍常遇到[突然跳级、每项都拖着低阶尾巴](research/zw-design/cases.zh-CN.md)等现象。

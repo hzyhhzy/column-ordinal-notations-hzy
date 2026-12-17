@@ -6,6 +6,10 @@ Definitions, executable fundamental sequences, and proof/status documents for co
 
 The notation implementations are **SRPD, RPD, LRD, Ω-LRD3, ARD, IPD, ARD2, SPD, CWY, CWY2, Ω-CWY, ACD, CSD, ICP, FMP, CTN, DQDN, CDMN, StepMS, WBM and WBM-C**, with the candidate/failed/pseudo-order distinctions below. The notation well-ordering Lean collection covers **Y, RPD, LRD, Ω-LRD3, ARD, IPD, ARD2, WBM and WBM-C**. ARD-legacy and ARD2-legacy are retained as explicit previous editions. Other Ω-LRD variants are excluded. The e0MN family and BLBMS v2 are credited separately as external notations.
 
+## Free Return and Zermelo set theory (2026-12-18)
+
+Pairing each row's height with its index at birth gives an [11-line program](research/free-return/F.py). The [paper argument](research/free-return/README.md) shows that it eventually dominates every unary numerical function provably total in $Z$ and that ZF proves its totality. Well-foundedness remains open for the larger tree with [arbitrary choices of which references to restore](research/free-return/arbitrary/notes.md).
+
 ## Experiments with $Z_\omega$ notations
 
 GPT-6.3 Astra devised [a family of ordinal notations](research/zw-design/README.md) with order type $\mathrm{PTO}(Z_\omega)$ according to the paper proofs. In one particularly short example, [11 lines of Python](research/zw-design/07-related/free-return/children.py) enumerate the children of each node in the [call tree used in the Busy Beaver construction](research/zw-design/07-related/bb-zw/FGH.zh-CN.md). Attempts to make the fundamental sequences more regular met with limited success, as [abrupt jumps and persistent lower-order terms](research/zw-design/cases.md) kept turning up.
