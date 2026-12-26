@@ -1,0 +1,18 @@
+{
+  "address": 23,
+  "chase_rows": 80902,
+  "chases": 65969,
+  "cuts_moving_tags": 400,
+  "inner_restart": 36,
+  "max_rows": 428,
+  "moved_tags": 452,
+  "native_restart": 7,
+  "nested": 276,
+  "ordinary_cut": 5121,
+  "original_steps": 12272,
+  "restart_one": 23,
+  "seed": 2,
+  "verified_marks": 82190,
+  "verified_rows": 393487,
+  "with_gap": 96
+}

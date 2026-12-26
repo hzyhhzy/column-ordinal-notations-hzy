@@ -1,5 +1,7 @@
 # BLBMS v2 and the BTBMS limit · [中文版](README.zh-CN.md)
 
+**iBLP bounds.** Combining the two paper results below with the [cross-system comparisons](../ordinal-comparisons-20261226/README.md) gives iBLP `030111` < lim(BTBMS) < lim(BLBMS v2) < iBLP `0303`. The sharper bound `0302` for lim(BTBMS) uses an additional external theorem. The position of lim(BLBMS v2) relative to `0302` remains open.
+
 **@142857cs introduced BLBMS. The well-ordering argument uses ideas from @Asheep233's BTBMS well-ordering proof.** The [original NER script](../../external/BLBMS/BLBMS-v2.ne-rewritten.js) is preserved byte for byte. The [source notes](../../SOURCES.md) distinguish the notation, the proof method and the external Lean results.
 
 | Paper result | English guide | Full proof in Chinese |

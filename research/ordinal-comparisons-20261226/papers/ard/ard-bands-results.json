@@ -1,0 +1,29 @@
+{
+  "chain_triples": 1230535,
+  "compact_ARD2": 111,
+  "compact_AnchoredRows": 124,
+  "direct_down": 491375,
+  "discounts": 287,
+  "exposures": 8909,
+  "interior": 365,
+  "macro_exact": 6427,
+  "max_points": 30,
+  "max_width": 224,
+  "payments_0": 212,
+  "payments_1": 220,
+  "payments_2": 198,
+  "payments_3": 195,
+  "positive_checks": 13408,
+  "resets": 416,
+  "rfl_blocks": 9072,
+  "self_first": 106,
+  "self_last": 72,
+  "sha256": {
+    "ARD/ard.py": "521df34b7a4f59cfa0e6bcffc74e25f1fa0293c81fdebecb9196d4226f3918ad",
+    "ARD2/ard2.py": "777cfea17cc36530bc6989d5254ab4a0d8d4442b607947b6811cf3b76e7d8013"
+  },
+  "starts_0": 52,
+  "starts_1": 52,
+  "starts_2": 52,
+  "starts_3": 52
+}

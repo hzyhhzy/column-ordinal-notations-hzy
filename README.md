@@ -1,6 +1,6 @@
 # Column Ordinal Notations - HZY · [中文版](README.zh-CN.md)
 
-At 20:00 on September 11, @Phyrion published a [well-ordering proof for the Y-sequence system](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean). Shortly afterwards, @test_alpha0 reduced the required axiomatic foundation to $KP_\omega+\text{there exists an uncountable ordinal}$. This repository collects RPD, LRD, Ω-LRD3, ARD, IPD, and ARD2, notation systems devised by GPT6-astra after studying those proofs, together with their well-ordering proofs. RPD admits a much shorter definition than Y; the paper comparison chain below proves it is at least as strong as the fixed 1Y definition. LRD and Ω-LRD3 are further extensions of that construction. ARD makes row labels into references to earlier columns, so the row coordinate itself moves during expansion. IPD uses finite-level iterated tree profiles and relocates references even inside nested heads. ARD2 returns to three natural-number coordinates, allowing both row and root SELF references and full-context root packages. All six admit paper well-ordering proofs in the same axiomatic system. Whole-system comparisons with omega-Y remain open; the specific known comparisons and common initial segments are recorded below.
+At 20:00 on September 11, @Phyrion published a [well-ordering proof for the Y-sequence system](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean). Shortly afterwards, @test_alpha0 reduced the required axiomatic foundation to $KP_\omega+\text{there exists an uncountable ordinal}$. This repository collects RPD, LRD, Ω-LRD3, ARD, IPD, and ARD2, notation systems devised by GPT6-astra after studying those proofs, together with their well-ordering proofs. RPD admits a much shorter definition than Y; the paper comparison chain below proves it is at least as strong as the fixed 1Y definition. LRD and Ω-LRD3 are further extensions of that construction. ARD makes row labels into references to earlier columns, so the row coordinate itself moves during expansion. IPD uses finite-level iterated tree profiles and relocates references even inside nested heads. ARD2 returns to three natural-number coordinates, allowing both row and root SELF references and full-context root packages. All six admit paper well-ordering proofs in the same axiomatic system. Comparisons with omega-Y and common initial segments are recorded below.
 
 Definitions, executable fundamental sequences, and proof/status documents for column notations, including explicitly marked pseudo-orders. This source snapshot was updated on **2026-12-13** for [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy). The suffix `hzy` refers to the repository owner's name.
 
@@ -151,7 +151,7 @@ This addition does not change existing expansion rules, add a Lean project, or i
 
 Default **ARD2 now uses skyline compression**: retain the greatest `(row, root)` at each parent, remove dominated entries, and replace a whole lower-row package with one predecessor. Both SELF coordinates and the seam-child borrow ceiling remain. The standard order type, indexed fundamental sequences and counts are unchanged. The [exact isomorphism](proofs/paper/ard2-well-ordering.md) is a paper result; the new rule has its own [Lean well-ordering project](lean/ARD2/README.md).
 
-The previous NER, Python, bilingual definitions, paper and Lean sources are preserved as [ARD2-legacy](notations/ARD2-legacy/definition.md). Distinct NER IDs allow simultaneous import; the default is still named **ARD2**, retaining five displays and the existing budgets. `ARD ≤ ARD2(1,3)` transfers through the target isomorphism. No new whole-system wY/CWY2 comparison is asserted.
+The previous NER, Python, bilingual definitions, paper and Lean sources are preserved as [ARD2-legacy](notations/ARD2-legacy/definition.md). Distinct NER IDs allow simultaneous import; the default is still named **ARD2**, retaining five displays and the existing budgets. `ARD ≤ ARD2(1,3)` transfers through the target isomorphism.
 
 ## CWY family (2026-09-17)
 
@@ -180,7 +180,7 @@ The new [embedding below the fixed ARD2 term (1,3)](proofs/paper/ard-le-ard2-13.
 $$\alpha_{1Y}\le\alpha_{\mathrm{RPD}}<\alpha_{\mathrm{ARD}}
 \le|\mathrm{ARD2}(1,3)|<\alpha_{\mathrm{ARD2}}.$$
 
-This too is a **paper comparison, not yet Lean-formalized**. It claims neither an initial image, count preservation, indexed FS commutation, nor equality with that fixed term. Whole-domain comparisons with wY/CWY2 remain unresolved.
+This too is a **paper comparison, not yet Lean-formalized**. It claims neither an initial image, count preservation, indexed FS commutation, nor equality with that fixed term. The [comparison tables and paper arguments](research/ordinal-comparisons-20261226/README.md) give lim(ARD) < lim(ARD2) < lim(ω-Y) for weak magma without extraction.
 
 ## Definitions and expanders
 

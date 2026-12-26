@@ -1,0 +1,19 @@
+{
+  "address": 16,
+  "common_edge": 14,
+  "empty": 192,
+  "extended_positive": 192,
+  "extended_root": 144,
+  "first_fixed": 96,
+  "first_moved": 96,
+  "max_rows": 507,
+  "original_steps": 2364,
+  "positive": 192,
+  "root": 240,
+  "seat_empty": 192,
+  "seat_positive": 192,
+  "seat_root": 288,
+  "second_address": 17,
+  "verified_marks": 68714,
+  "verified_rows": 162686
+}

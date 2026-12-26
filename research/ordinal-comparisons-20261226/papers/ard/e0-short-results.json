@@ -1,0 +1,29 @@
+{
+  "starts": 36,
+  "resets": 108,
+  "payments": 238,
+  "interior": 121,
+  "properDiscount": 105,
+  "wordPrices": 66,
+  "letters": 97,
+  "exposures": 693,
+  "pivots": 5699,
+  "exactDown": 26,
+  "fs": 484,
+  "checkedPositive": 16782,
+  "maxPoints": 22,
+  "maxWidth": 837,
+  "prices": 12019,
+  "renamings": 36057,
+  "classesPaid": [
+    108,
+    7,
+    6,
+    6,
+    14,
+    75,
+    22
+  ],
+  "topOwners": 14,
+  "topCoefficients": 42
+}

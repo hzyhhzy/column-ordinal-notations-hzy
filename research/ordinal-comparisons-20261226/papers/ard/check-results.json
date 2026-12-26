@@ -1,0 +1,37 @@
+{
+  "counters": {
+    "ard2_blocks": 19128,
+    "ard2_borrow_self": 1584,
+    "ard2_control_after_parent": 17190,
+    "ard2_control_double_self": 5424,
+    "ard2_control_non_monotone_key": 9768,
+    "ard2_decrement_from_shifted_zero": 528,
+    "ard2_exhaustive_width_le3_inputs": 282,
+    "ard2_exhaustive_width_le3_steps": 1128,
+    "ard2_generated_inputs": 1260,
+    "ard2_generated_steps": 5040,
+    "ard2_new_root_in_gap": 1386,
+    "ard2_no_predecessor": 180,
+    "ard2_sample_legal_inputs": 2000,
+    "ard2_sample_legal_steps": 8000,
+    "ard2_source_root_self": 6654,
+    "ard2_source_row_self": 8688,
+    "pointed_comparisons": 2274,
+    "srd_blocks": 14764,
+    "srd_dynamic_key_equals_parent": 3322,
+    "srd_exhaustive_width_le4_inputs": 1099,
+    "srd_exhaustive_width_le4_steps": 4396,
+    "srd_generated_inputs": 1680,
+    "srd_generated_steps": 6720,
+    "srd_inherited_tail": 6132,
+    "srd_inserted_runs": 5680,
+    "srd_start_inputs": 1,
+    "srd_start_steps": 8
+  },
+  "source_file_sha256": {
+    "ARD2/ard2.py": "777cfea17cc36530bc6989d5254ab4a0d8d4442b607947b6811cf3b76e7d8013",
+    "SRPD/srpd.py": "4f8509dcd1d191e81298b5e6fc7689397e62d9d0947e9311ba7bb6f2c4c1e44b"
+  },
+  "scope": "Finite address identities only. Generated inputs include repetitions.",
+  "status": "passed"
+}

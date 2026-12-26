@@ -1,5 +1,7 @@
 # BLBMS v2 的良序与 BTBMS 极限 · [English](README.md)
 
+**iBLP 定位。** 合并下文的两个纸面结果与[跨记号比较](../ordinal-comparisons-20261226/README.zh-CN.md)，得到 iBLP `030111` < lim(BTBMS) < lim(BLBMS v2) < iBLP `0303`。lim(BTBMS) 的更强上界 `0302` 另依赖外部定理。lim(BLBMS v2) 与 `0302` 的先后仍未确定。
+
 **BLBMS 由 @142857cs 提出。本文使用了 @Asheep233 的 BTBMS 良序证明中的方法。** [原版 NER 脚本](../../external/BLBMS/BLBMS-v2.ne-rewritten.js)按原文件字节保存，来源和所引用的外部证明见[来源说明](../../SOURCES.zh-CN.md)。
 
 | 要查的结论 | 中文证明 | 关键位置 |

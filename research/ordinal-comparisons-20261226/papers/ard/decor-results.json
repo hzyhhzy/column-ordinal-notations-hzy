@@ -1,0 +1,13 @@
+{
+  "address": 16,
+  "cuts_at_h_or_earlier": 156,
+  "hidden_marks_moved": 950,
+  "hidden_rows_moved": 1310,
+  "max_rows": 315,
+  "original_steps": 2233,
+  "positive_cut": 769,
+  "root_cases": 78,
+  "verified_marks": 43668,
+  "verified_rows": 42609,
+  "whole_block_copies": 130
+}
