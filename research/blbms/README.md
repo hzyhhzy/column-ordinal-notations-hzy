@@ -6,8 +6,8 @@
 
 | Result | Main argument | Full proof in Chinese |
 | --- | --- | --- |
-| Both iBLP bounds and the strict comparison | [Combined theorem](lean/Interval/Bounds.lean) · [Embedding](lean/Compare/Strict.lean) | [Endpoints and argument](interval.zh-CN.md) |
-| Strict upper bound for the whole standard order by PTO(Π²₁-CA₀) | [Lean theorem](lean/Bound/Strict.lean) · [Exact presentation](lean/Certificate/Exact.lean) | [Markdown](proof.zh-CN.md) · [PDF](proof.zh-CN.pdf) |
+| Both iBLP bounds and the strict comparison | [Argument](interval.md) · [Combined theorem](lean/Interval/Bounds.lean) · [Embedding](lean/Compare/Strict.lean) | [Endpoints and argument](interval.zh-CN.md) |
+| Strict upper bound for the whole standard order by PTO(Π²₁-CA₀) | [Overview](proof.md) · [Lean theorem](lean/Bound/Strict.lean) · [Exact presentation](lean/Certificate/Exact.lean) | [Markdown](proof.zh-CN.md) · [PDF](proof.zh-CN.pdf) |
 | Well-ordering of the full normalized standard domain in $\Pi^2_2\text{-CA}_0$ | [Axioms and proof outline](well-ordering.md) | [Markdown](well-ordering.zh-CN.md) · [PDF](well-ordering.zh-CN.pdf) |
 | The strict BLBMS segment below `J = ()(1^(2))(2)` has order type $\lim(\mathrm{BTBMS})$ | [Two embeddings and bounds](btbms-cut.md) | [Markdown](btbms-cut.zh-CN.md) · [PDF](btbms-cut.zh-CN.pdf) |
 

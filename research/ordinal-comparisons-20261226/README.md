@@ -15,7 +15,7 @@ The comparisons concern strict initial-segment order types on the generated stan
 | lim(Y) | BTBMS `()(1^(2,2)(2))` | [Integer terms and supremum](papers/y_btbms/integers.zh.md) |
 | lim(SRD) | Y(1,3,4,2,5,8,10,4,9,14,17,10) | [Strict tables](papers/srd/reflection.md) · [Interpretation](papers/srd/compiler.md) · [WO spectra](papers/iblp/weak-bridge.md) |
 | lim(TBMS), lim(Y), lim(ω-Y) | iBLP `0221`, `02`, `030111` respectively | [0221 lower](papers/iblp/0221-lower.md) · [0221 upper](papers/iblp/0221-upper.md) · [02, upstream Lean](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/YNext/OneYExact.lean) · [030111](papers/ard/IBLP.md) |
-| lim(BTBMS), lim(BLBMS v2) | iBLP `030112000111111111120001` < lim(BTBMS) < lim(BLBMS v2) < iBLP `0302` | [Endpoint and proof](../blbms/interval.zh-CN.md) · [Lean](../blbms/lean/Interval/Bounds.lean) |
+| lim(BTBMS), lim(BLBMS v2) | iBLP `030112000111111111120001` < lim(BTBMS) < lim(BLBMS v2) < iBLP `0302` | [Endpoint and proof](../blbms/interval.md) · [Lean](../blbms/lean/Interval/Bounds.lean) |
 
 **Open comparisons.** The [reverse lookup](papers/iblp/leaf.md) for BTBMS `()(1^(2,2))` and the [BTBMS value](papers/y_btbms/owner.zh.md) of Y(1,3,4,3) have bounds only. [SRD(1,2,4,8,4,2) lies above the Y term ending in 8](papers/srd/two.md) and [at or below the one ending in 9](papers/srd/lower-E-to-A.md) on the same prefix as the SRD limit. The [single-rank criterion](papers/srd/cover.md) leaves the equality open. The iBLP locations of the SRD, e0MN, BTBMS and BLBMS limits and of PTO(KP + ω₁) are intervals. The new lower bound is the supremum of the finite iterations of next epsilon, starting at `030111`. It is also strictly below `03011`.
 

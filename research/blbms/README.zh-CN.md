@@ -6,7 +6,7 @@ $$
 R(030112000111111111120001)<\lim(\mathrm{BTBMS})<\lim(\mathrm{BLBMS\ v2})<R(0302)=\mathrm{PTO}(\Pi^2_1\text{-CA}_0).
 $$
 
-[Lean 证明](lean/README.md)先直接比较整个 BLBMS 与一块三阶概括，再[换成 iBLP 上界](lean/Bound/Placement.lean)。[严格嵌入](lean/Compare/Strict.lean)把整个 BTBMS 放进 BLBMS 的一个真初段。[具体下界](interval.zh-CN.md)从 `030111` 开始反复取下一个 ε 数，[Lean 总定理](lean/Interval/Bounds.lean)合并了三段比较。两个极限的具体 iBLP 操作串及其与 PTO(KP + ω₁) 的先后尚未确定。
+[Lean 证明](lean/README.zh-CN.md)先直接比较整个 BLBMS 与一块三阶概括，再[换成 iBLP 上界](lean/Bound/Placement.lean)。[严格嵌入](lean/Compare/Strict.lean)把整个 BTBMS 放进 BLBMS 的一个真初段。[具体下界](interval.zh-CN.md)从 `030111` 开始反复取下一个 ε 数，[Lean 总定理](lean/Interval/Bounds.lean)合并了三段比较。两个极限的具体 iBLP 操作串及其与 PTO(KP + ω₁) 的先后尚未确定。
 
 **BLBMS 由 @142857cs 提出。本文使用了 @Asheep233 的 BTBMS 良序证明中的方法。** [原版 NER 脚本](../../external/BLBMS/BLBMS-v2.ne-rewritten.js)按原文件字节保存，来源和所引用的外部证明见[来源说明](../../SOURCES.zh-CN.md)。
 
@@ -17,7 +17,7 @@ $$
 | 默认 `FS` 生成的整个归一化标准域在 $\Pi^2_2\text{-CA}_0$ 中可证良序 | [正文](well-ordering.zh-CN.md) · [PDF](well-ordering.zh-CN.pdf) | 甲篇第 11 节证明严格下降和初段性质。乙篇第 3 节给出初始链，第 5 至 8 节核算公理 |
 | `J = ()(1^(2))(2)` 的严格前段序型等于 BTBMS 极限 | [正文](btbms-cut.zh-CN.md) · [PDF](btbms-cut.zh-CN.pdf) | 正向见甲至丙篇。反向见丁、戊篇，等号在戊篇第 9 节，逐级界在己篇 |
 
-旧良序卷和切口论文保留其纸面论证。新证明改用两种前缀接合，绕开了旧良序卷乙篇第 4 节的额外有界性要求。这里没有确定可用的最弱理论。对固定最小历史码程序与存在某种同构呈示的区别，见[复验说明](lean/README.md)。
+旧良序卷和切口论文保留其纸面论证。新证明改用两种前缀接合，绕开了旧良序卷乙篇第 4 节的额外有界性要求。这里没有确定可用的最弱理论。对固定最小历史码程序与存在某种同构呈示的区别，见[复验说明](lean/README.zh-CN.md)。
 
 ## 用展开器核对端点
 

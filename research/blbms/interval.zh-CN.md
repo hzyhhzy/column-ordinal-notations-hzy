@@ -1,6 +1,6 @@
-# BTBMS 与 BLBMS v2 的 iBLP 上下界
+# BTBMS 与 BLBMS v2 的 iBLP 上下界 · [English](interval.md)
 
-[Lean 总定理](lean/Interval/Bounds.lean) · [运行复验](lean/README.md) · [对照表](../ordinal-comparisons-20261226/ORDINALS.md)
+[Lean 总定理](lean/Interval/Bounds.lean) · [运行复验](lean/README.zh-CN.md) · [对照表](../ordinal-comparisons-20261226/ORDINALS.md)
 
 记 $R(s)$ 为原版 iBLP 沿操作串 $s$ 到达的图的严格初段序型。每一个数字都是一步，开头的零也执行。下表中的不等式均已在 Lean 4.33.1 中证明。
 

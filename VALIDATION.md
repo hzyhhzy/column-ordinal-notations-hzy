@@ -1,5 +1,14 @@
 # Snapshot validation · [中文版](VALIDATION.zh-CN.md)
 
+## 2026-12-29 · Strict BLBMS v2 bound and iBLP comparisons
+
+- The [direct proof](research/blbms/lean/Bound/Strict.lean) compiled and replayed 654 modules in a fresh directory, including the exact presentation. This route excludes `ZThree.Equality`. The [iBLP calibration](research/blbms/lean/Bound/Placement.lean) uses that equality separately.
+- The [full comparison](research/blbms/lean/README.md) includes 466 modules from this repository. The Lean 4.33.1 joint replay reported 5,623 modules and 135,979 distinct declarations. All 546 entries listed outside replay were compiler-generated `_unsafe_rec` execution copies. Kernel replay passed. The terminal axiom reports contain only `propext`, `Classical.choice` and `Quot.sound`.
+- The [cross-check](research/blbms/lean/checks/Replay.lean) against the original NER implementation covered nine seeds and 20,000 fundamental-sequence steps, with 687,707 output cells. The [endpoint test](tests/blbms.cjs) checked the upper term of the embedding and the smaller term from the cut paper. The [table check](research/ordinal-comparisons-20261226/table/check-interval.cjs) read the two paths from Lean, reproduced the BTBMS witness and children 0 through 16, and checked the three iBLP cells.
+- The [Chinese proof PDF](research/blbms/proof.zh-CN.pdf) has 17 pages. Formula rendering and page bounds were checked. The [workbook checks](research/ordinal-comparisons-20261226/table/check_xlsx.py) include leading zeros in addresses.
+
+The finite samples check implementation and notation conventions. The [formal bounds](research/blbms/interval.md) do not use the exact cut equality of the paper. The two explicit iBLP limit addresses remain open here. The repository-wide check still reports 637 existing documentation issues. Its output is byte-for-byte identical to that at commit `0d34093`.
+
 ## 2026-12-13 · WBM-C
 
 - [Lean 4.33.1](lean/WBM-C/README.md) compiled 38 modules sequentially in a fresh temporary directory and checked [27 axiom reports](lean/WBM-C/audit.json). Both zero laws are axiom-free. All other reports use only `propext`, `Classical.choice` and `Quot.sound`.

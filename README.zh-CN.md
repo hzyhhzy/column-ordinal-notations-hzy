@@ -54,7 +54,7 @@ StepMS 的一列用父地址和累计段顶记录各段。段顶本身也是列�
 
 **BLBMS 由 @142857cs 提出。这里的良序论证借鉴了 @Asheep233 的 BTBMS 良序证明。** [原版 NER 脚本](external/BLBMS/BLBMS-v2.ne-rewritten.js)按原文件逐字节收录。
 
-- [全域严格上界](research/blbms/proof.zh-CN.md)（[Lean](research/blbms/lean/README.md) · [PDF](research/blbms/proof.zh-CN.pdf)）覆盖默认 `FS` 的整个归一化标准域，得到 $\lim(\mathrm{BLBMS})<\mathrm{PTO}(\Pi^2_1\text{-CA}_0)$。
+- [全域严格上界](research/blbms/proof.zh-CN.md)（[Lean](research/blbms/lean/README.zh-CN.md) · [PDF](research/blbms/proof.zh-CN.pdf)）覆盖默认 `FS` 的整个归一化标准域，得到 $\lim(\mathrm{BLBMS})<\mathrm{PTO}(\Pi^2_1\text{-CA}_0)$。
 - [序型等号](research/blbms/btbms-cut.zh-CN.md)（[PDF](research/blbms/btbms-cut.zh-CN.pdf)）取列标版 `J = ()(1^(2))(2)`，证明 **严格小于 $J$ 的标准 BLBMS 式构成的良序，其序型恰为整个 BTBMS 的极限**。因此 $\lim(\mathrm{BTBMS})<\lim(\mathrm{BLBMS})$。
 
 切口等号见纸面证明。[专题目录](research/blbms/README.zh-CN.md)列出已形式化的严格嵌入、iBLP 上下界和核验方法。

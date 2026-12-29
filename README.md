@@ -54,7 +54,7 @@ Each StepMS column records a parent and a cumulative endpoint for each interval 
 
 **BLBMS was introduced by @142857cs. The well-ordering argument draws on @Asheep233's BTBMS proof.** The [original NER script](external/BLBMS/BLBMS-v2.ne-rewritten.js) is preserved byte for byte.
 
-- [Full-domain upper bound](research/blbms/proof.zh-CN.md) ([Lean](research/blbms/lean/README.md) · [Chinese proof PDF](research/blbms/proof.zh-CN.pdf)). For the entire normalized standard domain under default `FS`, $\lim(\mathrm{BLBMS})<\mathrm{PTO}(\Pi^2_1\text{-CA}_0)$.
+- [Full-domain upper bound](research/blbms/proof.md) ([Lean](research/blbms/lean/README.md) · [Chinese proof PDF](research/blbms/proof.zh-CN.pdf)). For the entire normalized standard domain under default `FS`, $\lim(\mathrm{BLBMS})<\mathrm{PTO}(\Pi^2_1\text{-CA}_0)$.
 - [Order-type equality](research/blbms/btbms-cut.md) ([Chinese proof PDF](research/blbms/btbms-cut.zh-CN.pdf)). For the column-index expression `J = ()(1^(2))(2)`, **the strict initial segment of BLBMS below $J$ has order type $\lim(\mathrm{BTBMS})$**. Consequently $\lim(\mathrm{BTBMS})<\lim(\mathrm{BLBMS})$.
 
 The equality is a paper result. The [collection guide](research/blbms/README.md) links to the formal embedding, both iBLP bounds and verification steps.

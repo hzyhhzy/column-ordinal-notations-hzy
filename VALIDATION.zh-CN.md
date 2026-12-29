@@ -1,5 +1,14 @@
 # 快照验收记录 · [English](VALIDATION.md)
 
+## 2026-12-29 · BLBMS v2 全域严格上界与 iBLP 比较
+
+- [直接证明](research/blbms/lean/Bound/Strict.lean)在空目录中编译并联合重放了 654 个模块，包含精确呈示的证明。这条路线排除了 `ZThree.Equality`。[上界换算](research/blbms/lean/Bound/Placement.lean)另用 iBLP 等式。
+- [全链复验](research/blbms/lean/README.zh-CN.md)覆盖本仓库 466 个模块。Lean 4.33.1 联合重放器共读入 5,623 个模块，报告 135,979 个不同声明。单列的 546 项均为编译器生成的 `_unsafe_rec` 执行副本。内核重放通过，终点的公理报告仅含 `propext`、`Classical.choice` 和 `Quot.sound`。
+- [对照程序](research/blbms/lean/checks/Replay.lean)与原版 NER 核对了 9 个种子和 20,000 次基本列运算，共 687,707 个输出单元。[端点测试](tests/blbms.cjs)核对了 Lean 嵌入所用的上端和切口论文中的较小上端。[表格测试](research/ordinal-comparisons-20261226/table/check-interval.cjs)从 Lean 源码读出两条路径，复算 BTBMS 见证及其第 0 至 16 项，核对三处 iBLP 单元格。
+- [中文证明 PDF](research/blbms/proof.zh-CN.pdf)共 17 页。检查了公式渲染和页面边界。表格的 [Excel 检查](research/ordinal-comparisons-20261226/table/check_xlsx.py)包括地址的前导零。
+
+上述有限样本用于核对实现和记号约定。[形式化的界](research/blbms/interval.zh-CN.md)没有使用较小切口的纸面等号，也没有给出两个极限的精确 iBLP 操作串。仓库整体验收仍报告原有的 637 条文档问题，与提交 `0d34093` 的输出逐字节相同。
+
 ## 2026-12-13 · WBM-C
 
 - [Lean 4.33.1](lean/WBM-C/README.zh-CN.md) 从空临时目录按依赖顺序编译 38 个模块，核对 [27 项公理报告](lean/WBM-C/audit.json)。两个零元定理不依赖任何公理，其余仅使用 `propext`、`Classical.choice` 和 `Quot.sound`。

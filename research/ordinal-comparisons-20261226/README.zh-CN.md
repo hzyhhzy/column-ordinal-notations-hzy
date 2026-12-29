@@ -187,4 +187,4 @@ python -B papers/iblp/check_fixed_joins.py 200
 python -B audit_sources.py
 ```
 
-[来源审计](audit_sources.py)核对上游模块闭包的 Git 对象、工作区和换行规范化摘要。IBLP-PTO-Lean 的 2,356 个模块与上游快照相符。该来源审计只核对文件。BTBMS 与 BLBMS 的全链编译及内核重放另见 [Lean 复验说明](../blbms/lean/README.md)。
+[来源审计](audit_sources.py)核对上游模块闭包的 Git 对象、工作区和换行规范化摘要。IBLP-PTO-Lean 的 2,356 个模块与上游快照相符。该来源审计只核对文件。BTBMS 与 BLBMS 的全链编译及内核重放另见 [Lean 复验说明](../blbms/lean/README.zh-CN.md)。
