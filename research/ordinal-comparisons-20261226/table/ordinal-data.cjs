@@ -40,8 +40,11 @@ const q=n=>'022200'+'1'.repeat(n);
 const q11=q(11),D4=q(8)+'2'+'1'.repeat(7),d='030120000'+'1'.repeat(11);
 const V=m=>'()('+Array(m).fill('1^(2,2)').concat('1^(2)').join(',')+')';
 const G='> 02\n< 030111[2][10]',G5='> 02\n≤ 030111[2]',S0='> '+q11+'\n< '+D4;
-const hi='> '+d+'20030\n< 0302',bhi='> 030111\n< 0303',L='极限';
+const hi='> '+d+'20030\n< 0302',bhi='> 030112000111111111120001\n< 0302',L='极限';
 const sources={
+ ib:['两极限的 iBLP 界（Lean）','../blbms/lean/Interval/Bounds.lean'],
+ bc:['BTBMS 嵌入（Lean）','../blbms/lean/Compare/Strict.lean'],
+ eps:['ε 数迭代与具体端点','../blbms/interval.zh-CN.md'],
  a:['Y、TBMS、BTBMS 互译',uploadBase+'Phyrion1343/TBMS-1Y-Lean/tree/be6ab829f27091d9d98b2e09d3d5532cc7a159e2/tbms-y'],
  b:['SRPD 与 TBMS 逐点比较',column+'research/srpd-tbms/continuation/README.zh-CN.md'],
  c:['SRPD 的公共初段',column+'notations/SRPD/correspondence.zh-CN.md'],
@@ -50,7 +53,7 @@ const sources={
  f:['Fold-BM 的位置',column+'research/zw-design/06-fold/Fold-BM/BTBMS.md'],
  g:['弱岩浆 ω-Y 与 3211',uploadBase+'cw-ggg/Weak-Omega-Y-BTBMS-3211/blob/af781a53d4b69c981321c2ca445356931ba1903e/README.md'],
  h:['BLBMS 的切口',column+'research/blbms/btbms-cut.zh-CN.md'],
- i:['BLBMS 的全域上界',column+'research/blbms/well-ordering.zh-CN.md'],
+ i:['BLBMS 的全域上界（Lean）','../blbms/lean/Bound/Placement.lean'],
  j:['三阶校准',ilean+'ZThree/Equality.lean'],
  k:['ARD 嵌入 ARD2',column+'proofs/paper/ard-le-ard2-13.zh-CN.md'],
  l:['e0MN 的三个覆盖界',column+'research/order-comparisons/README.zh-CN.md'],
@@ -153,6 +156,7 @@ push('ARD2(1,3)',{ar2:'1,3',i:G,w:'> 1,4\n< 1,5'},'k ag','可能与上一行相�
 push('lim(ARD2)',{ar2:L,w:'> 1,4\n< 1,5',i:G,mn:'≤ 1,3,14,1,6,185'},'ag l');
 push('弱岩浆 ω-Y(1,5)',{w:'1,5',i:G5},'ag ai','与 030111[2] 的等号未定。');
 push('lim(ω-Y)',{w:L,bt:'()(1^(2,2)(3))',i:'030111',mn:'≤ 1,3,14,2 †'},'g ai l','按无提取 weak magma。† 用到 column 文稿列出的有限山脉引理。');
+push('从 030111 反复取下一个 ε 数的极限',{i:'030112000111111111120001',bt:'> ()(1^(2,2)(3))\n≤ ()(1^(2,2)(3))(1,1)(3)'},'ib eps ai g','BTBMS 上界可能取等。下界用到了弱 ω-Y 的纸面反向界。');
 const big=(n,f,src,nt='')=>push(n,f,src,nt,'A');
 big('iBLP 03011',{i:'03011',mn:'< ()(1:ω^ω)(2:ω^ω+ω)[24]'},'af');
 big('iBLP '+d+'2002',{i:d+'2002',mn:'< ()(1:ω^ω)(2:ω^ω+ω)[24]'},'af');
@@ -161,10 +165,10 @@ big('iBLP '+d+'20030',{i:d+'20030',mn:'< ()(1:ω^ω)(2:ω^ω+ω)[24]'},'af','A �
 big('e0MN ()(1:ω^ω)(2:ω^ω+ω)[24]',{mn:'()(1:ω^ω)(2:ω^ω+ω)[24]',i:hi},'af ak','取一次下标 24。');
 big('lim(e0MN)',{mn:L,i:hi},'ak af','严格小于下一行。');
 big('PTO(KP+ω₁)',{pt:'KPω + ∃ω₁',i:hi},'aj ak af','含无穷与全公式集合归纳。');
-big('PTO(Π²₁-CA₀)',{pt:'Π²₁-CA₀',i:'0302'},'j aj');
-push('lim(BTBMS)',{bt:L,bl:'()(1^(2))(2)',i:bhi},'h i j m g','采用 cw-ggg 引用的外部上界时还可得 < 0302。','B');
-push('lim(BLBMS)',{bl:L,i:bhi},'h i j','BLBMS v2。与 0302 的先后未定。','B');
-push('PTO(Π²₂-CA₀)',{pt:'Π²₂-CA₀',i:'0303'},'j i','高于 A、B 两条链。','合流');
+push('lim(BTBMS)',{bt:L,bl:'()(1^(2))(2)',i:bhi},'ib bc h','iBLP 两界均经 Lean 验证。BLBMS 列的等号见切口论文。','B');
+push('lim(BLBMS)',{bl:L,i:bhi},'ib bc i','Lean 已验证整个 BLBMS v2 的严格上下界。','B');
+push('PTO(Π²₁-CA₀)',{pt:'Π²₁-CA₀',i:'0302'},'j aj i','高于 A、B 两条链。','合流');
+push('PTO(Π²₂-CA₀)',{pt:'Π²₂-CA₀',i:'0303'},'j','','合流');
 push('PTO(Z₃)',{pt:'Z₃',i:'030'},'j','','合流');
 // Fill the transitive BTBMS bounds on the open interval between the two limits.
 const lower=main.find(r=>r.name==='lim(Y)');
@@ -175,10 +179,10 @@ for (const r of main.slice(main.indexOf(lower)+1,main.indexOf(upper))) {
 }
 const gloss=[
  ['比较方向','按严格初段序型从小到大排列。行名前有 ≤ 表示上一行可能与本行相等。'],
- ['高段分支','主链到 lim(ω-Y) 分开。A、B 各自递增，跨链不按行号判断大小。两条链都低于 0303。'],
+ ['高段分支','从 030111 开始反复取下一个 ε 数。主链在这些项的上确界处分开。A、B 各自递增，跨链不按行号判断大小。两条链都严格低于 0302。'],
  ['同一行','直接写表达式表示等号。带 <、≤、>、≥ 时，把本行序数放在左边读。两条界同时成立。空白表示本表未给出换算。'],
  ['极限','各记号标准有限项的序型，不计外顶。极限所在行可以和另一列的有限项相等。'],
- ['证据','新推导尚未经 Lean 形式化。原版程序核对有限路径，无法替代全称证明。各条依据见配套的 Markdown 表。'],
+ ['证据','BTBMS 和 BLBMS 的 iBLP 两界均有 Lean 证明。切口等号及其他纸面推导见配套的 Markdown 表。原版程序用于核对有限路径。'],
  ['Y 序列与 SRD','Y 用带提升的 1-Y。弱岩浆 ω-Y 取无提取版。SRD 用隐根 SRPD。计数显示按原生列分隔，10 是一个数。'],
  ['低段计数','SRD、ARD、ARD2 和 e0MN 的逗号数字是计数显示。通过给有限行图前置一空列，ARD、ARD2 各多一个首 1。'],
  ['iBLP','从原版 initial 开始逐个取项。多位下标用方括号，030111[2][10] 末尾的 10 是一次操作。所有前导零均保留。'],
@@ -199,5 +203,5 @@ ex.push(['lim(SRD)','极限','[0]','()(1:ω)','[][][(0,1,1)]']);
 function lead(r){
   return r.order==='≤'?'≤ ':'';
 }
-function focus(r){return /^(lim\(|SRD\(|BTBMS |Y\(1,3,4,3\)|Y\(1,3,4,2,5,8,10,4,9,14,17|Y\(1,4\)|PTO\()/.test(r.name);}
+function focus(r){return /^(从 030111|lim\(|SRD\(|BTBMS |Y\(1,3,4,3\)|Y\(1,3,4,2,5,8,10,4,9,14,17|Y\(1,4\)|PTO\()/.test(r.name);}
 module.exports={focus,base,labels,main,gloss,ex,sources,checks,lead};

@@ -1,4 +1,4 @@
-// Finite checks for the two papers in research/blbms. No ordinal comparison
+// Finite checks for the papers and Lean endpoints in research/blbms. No ordinal comparison
 // between different notation systems is inferred from these examples.
 'use strict';
 
@@ -23,6 +23,12 @@ assert.equal(L.display(J), '(0)(1^(2))(2)');
 assert.equal(L.compare(J, L.parse('()(1^(2))(2)')), 0);
 assert.equal(L.layerDisplay(L.FS(J, 1)), '(0)(1^(2))(1^(2))');
 
+// The Lean embedding uses a larger target than the paper's exact cut.
+const ceiling = follow('31101001111110100');
+assert.equal(L.nativeDisplay(ceiling), '()(1^(2)())');
+assert.equal(L.display(ceiling), '(0)(1^(2)(0))');
+assert.ok(L.compare(J, ceiling) < 0);
+
 let previous;
 let display = '()';
 for (let m = 0; m <= 8; m++) {
@@ -43,4 +49,4 @@ const step = L.traceFS(source, 1);
 assert.equal(L.nativeDisplay(step.raw), '()(1^()(3,3)(4*,3)(5*)(6,6)(7*,6))');
 assert.equal(L.nativeDisplay(step.expr), '()(1^()(3,3)(4*,3)(5*)(6*,6,6)(7*,7*,6))');
 assert.deepEqual(step.expr, L.FS(source, 1));
-console.log('PASS: BLBMS v2 J path, two displays, J[0..8] and star completion.');
+console.log('PASS: BLBMS v2 J path, Lean embedding ceiling, two displays, J[0..8] and star completion.');

@@ -50,14 +50,14 @@ Each StepMS column records a parent and a cumulative endpoint for each interval 
 - **Whole-system comparison.** $\lim(\mathrm{StepMS})\le\lim(\mathrm{BBMS})=\lim(\mathrm{BTBMS})$. Three embeddings on the full standard domains prove the chain and transfer BTBMS well-ordering to StepMS. Equality on the StepMS side remains open. [Comparison proof](research/stepms/comparison.md)
 - **The SRD cut.** SRD denotes implicit-root SRPD. Its whole domain embeds strictly below the StepMS pointer expression `V = ()(1^(1))(2)`. The earlier finite SRPD row-closure lemma also places the cut at `X = ()(1^(1))(1)(3^(1))` strictly below the SRD limit. Equality of the SRD limit with $|V|$ is open. [Localization proof and endpoint paths](research/stepms/srd-cut.md)
 
-## BLBMS v2 and the BTBMS limit (2026-12-07)
+## BLBMS v2 and the BTBMS limit (2026-12-29)
 
 **BLBMS was introduced by @142857cs. The well-ordering argument draws on @Asheep233's BTBMS proof.** The [original NER script](external/BLBMS/BLBMS-v2.ne-rewritten.js) is preserved byte for byte.
 
-- [Well-ordering](research/blbms/well-ordering.md) ([Chinese proof PDF](research/blbms/well-ordering.zh-CN.pdf)). The current bound for the entire normalized standard domain under default `FS` is $\Pi^2_2\text{-CA}_0$. Whether $\Pi^2_1\text{-CA}_0$ alone suffices remains open here.
+- [Full-domain upper bound](research/blbms/proof.zh-CN.md) ([Lean](research/blbms/lean/README.md) · [Chinese proof PDF](research/blbms/proof.zh-CN.pdf)). For the entire normalized standard domain under default `FS`, $\lim(\mathrm{BLBMS})<\mathrm{PTO}(\Pi^2_1\text{-CA}_0)$.
 - [Order-type equality](research/blbms/btbms-cut.md) ([Chinese proof PDF](research/blbms/btbms-cut.zh-CN.pdf)). For the column-index expression `J = ()(1^(2))(2)`, **the strict initial segment of BLBMS below $J$ has order type $\lim(\mathrm{BTBMS})$**. Consequently $\lim(\mathrm{BTBMS})<\lim(\mathrm{BLBMS})$.
 
-Both results are paper proofs. The [collection guide](research/blbms/README.md) gives the path to the endpoint, bounds for its children and reproducible checks.
+The equality is a paper result. The [collection guide](research/blbms/README.md) links to the formal embedding, both iBLP bounds and verification steps.
 
 ## BTnSS below fixed-row BMS (2026-10-22)
 

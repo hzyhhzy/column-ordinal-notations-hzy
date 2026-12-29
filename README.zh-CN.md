@@ -50,14 +50,14 @@ StepMS 的一列用父地址和累计段顶记录各段。段顶本身也是列�
 - **整体比较。** $\lim(\mathrm{StepMS})\le\lim(\mathrm{BBMS})=\lim(\mathrm{BTBMS})$。三个全标准域嵌入给出这个结论，也把 BTBMS 的良序性传给 StepMS。StepMS 一侧能否取等尚未确定。[比较证明](research/stepms/comparison.zh-CN.md)
 - **SRD 的位置。** 这里的 SRD 即隐含首列的 SRPD。它的整个标准域能嵌入 StepMS 指针式 `V = ()(1^(1))(2)` 的严格初段。结合既有 SRPD 有限行库引理，还可把 `X = ()(1^(1))(1)(3^(1))` 的初段严格放在 SRD 极限以下。上端 $|V|$ 与 SRD 极限的等号未决。[定位证明与端点路径](research/stepms/srd-cut.zh-CN.md)
 
-## BLBMS v2 良序与 BTBMS 极限（2026-12-07）
+## BLBMS v2 良序与 BTBMS 极限（2026-12-29）
 
 **BLBMS 由 @142857cs 提出。这里的良序论证借鉴了 @Asheep233 的 BTBMS 良序证明。** [原版 NER 脚本](external/BLBMS/BLBMS-v2.ne-rewritten.js)按原文件逐字节收录。
 
-- [良序证明](research/blbms/well-ordering.zh-CN.md)（[PDF](research/blbms/well-ordering.zh-CN.pdf)）覆盖默认 `FS` 的整个归一化标准域。当前全域上界为 $\Pi^2_2\text{-CA}_0$。单独 $\Pi^2_1\text{-CA}_0$ 是否足够仍未确定。
+- [全域严格上界](research/blbms/proof.zh-CN.md)（[Lean](research/blbms/lean/README.md) · [PDF](research/blbms/proof.zh-CN.pdf)）覆盖默认 `FS` 的整个归一化标准域，得到 $\lim(\mathrm{BLBMS})<\mathrm{PTO}(\Pi^2_1\text{-CA}_0)$。
 - [序型等号](research/blbms/btbms-cut.zh-CN.md)（[PDF](research/blbms/btbms-cut.zh-CN.pdf)）取列标版 `J = ()(1^(2))(2)`，证明 **严格小于 $J$ 的标准 BLBMS 式构成的良序，其序型恰为整个 BTBMS 的极限**。因此 $\lim(\mathrm{BTBMS})<\lim(\mathrm{BLBMS})$。
 
-这两项均为纸面证明。[专题目录](research/blbms/README.zh-CN.md)列出端点路径、逐级界和核验方法。
+切口等号见纸面证明。[专题目录](research/blbms/README.zh-CN.md)列出已形式化的严格嵌入、iBLP 上下界和核验方法。
 
 ## BTnSS 的固定行数 BMS 上界（2026-10-22）
 

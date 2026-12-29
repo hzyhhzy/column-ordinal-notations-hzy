@@ -4,7 +4,7 @@
 
 纵轴按已知大小递增，横轴每列一种记号。原式表示相等。遇见 `<`、`≤`、`>`、`≥`，把本行序数放在左侧读。空白表示未给出换算。行名前的 `≤` 表示上一行可能与本行相等。iBLP 从原版 initial 逐位取项，方括号内的多位下标算一步。
 
-**lim(ω-Y) 以上分成两条各自递增的链。不同链之间的先后未定。** 新推导是未经 Lean 检查的纸面结果。既有定理、版本与外部前提见证明索引。
+**ε 数迭代的极限以上分成两条各自递增的链。不同链之间的先后未定。** BTBMS 与 BLBMS 的 iBLP 上下界都已通过 Lean 检查。其他各项的依据见证明索引。
 
 ## 普通 TBMS 极限以下
 
@@ -67,7 +67,7 @@ B₂(0) = iBLP `02220011111111111` < SRD(1,2,4,8,4,2)[1]，与 Y(1,3,4,2,5,8,10,
 
 Y(1,3,9) ≤ iBLP `0222`。当前没有判定它与 BTBMS `()(1^(2,2))` 的相对位置。
 
-## 从 lim(Y) 以上到 lim(ω-Y)
+## 从 lim(Y) 以上到 ε 数迭代的极限
 
 | 序数 | ARD | ARD2 | 弱岩浆 ω-Y | BTBMS | iBLP | e0MN | PTO | 证明 |
 |---|---|---|---|---|---|---|---|---|
@@ -78,10 +78,11 @@ Y(1,3,9) ≤ iBLP `0222`。当前没有判定它与 BTBMS `()(1^(2,2))` 的相�
 | **`lim(ARD2)`** |   | 极限 | `> 1,4`<br>`< 1,5` | `> ()(1^(2,2)(2))`<br>`< ()(1^(2,2)(3))` | `> 02`<br>`< 030111[2][10]` | `≤ 1,3,14,1,6,185` |   | [ARD 与 ARD2 的界](papers/ard/ARD-two.md)、[e0MN 的三个覆盖界](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/7dfb848bd0f30da536f13da895e47091f45ef433/research/order-comparisons/README.zh-CN.md)、[整数点与 lim(Y)](papers/y_btbms/integers.zh.md)、[弱岩浆 ω-Y 与 3211](https://github.com/cw-ggg/Weak-Omega-Y-BTBMS-3211/blob/af781a53d4b69c981321c2ca445356931ba1903e/README.md) |
 | **`弱岩浆 ω-Y(1,5)`** |   |   | `1,5` | `> ()(1^(2,2)(2))`<br>`< ()(1^(2,2)(3))` | `> 02`<br>`≤ 030111[2]` |   |   | [ARD 与 ARD2 的界](papers/ard/ARD-two.md)、[弱岩浆 ω-Y 的地址](papers/ard/IBLP.md)、[整数点与 lim(Y)](papers/y_btbms/integers.zh.md)、[弱岩浆 ω-Y 与 3211](https://github.com/cw-ggg/Weak-Omega-Y-BTBMS-3211/blob/af781a53d4b69c981321c2ca445356931ba1903e/README.md) |
 | **`lim(ω-Y)`** |   |   | 极限 | `()(1^(2,2)(3))` | `030111` | `≤ 1,3,14,2 †` |   | [弱岩浆 ω-Y 与 3211](https://github.com/cw-ggg/Weak-Omega-Y-BTBMS-3211/blob/af781a53d4b69c981321c2ca445356931ba1903e/README.md)、[弱岩浆 ω-Y 的地址](papers/ard/IBLP.md)、[e0MN 的三个覆盖界](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/7dfb848bd0f30da536f13da895e47091f45ef433/research/order-comparisons/README.zh-CN.md) |
+| **`从 030111 反复取下一个 ε 数的极限`** |   |   |   | `> ()(1^(2,2)(3))`<br>`≤ ()(1^(2,2)(3))(1,1)(3)` | `030112000111111111120001` |   |   | [两极限的 iBLP 界（Lean）](../blbms/lean/Interval/Bounds.lean)、[ε 数迭代与具体端点](../blbms/interval.zh-CN.md)、[弱岩浆 ω-Y 的地址](papers/ard/IBLP.md)、[弱岩浆 ω-Y 与 3211](https://github.com/cw-ggg/Weak-Omega-Y-BTBMS-3211/blob/af781a53d4b69c981321c2ca445356931ba1903e/README.md) |
 
-† 弱岩浆 ω-Y 到普通 e0MN 的界保留原稿所列有限山脉引理。
+† 弱岩浆 ω-Y 到普通 e0MN 的界保留原稿所列有限山脉引理。末行以 `030111` 为起点。BTBMS 列的严格下界用到弱 ω-Y 的纸面反向界，上界和 iBLP 等式见 [Lean 证明](../blbms/lean/Interval/Bounds.lean)。
 
-## A 链，从 lim(ω-Y) 到三阶 Π²₁ 的校准点
+## A 链，从 03011 到 PTO(KP+ω₁)
 
 | 序数 | iBLP | e0MN | PTO | 证明 |
 |---|---|---|---|---|
@@ -92,22 +93,22 @@ Y(1,3,9) ≤ iBLP `0222`。当前没有判定它与 BTBMS `()(1^(2,2))` 的相�
 | **`A　e0MN ()(1:ω^ω)(2:ω^ω+ω)[24]`** | `> 0301200001111111111120030`<br>`< 0302` | `()(1:ω^ω)(2:ω^ω+ω)[24]` |   | [高段共同下界](papers/ard/star_closure.md)、[e0MN 的上界](papers/iblp/e0mn.md) |
 | **`A　lim(e0MN)`** | `> 0301200001111111111120030`<br>`< 0302` | 极限 |   | [e0MN 的上界](papers/iblp/e0mn.md)、[高段共同下界](papers/ard/star_closure.md) |
 | **`A　PTO(KP+ω₁)`** | `> 0301200001111111111120030`<br>`< 0302` |   | `KPω + ∃ω₁` | [KP 的上界](papers/iblp/kp-strict.md)、[e0MN 的上界](papers/iblp/e0mn.md)、[高段共同下界](papers/ard/star_closure.md) |
-| **`A　PTO(Π²₁-CA₀)`** | `0302` |   | `Π²₁-CA₀` | [三阶校准](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/ZThree/Equality.lean)、[KP 的上界](papers/iblp/kp-strict.md) |
 
-## B 链，也从 lim(ω-Y) 出发
+## B 链，从 lim(BTBMS) 到 lim(BLBMS)
 
 | 序数 | BTBMS | BLBMS v2 | iBLP | 证明 |
 |---|---|---|---|---|
-| **`B　lim(BTBMS)`** | 极限 | `()(1^(2))(2)` | `> 030111`<br>`< 0303` | [BLBMS 的切口](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/7dfb848bd0f30da536f13da895e47091f45ef433/research/blbms/btbms-cut.zh-CN.md)、[BLBMS 的全域上界](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/7dfb848bd0f30da536f13da895e47091f45ef433/research/blbms/well-ordering.zh-CN.md)、[三阶校准](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/ZThree/Equality.lean)、[BTBMS 的有条件上界](https://github.com/cw-ggg/BTBMS-KP-Upper-Bound/blob/c514b99776dbfcf88fad915546e3c97d6f75bcf8/README.md)、[弱岩浆 ω-Y 与 3211](https://github.com/cw-ggg/Weak-Omega-Y-BTBMS-3211/blob/af781a53d4b69c981321c2ca445356931ba1903e/README.md) |
-| **`B　lim(BLBMS)`** |   | 极限 | `> 030111`<br>`< 0303` | [BLBMS 的切口](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/7dfb848bd0f30da536f13da895e47091f45ef433/research/blbms/btbms-cut.zh-CN.md)、[BLBMS 的全域上界](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/7dfb848bd0f30da536f13da895e47091f45ef433/research/blbms/well-ordering.zh-CN.md)、[三阶校准](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/ZThree/Equality.lean) |
+| **`B　lim(BTBMS)`** | 极限 | `()(1^(2))(2)` | `> 030112000111111111120001`<br>`< 0302` | [两极限的 iBLP 界（Lean）](../blbms/lean/Interval/Bounds.lean)、[BTBMS 嵌入（Lean）](../blbms/lean/Compare/Strict.lean)、[BLBMS 的切口](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/7dfb848bd0f30da536f13da895e47091f45ef433/research/blbms/btbms-cut.zh-CN.md) |
+| **`B　lim(BLBMS)`** |   | 极限 | `> 030112000111111111120001`<br>`< 0302` | [两极限的 iBLP 界（Lean）](../blbms/lean/Interval/Bounds.lean)、[BTBMS 嵌入（Lean）](../blbms/lean/Compare/Strict.lean)、[BLBMS 的全域上界（Lean）](../blbms/lean/Bound/Placement.lean) |
 
-另采用 cw-ggg 引用的外部定理时，lim(BTBMS) 的 iBLP 上界可降至 `0302`。
+两条链都在 `0302` 下方。[Lean 证明](../blbms/lean/README.md) 给出整个 BTBMS 到 BLBMS 真初段的嵌入及两者的 iBLP 上下界。BLBMS 列中切口的精确等号见[切口论文](../blbms/btbms-cut.zh-CN.md)。
 
 ## 高于两条链的已知序数
 
 | 序数 | iBLP | PTO | 证明 |
 |---|---|---|---|
-| **`合流　PTO(Π²₂-CA₀)`** | `0303` | `Π²₂-CA₀` | [三阶校准](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/ZThree/Equality.lean)、[BLBMS 的全域上界](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/7dfb848bd0f30da536f13da895e47091f45ef433/research/blbms/well-ordering.zh-CN.md) |
+| **`合流　PTO(Π²₁-CA₀)`** | `0302` | `Π²₁-CA₀` | [三阶校准](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/ZThree/Equality.lean)、[KP 的上界](papers/iblp/kp-strict.md)、[BLBMS 的全域上界（Lean）](../blbms/lean/Bound/Placement.lean) |
+| **`合流　PTO(Π²₂-CA₀)`** | `0303` | `Π²₂-CA₀` | [三阶校准](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/ZThree/Equality.lean) |
 | **`合流　PTO(Z₃)`** | `030` | `Z₃` | [三阶校准](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/ZThree/Equality.lean) |
 
 ## 低段原式
@@ -135,10 +136,10 @@ Y(1,3,9) ≤ iBLP `0222`。当前没有判定它与 BTBMS `()(1^(2,2))` 的相�
 | 记号 | 约定 |
 |---|---|
 | 比较方向 | 按严格初段序型从小到大排列。行名前有 ≤ 表示上一行可能与本行相等。 |
-| 高段分支 | 主链到 lim(ω-Y) 分开。A、B 各自递增，跨链不按行号判断大小。两条链都低于 0303。 |
+| 高段分支 | 从 030111 开始反复取下一个 ε 数。主链在这些项的上确界处分开。A、B 各自递增，跨链不按行号判断大小。两条链都严格低于 0302。 |
 | 同一行 | 直接写表达式表示等号。带 <、≤、>、≥ 时，把本行序数放在左边读。两条界同时成立。空白表示本表未给出换算。 |
 | 极限 | 各记号标准有限项的序型，不计外顶。极限所在行可以和另一列的有限项相等。 |
-| 证据 | 新推导尚未经 Lean 形式化。原版程序核对有限路径，无法替代全称证明。各条依据见配套的 Markdown 表。 |
+| 证据 | BTBMS 和 BLBMS 的 iBLP 两界均有 Lean 证明。切口等号及其他纸面推导见配套的 Markdown 表。原版程序用于核对有限路径。 |
 | Y 序列与 SRD | Y 用带提升的 1-Y。弱岩浆 ω-Y 取无提取版。SRD 用隐根 SRPD。计数显示按原生列分隔，10 是一个数。 |
 | 低段计数 | SRD、ARD、ARD2 和 e0MN 的逗号数字是计数显示。通过给有限行图前置一空列，ARD、ARD2 各多一个首 1。 |
 | iBLP | 从原版 initial 开始逐个取项。多位下标用方括号，030111[2][10] 末尾的 10 是一次操作。所有前导零均保留。 |

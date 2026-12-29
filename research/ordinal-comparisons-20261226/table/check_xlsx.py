@@ -30,8 +30,13 @@ with zipfile.ZipFile(p) as z:
         if k==1:
             assert cells['E6']=='01' and cells['E19']=='0221'
             assert cells['E47']=='02' and cells['E54']=='030111'
-            assert cells['E66']=='030'
-            assert cells['E58']=='030120000'+'1'*11+'20030'
+            peak='030112000'+'1'*10+'20001'
+            assert cells['E55']==peak and cells['E56']=='03011'
+            assert cells['D55'].endswith('≤ ()(1^(2,2)(3))(1,1)(3)')
+            assert cells['E63']==cells['E64']=='> '+peak+'\n< 0302'
+            assert cells['L63']=='()(1^(2))(2)' and cells['L64']=='极限'
+            assert cells['E65']=='0302' and cells['E66']=='0303' and cells['E67']=='030'
+            assert cells['E59']=='030120000'+'1'*11+'20030'
             assert cells['D47']=='()(1^(2,2)(2))'
             styles=part('styles')
             fnts=styles.find(ns+'fonts')

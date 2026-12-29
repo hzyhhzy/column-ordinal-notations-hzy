@@ -17,20 +17,20 @@ function token(v,k) {
   return v.split('\n').map(t=>'`'+t+'`').join('<br>');
 }
 const zone=['主链','A','B','合流'];
-const parts=['主链，从 lim(BMS) 到 lim(ω-Y)','A 链，从 lim(ω-Y) 到三阶 Π²₁ 的校准点','B 链，也从 lim(ω-Y) 出发','高于两条链的已知序数'];
+const parts=['主链，从 lim(BMS) 到 ε 数迭代的极限','A 链，从 03011 到 PTO(KP+ω₁)','B 链，从 lim(BTBMS) 到 lim(BLBMS)','高于两条链的已知序数'];
 const sub=[
  [0,13,['name','y','tb','bt','s','i','w']],
  [13,31,['name','y','bt','i','s','fo','pt']],
  [31,42,['name','y','bt','i','w']],
- [42,49,['name','ar','ar2','w','bt','i','mn','pt']],
- [49,57,['name','i','mn','pt']],
+ [42,50,['name','ar','ar2','w','bt','i','mn','pt']],
+ [50,57,['name','i','mn','pt']],
  [57,59,['name','bt','bl','i']],
- [59,61,['name','i','pt']]
+ [59,62,['name','i','pt']]
 ];
-const titles=['普通 TBMS 极限以下','从 lim(TBMS) 到 lim(SRD)','从 Y(1,3,4,3) 到 lim(Y)','从 lim(Y) 以上到 lim(ω-Y)',...parts.slice(1)];
+const titles=['普通 TBMS 极限以下','从 lim(TBMS) 到 lim(SRD)','从 Y(1,3,4,3) 到 lim(Y)','从 lim(Y) 以上到 ε 数迭代的极限',...parts.slice(1)];
 const pp=['# 序数记号对照表','[证明索引](README.zh-CN.md) · [可筛选的 HTML](ORDINALS.html)（下载后打开） · [Excel](ORDINALS.xlsx)',
 '纵轴按已知大小递增，横轴每列一种记号。原式表示相等。遇见 `<`、`≤`、`>`、`≥`，把本行序数放在左侧读。空白表示未给出换算。行名前的 `≤` 表示上一行可能与本行相等。iBLP 从原版 initial 逐位取项，方括号内的多位下标算一步。',
-'**lim(ω-Y) 以上分成两条各自递增的链。不同链之间的先后未定。** 新推导是未经 Lean 检查的纸面结果。既有定理、版本与外部前提见证明索引。'];
+'**ε 数迭代的极限以上分成两条各自递增的链。不同链之间的先后未定。** BTBMS 与 BLBMS 的 iBLP 上下界都已通过 Lean 检查。其他各项的依据见证明索引。'];
 function tbl(a,b){return ['| '+a.join(' | ')+' |','|'+a.map(()=>'---').join('|')+'|',...b.map(r=>'| '+r.join(' | ')+' |')].join('\n')}
 sub.forEach(([l,h,ks],j)=>{
   pp.push('## '+titles[j]);
@@ -38,8 +38,8 @@ sub.forEach(([l,h,ks],j)=>{
   pp.push(tbl([...ks.map(k=>labels[k]),'证明'],rows.map(r=>[...ks.map(k=>token(k==='name'?name(r):r[k],k)),r.src.map(k=>link(k)).join('、')])));
   if(j===1)pp.push('B₂(0) = iBLP `02220011111111111` < SRD(1,2,4,8,4,2)[1]，与 Y(1,3,4,2,5,8,10,4,9,14,17,8) 的相对位置此处不作假定。lim(SRD) 还对应 ARD、ARD2 的 `1,1,3` 和普通 e0MN 的 `()(1:ω)`。');
   if(j===2)pp.push('Y(1,3,9) ≤ iBLP `0222`。当前没有判定它与 BTBMS `()(1^(2,2))` 的相对位置。');
-  if(j===3)pp.push('† 弱岩浆 ω-Y 到普通 e0MN 的界保留原稿所列有限山脉引理。');
-  if(j===5)pp.push('另采用 cw-ggg 引用的外部定理时，lim(BTBMS) 的 iBLP 上界可降至 `0302`。');
+  if(j===3)pp.push('† 弱岩浆 ω-Y 到普通 e0MN 的界保留原稿所列有限山脉引理。末行以 `030111` 为起点。BTBMS 列的严格下界用到弱 ω-Y 的纸面反向界，上界和 iBLP 等式见 [Lean 证明](../blbms/lean/Interval/Bounds.lean)。');
+  if(j===5)pp.push('两条链都在 `0302` 下方。[Lean 证明](../blbms/lean/README.md) 给出整个 BTBMS 到 BLBMS 真初段的嵌入及两者的 iBLP 上下界。BLBMS 列中切口的精确等号见[切口论文](../blbms/btbms-cut.zh-CN.md)。');
 });
 const eh=['序数','SRD 计数','SRD 父表','普通 e0MN','ARD 与 ARD2 的共同父表'];
 pp.push('## 低段原式','这些行的 e0MN 计数与 SRD 相同。除去极限行，对应的 ARD 和 ARD2 计数在最前面多一个 1。四套程序重放 '+checks+' 个步骤，见[标准路径](table/rows.json)和[同构依据]('+sources.c[1]+')。',tbl(eh,ex.map(r=>r.map((x,j)=>token(x,j===0?'name':'')))),'## 读表说明',tbl(['记号','约定'],gloss));
@@ -93,7 +93,7 @@ dl{display:grid;grid-template-columns:170px 1fr;max-width:1100px;gap:7px}dt{font
 @media(max-width:680px){body{padding:10px 8px}th,td{padding:8px}th:first-child{min-width:124px;white-space:normal;max-width:145px;overflow-wrap:anywhere}th small{display:none}h1{font-size:22px}.view{height:70dvh;max-height:unset}.pick{gap:2px}}
 @media print{body{background:white;padding:0}#nav,.pick,header a{display:none}th,td{font-size:9px;padding:5px}.view{max-height:none;overflow:visible;border:none}thead th{background:white;color:black}tr{break-inside:avoid}th,td{position:static!important}}
 `+'</style></head><body><header><h1>序数对照表</h1><a href="README.zh-CN.md">证明索引</a></header>'+
-'<p>从小到大读。原式表示等号，棕色不等式以本行序数为左端。行名前的 ≤ 表示上一行可能与本行相等。空白表示未列出换算。<br><b>A、B 两链都从 lim(ω-Y) 往上，跨链的相对大小还没排定。</b> 新推导均未经 Lean 检查。</p>'+
+'<p>从小到大读。原式表示等号，棕色不等式以本行序数为左端。行名前的 ≤ 表示上一行可能与本行相等。空白表示未列出换算。<br><b>A、B 两链都在 ε 数迭代的极限之上，跨链的相对大小还没排定。</b> BTBMS 与 BLBMS 的 iBLP 上下界都已通过 Lean 检查。</p>'+
 '<div id="nav"><button id="all" class="on">全部记号</button><button id="orig">六题重点</button><button id="lowbtn">低段互译</button><button id="high">高段定位</button><input type="search" id="search" placeholder="查序数、父列或按键地址" aria-label="查序数、父列或按键地址"><span id="n" aria-live="polite"></span></div><div class="pick">'+
 [...keys.slice(1),'refs'].map(k=>'<label><input type="checkbox" checked value="'+k+'">'+(labels[k]||'证明')+'</label>').join('')+
 '</div><div class="view"><table id="points"><thead><tr>'+[...keys,'refs'].map(k=>'<th scope="col" data-k="'+k+'">'+(labels[k]||'证明')+'</th>').join('')+'</tr></thead><tbody>'+

@@ -108,4 +108,4 @@ $$
  <\operatorname{ot}(P)<\operatorname{ot}(Q)\le R(0302).
 $$
 
-左侧下界来自 `KPLevels/Location.K_window`、`real_window`。这一结果不提供 $K$ 在 $0302$ 下的最后一串地址。若使用 cw-ggg 引用的外部输入 $|\mathrm{BTBMS}|\le |S_{\rm wo}|$，还可得 $|\mathrm{BTBMS}|<R(0302)$。这个推论所额外依赖的 BTBMS 输入与上面 $K$ 的证明相互独立。
+左侧下界来自 `KPLevels/Location.K_window`、`real_window`。这一结果不提供 $K$ 在 $0302$ 下的最后一串地址。若使用 cw-ggg 引用的外部输入 $|\mathrm{BTBMS}|\le |S_{\rm wo}|$，还可得 $|\mathrm{BTBMS}|<R(0302)$。这个推论所额外依赖的 BTBMS 输入与上面 $K$ 的证明相互独立。另一路将 [BTBMS 嵌入](../../../blbms/lean/Compare/Strict.lean) 与 [BLBMS 全域严格上界](../../../blbms/lean/Bound/Placement.lean) 合并，已在 [Lean](../../../blbms/lean/Interval/Bounds.lean) 中得到同一 BTBMS 上界，省去该外部输入。

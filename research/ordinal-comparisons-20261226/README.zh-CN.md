@@ -1,6 +1,6 @@
 # 序数记号对照与证明索引 · [English](README.md)
 
-[按大小查 61 个序数位置](ORDINALS.md) · [可筛选的 HTML](ORDINALS.html) · [Excel 工作簿](ORDINALS.xlsx) · [固定版本](sources.json)
+[按大小查 62 个序数位置](ORDINALS.md) · [可筛选的 HTML](ORDINALS.html) · [Excel 工作簿](ORDINALS.xlsx) · [固定版本](sources.json)
 
 表中各列直接给出精确式或上下界。HTML 下载后可以离线按记号选列、搜索序列或 iBLP 地址。要从本地 HTML 跳转到证明，请保留本目录的文件结构。
 
@@ -14,8 +14,9 @@
 | Y(1,3,4,3) | 大于 BTBMS `()(1^(2,1))(1,1,1)`，小于等于 BTBMS `()(1^(2,1),1)(2^(3))` |
 | lim(TBMS)、lim(Y)、lim(ω-Y) | iBLP 地址依次为 `0221`、`02`、`030111` |
 | lim(Y) | BTBMS `()(1^(2,2)(2))` |
+| lim(BTBMS)、lim(BLBMS v2) | iBLP `030112000111111111120001` < lim(BTBMS) < lim(BLBMS v2) < iBLP `0302` |
 
-**证据范围。** 新比较是待独立审读的纸面论证。表中引用的上游 Lean 定理只覆盖其各自陈述。特别地，末位 9 的等号、上述两个反查区间内的精确值以及高段两条链的相对排序仍留空。下文给出依赖、限制和论证路线。
+**证据范围。** [BTBMS 和 BLBMS 的严格比较及 iBLP 上下界](../blbms/interval.zh-CN.md)已有 [Lean 证明](../blbms/lean/Interval/Bounds.lean)。其余新纸面论证仍待独立审读。表中引用的上游 Lean 定理只覆盖其各自陈述。特别地，末位 9 的等号、上述两个反查区间内的精确值以及高段两条链的相对排序仍留空。下文给出依赖、限制和论证路线。
 
 这里比较的是**可达标准域的严格初段序型**。记号本身作为自变量时用其严格位置，$\lim$ 取全部标准有限项的序型，不含外顶。一个等式不自动意味着两边逐项取相同下标仍相等，尤其是第 3 节。
 
@@ -130,8 +131,8 @@ $$
 | $\lim(Y)$ | **$R(02)$** | [上游 `YNext.two`](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/YNext/OneYExact.lean) |
 | $\lim(\omega Y)$ | **$R(030111)$** | [上游单向界](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/KPLevels/Location.lean)，新 [反向界](papers/ard/IBLP.md) |
 | $\lim(\mathrm{e0MN})$ | $R(D)<\lim(\mathrm{e0MN})<\mathrm{PTO}(K)<R(0302)$ | 新 [下界](papers/ard/e0-short.md)、[上界](papers/iblp/e0mn.md) |
-| $\lim(\mathrm{BTBMS})$ | $R(030111)<\lim(\mathrm{BTBMS})<R(0302)$，右端有外部前提 | [上游 3211](https://github.com/cw-ggg/Weak-Omega-Y-BTBMS-3211/tree/af781a53d4b69c981321c2ca445356931ba1903e)，下文 BTBMS 上界说明 |
-| $\lim(\mathrm{BLBMS})$ | $\lim(\mathrm{BTBMS})<\lim(\mathrm{BLBMS})<R(0303)$ | column 的 [切口](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/7dfb848bd0f30da536f13da895e47091f45ef433/research/blbms/btbms-cut.zh-CN.md) 及 [全域上界](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/7dfb848bd0f30da536f13da895e47091f45ef433/research/blbms/well-ordering.zh-CN.md) |
+| $\lim(\mathrm{BTBMS})$ | $R(030112000111111111120001)<\lim(\mathrm{BTBMS})<R(0302)$ | [具体端点](../blbms/interval.zh-CN.md)、[迭代下界](../blbms/lean/Interval/Bounds.lean) 和 [严格嵌入](../blbms/lean/Compare/Strict.lean) |
+| $\lim(\mathrm{BLBMS})$ | $R(030112000111111111120001)<\lim(\mathrm{BTBMS})<\lim(\mathrm{BLBMS})<R(0302)$ | [Lean 比较](../blbms/lean/Interval/Bounds.lean) 及 [Lean 全域上界](../blbms/lean/Bound/Strict.lean)、[iBLP 换算](../blbms/lean/Bound/Placement.lean) |
 | $\mathrm{PTO}(K)$ | $R(D)<\mathrm{PTO}(K)<R(0302)$ | 新 [拼接下界](papers/ard/B-powers.md)、[三阶严格上界](papers/iblp/kp-strict.md) |
 
 **低段的细节。** 新 [0220 上界](papers/iblp/0220.md) 逐步用到了 [021](papers/iblp/021.md) 和 [02200](papers/iblp/02200.md)。新 [0221 下界](papers/iblp/0221-lower.md) 将一个局部图的秩读作行高，再用 [0221 上界](papers/iblp/0221-upper.md) 的附图定价法得 $\lim(\mathrm{TBMS})=R(0221)$。另一端用 [紧凑读图](papers/iblp/narrow.md) 及 [两带读图](papers/iblp/022.md)。合起来有
@@ -142,7 +143,9 @@ $$
 $$
 SRD 的上界经 [两条闭口链](papers/iblp/double.md)、[先增宽一次](papers/iblp/raised.md) 和 [从辅助段切入](papers/iblp/own.md) 可降到 $R(022200\,1^8\,2\,1^7)$。这里 $1^8$ 指连按 8 次 $[1]$。另一种 [逐列启用的读法](papers/iblp/chain-0222.md) 给出 $Y(1,3,9)\le R(0222)<Y(1,4)$。其中 $B$ 为行高函数。$\lim(\mathrm{TBMS})<E$ 也可直接查 [column 的 SRPD–TBMS 对照](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/7dfb848bd0f30da536f13da895e47091f45ef433/research/srpd-tbms/continuation/README.zh-CN.md)。$R(022)=Y(1,4)$ 是 [已形式化的整数点等式](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/JointNext/Integer.lean)。
 
-**高段的前提。** $R(0302),R(0303),R(030)$ 依次为 $|T_1|,|T_2|,|Z_3|$，见 [三阶校准](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/ZThree/Equality.lean)。[cw-ggg 的 BTBMS 上界论文](https://github.com/cw-ggg/BTBMS-KP-Upper-Bound/blob/c514b99776dbfcf88fad915546e3c97d6f75bcf8/README.md) 另引用 *A Real-Indexed Transfinite Recursion Upper Bound for BTBMS* 定理 1.1。采用该外部输入才得到 $\lim(\mathrm{BTBMS})\le |S_{\rm wo}|$，再与本次 $|S_{\rm wo}|<R(0302)$ 合并。去掉它仍有 $\lim(\mathrm{BTBMS})<\lim(\mathrm{BLBMS})<R(0303)$。只由这些结果，不能确定 BTBMS 或 BLBMS 和 $\mathrm{PTO}(K)$ 的先后。
+**两条链共有的下界。** 从 $R(030111)$ 起，反复取严格更大的第一个 ε 数，取所有有限次迭代的上确界，恰好得到 $R(030112000111111111120001)$。它严格低于 $R(03011)$，也不超过普通 BTBMS 式 `()(1^(2,2)(3))(1,1)(3)` 的秩。见 [操作串与证明](../blbms/interval.zh-CN.md)。
+
+**高段的前提。** $R(0302),R(0303),R(030)$ 依次为 $|T_1|,|T_2|,|Z_3|$，见 [三阶校准](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/ZThree/Equality.lean)。[全域证明](../blbms/proof.zh-CN.md)先得到 BLBMS 严格低于 $|T_1|$。[严格嵌入](../blbms/lean/Compare/Strict.lean) 把整个 BTBMS 放入 BLBMS 标准式 `()(1^(2)())` 的严格初段，因而 BTBMS 也严格低于 $R(0302)$。[切口论文](../blbms/btbms-cut.zh-CN.md) 对更小的式子 `()(1^(2))(2)` 还有精确等号，等号仍属纸面证明。这一路不需要 [cw-ggg 另一条路线](https://github.com/cw-ggg/BTBMS-KP-Upper-Bound/blob/c514b99776dbfcf88fad915546e3c97d6f75bcf8/README.md) 中的外部上界。它仍不足以确定 BTBMS 或 BLBMS 与 $\mathrm{PTO}(K)$ 的先后。
 
 ## 6. $\lim(Y)$ 在普通 BTBMS 中的定位
 
@@ -169,6 +172,8 @@ python -B table/rows.py
 python -B papers/srd/cover.py 360
 python -B prepare.py --fetch table
 node table/view.cjs
+node table/check-interval.cjs
+python -B table/check_xlsx.py
 node papers/y_btbms/integers.cjs
 ```
 
@@ -182,4 +187,4 @@ python -B papers/iblp/check_fixed_joins.py 200
 python -B audit_sources.py
 ```
 
-[来源审计](audit_sources.py)核对上游模块闭包的 Git 对象、工作区和换行规范化摘要。IBLP-PTO-Lean 的 2,356 个模块与上游快照相符。这里没有重新编译上游 Lean，也没有为新证明生成 Lean 证书。
+[来源审计](audit_sources.py)核对上游模块闭包的 Git 对象、工作区和换行规范化摘要。IBLP-PTO-Lean 的 2,356 个模块与上游快照相符。该来源审计只核对文件。BTBMS 与 BLBMS 的全链编译及内核重放另见 [Lean 复验说明](../blbms/lean/README.md)。

@@ -1,0 +1,9 @@
+name = "blbms"
+version = "0.1.0"
+defaultTargets = ["BLBMS"]
+[[lean_lib]]
+name = "BLBMS"
+
+[[lean_exe]]
+name = "audit_blbms"
+root = "checks.Replay"
