@@ -1,5 +1,15 @@
 # 列图序数记号 - HZY · [English](README.md)
 
+## [什么是一个“denable”的序数记号？](denability/README.zh-CN.md)
+
+随着 GPT-6.3 Astra 的发布，发明一个强度达到 $\mathrm{PTO}(\mathrm{ZFC})$ 甚至 $\mathrm{PTO}(\mathrm{I0})$ 的序数记号，已经没有什么难度了。取而代之的问题是，**能否设计出一个强度超过 $\mathrm{PTO}(Z_3)$，却依然像 BMS 那样容易分析的序数记号？**
+
+规则简洁、展开规律整齐、容易与其他记号建立对应，这些特点让一个记号适合用作衡量序数的标尺。这样易于直觉分析的记号称为 **“denable”**。
+
+[阅读全文](denability/README.zh-CN.md) · [查看强度与可扽性对照图](denability/assets/strength.zh-CN.svg)
+
+---
+
 9 月 11 日 20:00，@Phyrion 公布了 [Y 序列的良序证明](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean)。不久后，@test_alpha0 进一步将所需的公理体系降低到 $KP_\omega+\text{存在不可数序数}$。本仓库收录 GPT6-astra 在阅读上述证明后设计的 RPD、LRD、Ω-LRD3、ARD、IPD、ARD2，以及它们的良序证明。其中，RPD 的定义所需篇幅短得多；下面的纸面比较链证明其序型不小于固定版本 1Y。LRD 和 Ω-LRD3 则是在此基础上进一步扩展得到的记号。ARD 则把行标改为此前列的地址，使行坐标本身也随展开移动。IPD 则使用有限层迭代树轮廓，连嵌套头内的引用也随列搬运。ARD2 回到每组仅三个自然数坐标的形式，允许行与根同时引用本列，并生成覆盖全上下文的根包。六者均有同一公理体系下的纸面良序证明。它们与 omega-Y 的整体比较仍未解决；已知的具体比较和公共初段见下文。
 
 本仓库收录列式记号的定义、可执行基本列展开器与证明／状态说明，也包含明确标注的伪序记号。源码快照更新于 **2026-12-13**，仓库地址为 [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy)。名称中的 `hzy` 来自仓库所有者的名字。

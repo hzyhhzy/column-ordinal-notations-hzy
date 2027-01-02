@@ -1,5 +1,15 @@
 # Column Ordinal Notations - HZY · [中文版](README.zh-CN.md)
 
+## [What makes an ordinal notation “denable”?](denability/)
+
+With the release of GPT-6.3 Astra, it has become easy to devise an ordinal notation reaching $\mathrm{PTO}(\mathrm{ZFC})$ or even $\mathrm{PTO}(\mathrm{I0})$. A different question now takes center stage. **Can an ordinal notation reach beyond $\mathrm{PTO}(Z_3)$ and still be as easy to analyze as BMS?**
+
+Simple rules, regular patterns in fundamental sequences, and clear correspondences with other systems make a notation a useful measuring stick for ordinals. A notation that lends itself to this kind of intuitive analysis is called **“denable”**.
+
+[Read the article](denability/) · [See the chart of strength and denability](denability/assets/strength.svg)
+
+---
+
 At 20:00 on September 11, @Phyrion published a [well-ordering proof for the Y-sequence system](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean). Shortly afterwards, @test_alpha0 reduced the required axiomatic foundation to $KP_\omega+\text{there exists an uncountable ordinal}$. This repository collects RPD, LRD, Ω-LRD3, ARD, IPD, and ARD2, notation systems devised by GPT6-astra after studying those proofs, together with their well-ordering proofs. RPD admits a much shorter definition than Y; the paper comparison chain below proves it is at least as strong as the fixed 1Y definition. LRD and Ω-LRD3 are further extensions of that construction. ARD makes row labels into references to earlier columns, so the row coordinate itself moves during expansion. IPD uses finite-level iterated tree profiles and relocates references even inside nested heads. ARD2 returns to three natural-number coordinates, allowing both row and root SELF references and full-context root packages. All six admit paper well-ordering proofs in the same axiomatic system. Whole-system comparisons with omega-Y remain open; the specific known comparisons and common initial segments are recorded below.
 
 Definitions, executable fundamental sequences, and proof/status documents for column notations, including explicitly marked pseudo-orders. This source snapshot was updated on **2026-12-13** for [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy). The suffix `hzy` refers to the repository owner's name.
