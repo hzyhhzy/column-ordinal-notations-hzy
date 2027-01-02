@@ -10,7 +10,7 @@
 
 ---
 
-9 月 11 日 20:00，@Phyrion 公布了 [Y 序列的良序证明](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean)。不久后，@test_alpha0 进一步将所需的公理体系降低到 $KP_\omega+\text{存在不可数序数}$。本仓库收录 GPT6-astra 在阅读上述证明后设计的 RPD、LRD、Ω-LRD3、ARD、IPD、ARD2，以及它们的良序证明。其中，RPD 的定义所需篇幅短得多；下面的纸面比较链证明其序型不小于固定版本 1Y。LRD 和 Ω-LRD3 则是在此基础上进一步扩展得到的记号。ARD 则把行标改为此前列的地址，使行坐标本身也随展开移动。IPD 则使用有限层迭代树轮廓，连嵌套头内的引用也随列搬运。ARD2 回到每组仅三个自然数坐标的形式，允许行与根同时引用本列，并生成覆盖全上下文的根包。六者均有同一公理体系下的纸面良序证明。它们与 omega-Y 的整体比较仍未解决；已知的具体比较和公共初段见下文。
+9 月 11 日 20:00，@Phyrion 公布了 [Y 序列的良序证明](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean)。不久后，@test_alpha0 进一步将所需的公理体系降低到 $KP_\omega+\text{存在不可数序数}$。本仓库收录 GPT6-astra 在阅读上述证明后设计的 RPD、LRD、Ω-LRD3、ARD、IPD、ARD2，以及它们的良序证明。其中，RPD 的定义所需篇幅短得多；下面的纸面比较链证明其序型不小于固定版本 1Y。LRD 和 Ω-LRD3 则是在此基础上进一步扩展得到的记号。ARD 则把行标改为此前列的地址，使行坐标本身也随展开移动。IPD 则使用有限层迭代树轮廓，连嵌套头内的引用也随列搬运。ARD2 回到每组仅三个自然数坐标的形式，允许行与根同时引用本列，并生成覆盖全上下文的根包。六者均有同一公理体系下的纸面良序证明。与 omega-Y 的比较和公共初段见下文。
 
 本仓库收录列式记号的定义、可执行基本列展开器与证明／状态说明，也包含明确标注的伪序记号。源码快照更新于 **2026-12-13**，仓库地址为 [hzyhhzy/column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy)。名称中的 `hzy` 来自仓库所有者的名字。
 
@@ -60,14 +60,14 @@ StepMS 的一列用父地址和累计段顶记录各段。段顶本身也是列�
 - **整体比较。** $\lim(\mathrm{StepMS})\le\lim(\mathrm{BBMS})=\lim(\mathrm{BTBMS})$。三个全标准域嵌入给出这个结论，也把 BTBMS 的良序性传给 StepMS。StepMS 一侧能否取等尚未确定。[比较证明](research/stepms/comparison.zh-CN.md)
 - **SRD 的位置。** 这里的 SRD 即隐含首列的 SRPD。它的整个标准域能嵌入 StepMS 指针式 `V = ()(1^(1))(2)` 的严格初段。结合既有 SRPD 有限行库引理，还可把 `X = ()(1^(1))(1)(3^(1))` 的初段严格放在 SRD 极限以下。上端 $|V|$ 与 SRD 极限的等号未决。[定位证明与端点路径](research/stepms/srd-cut.zh-CN.md)
 
-## BLBMS v2 良序与 BTBMS 极限（2026-12-07）
+## BLBMS v2 良序与 BTBMS 极限（2026-12-29）
 
 **BLBMS 由 @142857cs 提出。这里的良序论证借鉴了 @Asheep233 的 BTBMS 良序证明。** [原版 NER 脚本](external/BLBMS/BLBMS-v2.ne-rewritten.js)按原文件逐字节收录。
 
-- [良序证明](research/blbms/well-ordering.zh-CN.md)（[PDF](research/blbms/well-ordering.zh-CN.pdf)）覆盖默认 `FS` 的整个归一化标准域。当前全域上界为 $\Pi^2_2\text{-CA}_0$。单独 $\Pi^2_1\text{-CA}_0$ 是否足够仍未确定。
+- [全域严格上界](research/blbms/proof.zh-CN.md)（[Lean](research/blbms/lean/README.zh-CN.md) · [PDF](research/blbms/proof.zh-CN.pdf)）覆盖默认 `FS` 的整个归一化标准域，得到 $\lim(\mathrm{BLBMS})<\mathrm{PTO}(\Pi^2_1\text{-CA}_0)$。
 - [序型等号](research/blbms/btbms-cut.zh-CN.md)（[PDF](research/blbms/btbms-cut.zh-CN.pdf)）取列标版 `J = ()(1^(2))(2)`，证明 **严格小于 $J$ 的标准 BLBMS 式构成的良序，其序型恰为整个 BTBMS 的极限**。因此 $\lim(\mathrm{BTBMS})<\lim(\mathrm{BLBMS})$。
 
-这两项均为纸面证明。[专题目录](research/blbms/README.zh-CN.md)列出端点路径、逐级界和核验方法。
+切口等号见纸面证明。[专题目录](research/blbms/README.zh-CN.md)列出已形式化的严格嵌入、iBLP 上下界和核验方法。
 
 ## BTnSS 的固定行数 BMS 上界（2026-10-22）
 
@@ -161,7 +161,7 @@ TOP[1] 的纸面值为 ε₀，TOP[2] 的计数字为 `1,2,1,2`。NER 默认六�
 
 默认 **ARD2 已换成简化轮廓版**：每个父列只留最大 `(行锚, 根)`，再删除被支配项；整包低行生成由单个前驱替代。两种 SELF 仍保留，根借位上界仍为接缝自身。标准序型、逐指标基本列和计数均与旧版相同；[完整等价证明](proofs/paper/ard2-well-ordering.zh-CN.md)为纸面结果，新规则自身良序有[独立 Lean 项目](lean/ARD2/README.zh-CN.md)。
 
-原版 NER、Python、双语定义、证明及 Lean 均保存为 [ARD2-legacy](notations/ARD2-legacy/definition.zh-CN.md)。NER 两版 ID 不同，可同时导入，默认版仍名 **ARD2**，保留五种显示和原预算。`ARD ≤ ARD2(1,3)` 通过目标同构保持；与 wY/CWY2 的整体比较没有新结论。
+原版 NER、Python、双语定义、证明及 Lean 均保存为 [ARD2-legacy](notations/ARD2-legacy/definition.zh-CN.md)。NER 两版 ID 不同，可同时导入，默认版仍名 **ARD2**，保留五种显示和原预算。`ARD ≤ ARD2(1,3)` 通过目标同构保持。
 
 ## CWY 系列（2026-09-17）
 
@@ -190,7 +190,7 @@ $$
 $$\alpha_{1Y}\le\alpha_{\mathrm{RPD}}<\alpha_{\mathrm{ARD}}
 \le|\mathrm{ARD2}(1,3)|<\alpha_{\mathrm{ARD2}}.$$
 
-这项也是**尚未 Lean 形式化的纸面比较**，不声称像为初始段、计数保持、与基本列逐指标交换，或等于该固定式。wY／CWY2 的整体比较仍未解决。
+这项也是**尚未 Lean 形式化的纸面比较**，不声称像为初始段、计数保持、与基本列逐指标交换，或等于该固定式。另见[跨记号对照表与纸面推导](research/ordinal-comparisons-20261226/README.zh-CN.md)，其中无提取弱岩浆版满足 lim(ARD) < lim(ARD2) < lim(ω-Y)。
 
 ## 定义与展开器
 

@@ -454,5 +454,13 @@
     "bytes": 384814,
     "sha256": "ae33149014f29d2a788dcc83031c0e807b8558ed91c31554bc69d8fee49615e7",
     "warnings": []
+  },
+  {
+    "source": "research/blbms/proof.zh-CN.md",
+    "pdf": "research/blbms/proof.zh-CN.pdf",
+    "pages": 17,
+    "bytes": 1827432,
+    "sha256": "eb9c3046c578612b12d363f41db35a4ee40e915e2c1e716ef6cd764f1d06c39f",
+    "warnings": []
   }
 ]

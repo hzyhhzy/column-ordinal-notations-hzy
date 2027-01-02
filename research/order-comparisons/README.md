@@ -1,5 +1,10 @@
 # Order-type comparisons and embeddings · [中文版](README.zh-CN.md)
 
+**Follow-up, 2026-12-26.** [Comparison table](../ordinal-comparisons-20261226/ORDINALS.md) · [Proof guide and scope](../ordinal-comparisons-20261226/README.md)
+
+- For the current skyline rules, the [lower bound](../ordinal-comparisons-20261226/papers/ard/G-mixed.md) and [two-band upper bound](../ordinal-comparisons-20261226/papers/ard/ARD-two.md) extend the earlier embeddings to lim(Y) < lim(ARD) ≤ ARD2(1,3) < lim(ARD2) < ω-Y(1,5) < lim(ω-Y) on paper. Here ω-Y uses weak magma without extraction. Equality at ARD2(1,3) remains open.
+- For original iBLP, the later [first integer point argument](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/y-next/01.md) identifies the rank at `initial[0][1]` with lim(BMS). Sections 4 and 5 retain the hypotheses and open questions of the September manuscripts.
+
 Collected on **2026-09-20**. This catalogue gathers the existing comparison manuscripts, rather than announcing a new proof audit. Unless stated otherwise, “paper result” means that a manuscript supplies a general argument, **not an end-to-end Lean comparison certificate**. Finite regression counts are supplementary evidence only.
 
 The original-language manuscripts and their mathematical supporting notes are in [proofs](proofs/). Local links have been relocated and private machine paths redacted; historical test commands may refer to scripts not bundled here. Their older status statements are historical, not claims that this repository is still unchanged. [Import provenance](import-manifest.json) records the selected source files and hashes. No PPS4S material is included.

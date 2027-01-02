@@ -1,0 +1,21 @@
+{
+  "at_J": 33,
+  "at_J_fixture": 420,
+  "at_S": 420,
+  "at_a": 420,
+  "at_q": 420,
+  "at_t": 420,
+  "chain_J": 561,
+  "chain_end": 33,
+  "inner_projection": 420,
+  "max_rows": 1095,
+  "one_at_J": 33,
+  "one_at_J_fixture": 420,
+  "one_at_S": 420,
+  "original_steps": 6047,
+  "restart": 453,
+  "rewrite": 1748,
+  "top": 2,
+  "verified_marks": 263027,
+  "verified_rows": 830505
+}

@@ -1,0 +1,17 @@
+{
+  "starts": 48,
+  "resets": 144,
+  "payments": 292,
+  "interior": 182,
+  "properDiscount": 118,
+  "wordPrices": 160,
+  "letters": 215,
+  "exposures": 916,
+  "pivots": 2279,
+  "exactDown": 14316,
+  "fs": 636,
+  "checkedPositive": 4994,
+  "maxPoints": 23,
+  "maxWidth": 606,
+  "lowerPrice": 3408
+}

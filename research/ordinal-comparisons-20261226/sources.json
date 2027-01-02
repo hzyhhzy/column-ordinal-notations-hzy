@@ -1,0 +1,107 @@
+[
+  {
+    "dir": "1Y-Well-Ordering-Lean",
+    "repo": "Phyrion1343/1Y-Well-Ordering-Lean",
+    "commit": "03d794fc667b094a9d86a082beaf04c113cfd368"
+  },
+  {
+    "dir": "btbms-formalization",
+    "repo": "zball-bz/btbms-formalization",
+    "commit": "4f31c78af5b13e779a2a98c2e93db511be2ef83d"
+  },
+  {
+    "dir": "BTBMS-KP-Upper-Bound",
+    "repo": "cw-ggg/BTBMS-KP-Upper-Bound",
+    "commit": "c514b99776dbfcf88fad915546e3c97d6f75bcf8"
+  },
+  {
+    "dir": "column",
+    "repo": "hzyhhzy/column-ordinal-notations-hzy",
+    "commit": "7dfb848bd0f30da536f13da895e47091f45ef433"
+  },
+  {
+    "dir": "googology-misc",
+    "repo": "hzyhhzy/googology-misc",
+    "commit": "2a51a491738dc7df130c2b5dc35fa1b7cd5106e0"
+  },
+  {
+    "dir": "googology-tools",
+    "repo": "Phyrion1343/googology-tools",
+    "commit": "ffd4de44ef739a727f54cd26f4904d5026319b5d"
+  },
+  {
+    "dir": "hzy-ne",
+    "repo": "hzyhhzy/ne-rewritten",
+    "commit": "54c52155ffce858a5752fa25a839e857b529e3ea"
+  },
+  {
+    "dir": "IBLP-PTO-Lean",
+    "repo": "zball-bz/IBLP-PTO-Lean",
+    "commit": "22a16f5008816ea8c52de9e37b3748202c3b0102"
+  },
+  {
+    "dir": "kp-1y-well-ordering",
+    "repo": "zball-bz/kp-1y-well-ordering",
+    "commit": "455c3d05811e97a35e18c0a3862ff3e798711b5e"
+  },
+  {
+    "dir": "laver-table-results",
+    "repo": "hzyhhzy/laver-table-results",
+    "commit": "e293216d0d51591e1c216c9f0b91136f2c52d212"
+  },
+  {
+    "dir": "ne-rewritten",
+    "repo": "smilelee-lyx/ne-rewritten",
+    "commit": "b68d48f2bf5fb58353384bc5fde79fbe5369f05f"
+  },
+  {
+    "dir": "Notation-Analyze-Assistant",
+    "repo": "Phyrion1343/Notation-Analyze-Assistant",
+    "commit": "3aea9515eeb0ceb9e90ca71d59562be4fb8491b1"
+  },
+  {
+    "dir": "omega-Y-Well-Ordering-Lean",
+    "repo": "Phyrion1343/omega-Y-Well-Ordering-Lean",
+    "commit": "33c16a8ce8f7e01bb3794881f3ff9109474beaed"
+  },
+  {
+    "dir": "proof-theoretic-ordinal-results",
+    "repo": "hzyhhzy/proof-theoretic-ordinal-results",
+    "commit": "dc3aa06557e77eb90bf8f961693a00182fc169a3"
+  },
+  {
+    "dir": "Second-Order-WO-Matrix-Ordinals",
+    "repo": "cw-ggg/Second-Order-WO-Matrix-Ordinals",
+    "commit": "46f56df7efcc5d806477dd4f4e36a9e31b5a136e"
+  },
+  {
+    "dir": "small-stegert-bms",
+    "repo": "zball-bz/small-stegert-bms",
+    "commit": "2617ade8c94bde218949f7c6e45c786fcb4002e3"
+  },
+  {
+    "dir": "TBMS-1Y-Lean",
+    "repo": "Phyrion1343/TBMS-1Y-Lean",
+    "commit": "be6ab829f27091d9d98b2e09d3d5532cc7a159e2"
+  },
+  {
+    "dir": "Weak-Omega-Y-BTBMS-3211",
+    "repo": "cw-ggg/Weak-Omega-Y-BTBMS-3211",
+    "commit": "af781a53d4b69c981321c2ca445356931ba1903e"
+  },
+  {
+    "dir": "WO-PTO-Lean",
+    "repo": "Phyrion1343/WO-PTO-Lean",
+    "commit": "b5f737827cd4d3d5f1f6be793d3b70f7a983c1d8"
+  },
+  {
+    "dir": "y-triod-sweep",
+    "repo": "hzyhhzy/y-triod-sweep",
+    "commit": "23a2d6e39f0726a77c2d2a93e7021d6b1735dfcc"
+  },
+  {
+    "dir": "z2-bms",
+    "repo": "zball-bz/z2-bms",
+    "commit": "d68029cfd7c976cdfe3ffad886bc9d454c30d769"
+  }
+]

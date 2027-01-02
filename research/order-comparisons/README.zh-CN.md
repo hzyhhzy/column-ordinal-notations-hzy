@@ -1,5 +1,10 @@
 # 序型大小比较与嵌入 · [English](README.md)
 
+**2026-12-26 后续比较。** [按序数查各记号的写法](../ordinal-comparisons-20261226/ORDINALS.md) · [证明与限制](../ordinal-comparisons-20261226/README.zh-CN.md)
+
+- 对现行轮廓版，纸面推导给出 lim(Y) < lim(ARD) ≤ ARD2(1,3) < lim(ARD2) < ω-Y(1,5) < lim(ω-Y)。这里使用无提取的弱岩浆版本。[单名下界](../ordinal-comparisons-20261226/papers/ard/G-mixed.md)与[双名两带上界](../ordinal-comparisons-20261226/papers/ard/ARD-two.md)接在原有嵌入两端。lim(ARD) 与 ARD2(1,3) 的等号仍未定。
+- 对原版 iBLP，后续[首个整数点证明](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/y-next/01.md)给出 `initial[0][1]` 的秩等于 lim(BMS)。下文第 4、5 节保留 9 月文稿当时的额外假设和问题清单。
+
 整理日期：**2026-09-20**。本页汇集已有比较文稿，不表示本轮重新审计了全部证明。“纸面结果”指原稿给出了全称论证，**不等于端到端 Lean 比较证书**；有限回归数据只是辅助证据。
 
 原语言证明稿及所需数学辅助稿放在 [proofs](proofs/) 中。链接已重定位，私人机器路径已脱敏；历史命令可能依赖未收录的脚本。原稿中的旧进度和“未改仓库”属于历史记录。[导入来源清单](import-manifest.json)保留所选源文件和哈希。这里不收录 PPS4S 内容。

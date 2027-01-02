@@ -1,5 +1,15 @@
 # SRPD versus TBMS and Y: research summary · [中文版](README.zh-CN.md)
 
+## Follow-up comparisons of 2026-12-26
+
+The [comparison table](../ordinal-comparisons-20261226/ORDINALS.md) uses SRD for implicit-root SRPD. The following are paper arguments.
+
+- lim(TBMS) = Y(1,3,4,2,5,8,10) = iBLP `0221` by the [lower](../ordinal-comparisons-20261226/papers/iblp/0221-lower.md) and [upper](../ordinal-comparisons-20261226/papers/iblp/0221-upper.md) bounds. The reverse bound for D44 below remains open.
+- lim(SRPD) = Y(1,3,4,2,5,8,10,4,9,14,17,10) by [strict tables](../ordinal-comparisons-20261226/papers/srd/reflection.md), [the weak recursion interpretation](../ordinal-comparisons-20261226/papers/srd/compiler.md) and [comparison of WO spectra](../ordinal-comparisons-20261226/papers/iblp/weak-bridge.md).
+- SRPD(1,2,4,8,4,2) lies strictly above the same Y prefix ending in 8 and [at or below the term ending in 9](../ordinal-comparisons-20261226/papers/srd/lower-E-to-A.md). The [converse](../ordinal-comparisons-20261226/papers/srd/cover.md) still needs a rank bound at every index.
+
+The sections below retain the status at each collection date.
+
 ## 2026-10-06: collected results at the research pause
 
 Research is paused. The new [bilingual overview](continuation/README.md), [proof guide](continuation/PROOF-ROUTES.md), [manuscript catalogue](continuation/CATALOGUE.md), and [evidence guide](continuation/EVIDENCE.md) collect subsequent positive TBMS and Y work, excluding chronological notebooks and standalone failed routes.

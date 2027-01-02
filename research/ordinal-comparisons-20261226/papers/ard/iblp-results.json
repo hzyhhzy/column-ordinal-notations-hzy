@@ -1,0 +1,16 @@
+{
+  "checks": 842,
+  "indirect_trigger": 471,
+  "largest_alignment": 3,
+  "max_rows": 14990,
+  "original_rows": 18512,
+  "original_steps": 304,
+  "push_0": 190,
+  "push_1": 82,
+  "push_2": 48,
+  "push_3": 28,
+  "recharge": 176,
+  "seek_rewinds": 42719,
+  "stroke": 318,
+  "vertical_rewind": 637
+}

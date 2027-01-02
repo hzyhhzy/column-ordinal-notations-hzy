@@ -1,5 +1,15 @@
 # SRPD 与 TBMS、Y：比较研究汇总 · [English](README.md)
 
+## 2026-12-26 的后续比较
+
+[跨记号对照表](../ordinal-comparisons-20261226/ORDINALS.md)把下列节点放在同一条递增链上。这里 SRD 是隐根版 SRPD，新增比较均为纸面推导。
+
+- lim(TBMS) = Y(1,3,4,2,5,8,10) = iBLP `0221`。见 [iBLP 下界](../ordinal-comparisons-20261226/papers/iblp/0221-lower.md)和[上界](../ordinal-comparisons-20261226/papers/iblp/0221-upper.md)。这没有给出下文 D44 的反向界。
+- lim(SRPD) = Y(1,3,4,2,5,8,10,4,9,14,17,10)。见[严格表](../ordinal-comparisons-20261226/papers/srd/reflection.md)、[弱递归解释](../ordinal-comparisons-20261226/papers/srd/compiler.md)和[可证良序谱比较](../ordinal-comparisons-20261226/papers/iblp/weak-bridge.md)。
+- SRPD(1,2,4,8,4,2) 严格高于同一 Y 前缀末位为 8 的项，[不超过末位为 9 的项](../ordinal-comparisons-20261226/papers/srd/lower-E-to-A.md)。[反向比较](../ordinal-comparisons-20261226/papers/srd/cover.md)仍缺逐项秩上界。
+
+下列各节按原整理日期保留当时的结论。
+
 ## 2026-10-06：暂停时的完整成果整理
 
 研究已暂停。新增的[双语结论总览](continuation/README.zh-CN.md)、[证明过程](continuation/PROOF-ROUTES.zh-CN.md)、[分类原稿目录](continuation/CATALOGUE.md)和[证据说明](continuation/EVIDENCE.zh-CN.md)补齐后续 TBMS 与 Y 的正向工作，不收录逐轮日志或独立失败路线。

@@ -14,7 +14,7 @@ $$
 
 Here the three sorts are natural numbers, sets of natural numbers, and sets of reals. The superscript 2 refers to quantification over sets of reals. The subscript 2 allows two alternating blocks of such quantifiers starting with a universal block, with arbitrary quantification over the lower sorts in the matrix. Parameters of all three sorts are allowed.
 
-This is the lowest standard theory for which this collection gives a proof for the entire domain. No minimality or separation result is claimed. Whether $\Pi^2_1\text{-CA}_0$ alone suffices for the entire domain is open here. The result concerns mathematical `FS`, with the expansion process stopping at zero. It excludes `FS_short` and implementation resource limits.
+This is the two-block argument. The [later proof](proof.md) gives a strict upper bound by PTO(Π²₁-CA₀) and an [exact presentation](lean/Certificate/Exact.lean) without using the extra boundedness requirement discussed below. The result concerns mathematical `FS` with expansion stopping at zero. It excludes `FS_short` and implementation resource limits.
 
 ## Part A · Finite expansion and well-ordering
 

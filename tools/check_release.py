@@ -105,6 +105,7 @@ NER_HASHES = {
     'notations/SPD/SPD.ne-rewritten.js': 'd693c23564a766ecbbe3072cd200632c49b490d47d18428e1310ea438e85f266',
 }
 ZW_MANUSCRIPTS_SHA256 = '59920f14e4894f10e192f25971bb5fa18e847124ae30285d892fda60a12a8243'
+ORDINAL_COMPARISONS_SHA256 = '1baced241f2122046618c431a6ae8747ae9cf13c6167823c587e6984e135426c'
 SRPD_ARCHIVE_MANIFEST_SHA256 = '41e9b307324156545e05ce64735681aa7014c1da916608f8e4163a78c2329033'
 LAVER_PUBLICATION_MANIFEST_SHA256 = '98ec75d9226104769a2d20fd31ca43ebf3eb2848bf42653749f6411167dc63b2'
 LEAN_ROOTS = {
@@ -179,12 +180,11 @@ def check_laver_bounds_collection():
     return manuscripts
 
 
-def check_zw_manuscripts():
-    """Register the exact original-language Zw manuscripts, leaving new guides bilingual."""
-    directory = ROOT / 'research/zw-design'
+def check_manuscripts(directory, expected_digest):
+    """Register individually pinned original-language files, keeping guides bilingual."""
     inventory = directory / 'manuscripts.txt'
-    if sha256_lf(inventory) != ZW_MANUSCRIPTS_SHA256:
-        raise ValueError('Zw manuscript inventory changed')
+    if sha256_lf(inventory) != expected_digest:
+        raise ValueError(f'Manuscript inventory changed: {inventory}')
     manuscripts = set()
     for line in inventory.read_text(encoding='utf-8').splitlines():
         digest, name = line.split('  ', 1)
@@ -192,9 +192,9 @@ def check_zw_manuscripts():
         relative = path.relative_to(ROOT).as_posix()
         if (not path.resolve().is_relative_to(directory.resolve())
                 or path.suffix != '.md' or relative in manuscripts):
-            raise ValueError(f'Invalid Zw manuscript path: {name}')
+            raise ValueError(f'Invalid manuscript path: {name}')
         if sha256_lf(path) != digest:
-            raise ValueError(f'Zw manuscript changed: {name}')
+            raise ValueError(f'Manuscript changed: {relative}')
         manuscripts.add(relative)
     return manuscripts
 
@@ -492,10 +492,14 @@ def main():
     files = list(release_files())
     problems, links = [], 0
     archives = set(MONOLINGUAL_ARCHIVES)
-    try:
-        archives.update(check_zw_manuscripts())
-    except (ValueError, OSError) as error:
-        problems.append('Zw manuscript inventory: ' + str(error))
+    for name, digest in (
+        ('zw-design', ZW_MANUSCRIPTS_SHA256),
+        ('ordinal-comparisons-20261226', ORDINAL_COMPARISONS_SHA256),
+    ):
+        try:
+            archives.update(check_manuscripts(ROOT / 'research' / name, digest))
+        except (ValueError, OSError) as error:
+            problems.append(f'{name} manuscript inventory: {error}')
     try:
         archives.update(check_srpd_archive())
     except (ValueError, KeyError, OSError) as error:
@@ -549,6 +553,7 @@ def main():
     expected_pdfs |= {
         'research/blbms/well-ordering.zh-CN.pdf',
         'research/blbms/btbms-cut.zh-CN.pdf',
+        'research/blbms/proof.zh-CN.pdf',
         'notations/WBM-C/definition.zh-CN.pdf',
     }
     actual_pdfs = {p.relative_to(ROOT).as_posix() for p in pdfs}
